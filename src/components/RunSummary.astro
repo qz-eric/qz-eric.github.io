@@ -1,0 +1,58 @@
+---
+import { months, runs, runDate, summarize } from '../data/running';
+const total = summarize(runs);
+const latest = summarize(runs.filter(r => r.date.startsWith(months[0])));
+---
+<section class="stats">
+  <div class="section-head">
+    <h2><i class="fa-solid fa-chart-simple" aria-hidden="true"></i>训练记录</h2>
+    <label class="selector">
+      <select aria-label="选择统计月份">
+        {months.map(month => <option value={month}>{month.replace('-', ' / ')}</option>)}
+        <option value="all">全部记录</option>
+      </select>
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </label>
+  </div>
+  <div aria-live="polite">
+    {[...months, 'all'].map((month, i) => {
+      const entries = runs.filter(r => month === 'all' || r.date.startsWith(month));
+      const {distance, time} = summarize(entries);
+      const bars = month === 'all'
+        ? months.map(m => ({label: m.slice(2).replace('-', '/'), km: Number(summarize(runs.filter(r => r.date.startsWith(m))).distance)}))
+        : entries.map(r => ({label: runDate(r), km: r.km}));
+      const max = Math.max(...bars.map(b => b.km));
+      return (
+        <div data-month={month} hidden={i !== 0}>
+          <dl class="metrics">
+            <div><dt>总跑步里程</dt><dd>{total.distance} <small>km</small></dd></div>
+            <div><dt>已收录</dt><dd>{entries.length} <small>次</small></dd></div>
+            <div><dt>总用时</dt><dd>{time}</dd></div>
+            <div><dt>{month === 'all' ? '最新月里程' : '本月里程'}</dt><dd>{month === 'all' ? latest.distance : distance} <small>km</small></dd></div>
+          </dl>
+          <div class="plot-scroll">
+            <div class="plot" style={`min-width:${bars.length * 53}px`}>
+              {bars.reverse().map(bar => (
+                <div class="column">
+                  <span class="bar" style={`height:${bar.km / max * 100}%`}><b>{bar.km.toFixed(2)}</b></span>
+                  <span class="tick">{bar.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+  <div class="log-link"><a href="/running/log/">全部跑步记录 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+</section>
+<script>
+  const period = document.querySelector<HTMLSelectElement>('.stats select')!;
+  function showPeriod() {
+    document.querySelectorAll<HTMLElement>('[data-month]').forEach(panel => {
+      panel.hidden = period.value !== panel.dataset.month;
+    });
+  }
+  period.addEventListener('change', showPeriod);
+  showPeriod();
+</script>

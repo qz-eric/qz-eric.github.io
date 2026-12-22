@@ -1,17 +1,38 @@
 ---
 import Journal from '../../components/Journal.astro';
-import { frontmatter } from '../../journal/origin.md';
-import { withBase } from '../../utils/paths';
+import RunSummary from '../../components/RunSummary.astro';
+import RunCalendar from '../../components/RunCalendar.astro';
+import PersonalBests from '../../components/PersonalBests.astro';
+import { entries } from '../../data/journal';
 ---
 <Journal title="跑步手记">
-  <a class="entry" href={withBase('/running/origin/')}>
-    <svg viewBox="0 0 970 468" aria-label="红色跑道" role="img">
-      {Array.from({length:4},(_,i)=><path fill="none" stroke="#e7bfac" stroke-width="4" d={`M0 ${90+i*81} Q415 ${64+i*81} 970 ${218+i*79}`}/>)}
-    </svg>
-    <small>001 — THE BEGINNING</small>
-    <h1>{frontmatter.title}</h1>
-    <em>The Wind from Years Gone By.</em>
-    <p>关于奔跑、时间，以及那些尚未完成的故事。</p>
-    <footer>DECEMBER 2026 <span>CHAPTER 01</span></footer>
-  </a>
+  <section class="masthead">
+    <h1>THE LONG RUN<span>.</span></h1>
+    <div class="byline">
+      <p>即使无人喝彩，我仍然听得见自己。</p>
+      <span>A running journal by Zheng Qin</span>
+    </div>
+  </section>
+  <div class="overview">
+    <RunSummary />
+    <PersonalBests />
+  </div>
+  <RunCalendar />
+  <section class="latest">
+    <div class="section-head">
+      <h2><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>跑步手记</h2>
+      <a href="/running/archive/">文章归档 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    {entries.slice(0,3).map(post => (
+      <a class="story" href={post.href}>
+        {post.cover && <img width="172" height="112" src={post.cover} alt="" />}
+        <div>
+          <small>CHAPTER {String(post.chapter).padStart(2,'0')} <time datetime={post.month}>{post.month.replace('-', '.')}</time></small>
+          <h3>{post.title}</h3>
+          <p>{post.summary}</p>
+        </div>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    ))}
+  </section>
 </Journal>

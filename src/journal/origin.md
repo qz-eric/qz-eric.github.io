@@ -1,5 +1,9 @@
 ---
 title: 风从旧日吹来
+month: "2026-12"
+chapter: 1
+cover: /images/running/track.svg
+summary: 那些无人喝彩的日子，那些只有自己知道的疲惫与喜悦。
 ---
 *THE LONG RUN — 01*
 
@@ -82,6 +86,15 @@ title: 风从旧日吹来
 差不多也是在那个时候，我看了《强风吹拂》。
 
 箱根山间的风，清晨的街道，竹青庄，十个原本有着截然不同人生的人，以及连接他们的那条漫长的道路。
+
+<figure id="hakone">
+  <div class="photo-pair" style="--right-width: 1.185fr">
+    <img src="/images/running/origin/hakone-ekiden-2023.jpg" width="1280" height="853" alt="2023 年箱根驿传，参赛选手从沿街观众面前跑过" loading="lazy">
+    <img src="https://kazetsuyo-anime.com/story/images/19/19_4.jpg" width="960" height="540" alt="《强风吹拂》中，几位选手并肩奔跑的侧影" loading="lazy" referrerpolicy="no-referrer">
+  </div>
+  <figcaption><a href="https://commons.wikimedia.org/wiki/File:Hakone_Ekiden_2023_%2853080595752%29.jpg" target="_blank" rel="noopener noreferrer">2023 年箱根驿传</a>，摄影：Dick Thomas Johnson（<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC&nbsp;BY&nbsp;2.0</a>）<br>
+  <a href="https://kazetsuyo-anime.com/story/19.html" target="_blank" rel="noopener noreferrer">《强风吹拂》第 19 集</a>，©三浦しをん・新潮社／寛政大学陸上競技部後援会</figcaption>
+</figure>
 
 我很喜欢作品中对于强大的探讨。
 

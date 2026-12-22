@@ -1,0 +1,104 @@
+---
+import { months, runs, runSlug, summarize, type Run } from '../data/running';
+
+const weekdays = ['一', '二', '三', '四', '五', '六', '日'];
+const levels = ['0', '<3', '3–5', '5–10', '10+'];
+const byDay = new Map<string, Run[]>();
+for (const run of runs) {
+  if (run.date.length !== 10) continue;
+  const sessions = byDay.get(run.date) ?? [];
+  sessions.push(run);
+  byDay.set(run.date, sessions);
+}
+
+// Anchor to the newest log, including the preceding calendar month across year boundaries.
+const [year, month] = months[0].split('-').map(Number);
+const calendars = [month - 2, month - 1].map(index => {
+  const first = new Date(Date.UTC(year, index, 1));
+  const key = first.toISOString().slice(0, 7);
+  const count = new Date(Date.UTC(year, index + 1, 0)).getUTCDate();
+  const days = Array.from({length: count}, (_, i) => {
+    const date = key + '-' + String(i + 1).padStart(2, '0');
+    const sessions = byDay.get(date) ?? [];
+    const km = Number(summarize(sessions).distance);
+    return {
+      date, sessions, day: i + 1,
+      level: km >= 10 ? 4 : km >= 5 ? 3 : km >= 3 ? 2 : km > 0 ? 1 : 0,
+      label: date + ' · ' + km.toFixed(2) + ' km · ' + sessions.map(r => r.title).join('、')
+    };
+  });
+  const active = days.filter(d => d.sessions.length);
+  return {
+    key, days, offset: (first.getUTCDay() + 6) % 7,
+    total: summarize(active.flatMap(d => d.sessions)).distance,
+    activeDays: active.length
+  };
+});
+---
+<section id="calendar" aria-labelledby="calendar-title">
+  <div class="section-head">
+    <h2 id="calendar-title">
+      <a href="/running/log/">
+        <i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
+        训练日历
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </h2>
+    <div class="legend" aria-label="每日里程（公里）">
+      {levels.map((label, level) => <span><i data-level={level}></i>{label}</span>)} km
+    </div>
+  </div>
+  <div class="months">
+    {calendars.map(calendar => (
+      <section>
+        <h3>
+          <time datetime={calendar.key}>{calendar.key.replace('-', ' / ')}</time>
+          <span>{calendar.activeDays} 天 · {calendar.total} km</span>
+        </h3>
+        <div class="grid">
+          {weekdays.map(day => <span class="weekday">{day}</span>)}
+          {calendar.days.map(({ date, sessions, day, level, label }) => (
+            <div class="day" style={day === 1 ? {gridColumnStart: calendar.offset + 1} : undefined}>
+              {sessions.length ? (
+                <a href={sessions.length === 1 ? `/running/log/${runSlug(sessions[0])}/` : `/running/log/#${runSlug(sessions[0])}`}
+                  data-level={level} title={label} aria-label={label}>
+                  <time datetime={date}>{day}</time>
+                </a>
+              ) : <time datetime={date} data-level="0">{day}</time>}
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</section>
+
+<style>
+  #calendar {border-top:2px solid; padding:25px 0 32px; scroll-margin-top:12px}
+  h2 a, .legend, .legend span, h3 {display:flex;align-items:center}
+  h2 a {gap:12px}
+  h2 a i {margin:0;color:#16985a}
+  h2 a .fa-arrow-right {font-size:14px;color:inherit}
+  .legend {gap:12px;color:var(--muted);font-size:13px}
+  .legend span {gap:5px}
+  .legend i {width:13px;height:13px;border-radius:3px}
+  .months {display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:5%;margin-top:18px}
+  h3 {justify-content:space-between;font-size:20px;margin-bottom:10px}
+  h3 span {color:var(--muted);font-size:14px;font-weight:600}
+  .grid {display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+  .weekday {color:var(--muted);font-size:13px;padding-bottom:4px}
+  .day > * {display:grid;place-items:center;height:36px;border-radius:4px;font-size:15px}
+  [data-level="0"] {background:#ebeee9;color:#68756e}
+  [data-level="1"] {background:#c2efd0}
+  [data-level="2"] {background:#78d99d}
+  [data-level="3"] {background:#198353;color:white}
+  [data-level="4"] {background:#064c35;color:white}
+  .day a {font-weight:700}
+  .day a:is(:hover,:focus-visible) {outline:2px solid var(--ink);outline-offset:1px}
+  @media(max-width:740px) {
+    .months {grid-template-columns:1fr;gap:24px}
+    .day > * {height:40px}
+    .section-head {flex-wrap:wrap}
+    .legend {gap:8px}
+  }
+</style>

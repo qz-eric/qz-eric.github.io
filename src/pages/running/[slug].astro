@@ -1,0 +1,16 @@
+---
+import Journal from '../../components/Journal.astro';
+import { entries } from '../../data/journal';
+
+export function getStaticPaths() {
+  return entries.map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { title, Content } = Astro.props.post;
+---
+<Journal title={title}>
+  <article>
+    <h1>{title}</h1>
+    <Content />
+    <a href="/running/archive/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 返回手记归档</a>
+  </article>
+</Journal>

@@ -1,0 +1,16 @@
+---
+import { bests } from '../data/running';
+---
+<section class="bests">
+  <div class="section-head">
+    <h2><i class="fa-solid fa-trophy" aria-hidden="true"></i>个人最佳</h2>
+    <span class="english">Personal Bests</span>
+  </div>
+  {bests.map(pb => (
+    <div class:list={['best', { pending: !pb.time }]}>
+      <strong>{pb.event}</strong>
+      {pb.date && <small><time datetime={pb.date}>{pb.date.replaceAll('-', '.')}</time>{pb.source && ' · ' + pb.source}</small>}
+      <b aria-label={pb.time ? undefined : '暂无成绩'}>{pb.time ?? '—'}</b>
+    </div>
+  ))}
+</section>

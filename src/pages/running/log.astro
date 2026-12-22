@@ -1,0 +1,41 @@
+---
+import Journal from '../../components/Journal.astro';
+import HeartRate from '../../components/HeartRate.astro';
+import PersonalBests from '../../components/PersonalBests.astro';
+import { months, runs, runDate, runSlug, summarize, duration, secondsOf, formatPace } from '../../data/running';
+const hasHours = runs.some(run => secondsOf(run.time) >= 3600);
+---
+<Journal title="跑步记录">
+  <h1 class="heading">RUN LOG<span>.</span></h1>
+  <div class="log">
+    <HeartRate legend />
+    {months.map(month => {
+      const sessions = runs.filter(r => r.date.startsWith(month));
+      return <section>
+        <div class="section-head">
+          <h2>{month.replace('-', ' / ')}</h2>
+          <span>{sessions.length} 次 · {summarize(sessions).distance} km</span>
+        </div>
+        <table class="sessions">
+          <thead><tr><th>日期 / 训练</th><th>距离 <small>km</small></th><th>用时</th><th>配速 <small>/km</small></th><th>心率 <small>bpm</small></th></tr></thead>
+          <tbody>
+            {sessions.map(run => (
+              <tr id={runSlug(run)}>
+                <th scope="row">
+                  <a href={`/running/log/${runSlug(run)}/`}>
+                    <time datetime={run.date}>{runDate(run)}</time><span>{run.title}</span>
+                  </a>
+                </th>
+                <td class:list={{ 'distance-gap': run.km.toFixed(2).length === 4 }}>{run.km.toFixed(2)}</td>
+                <td class:list={{ 'hour-gap': hasHours && secondsOf(run.time) < 3600 }}>{duration(secondsOf(run.time))}</td>
+                <td>{formatPace(run.pace)}</td>
+                <td><HeartRate bpm={run.bpm} /> <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    })}
+    <PersonalBests />
+  </div>
+</Journal>

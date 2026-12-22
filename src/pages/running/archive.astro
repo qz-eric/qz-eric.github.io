@@ -1,0 +1,22 @@
+---
+import Journal from '../../components/Journal.astro';
+import { entries } from '../../data/journal';
+const years = [...new Set(entries.map(post => post.month.slice(0,4)))];
+---
+<Journal title="手记归档">
+  <h1 class="heading">ARCHIVE<span>.</span></h1>
+  {years.map(year => (
+    <section class="year">
+      <h2>{year}</h2>
+      {entries.filter(post => post.month.startsWith(year)).map(post => (
+        <a class="archive-row" href={post.href}>
+          {post.cover && <img width="122" height="72" src={post.cover} alt="" loading="lazy" />}
+          <time datetime={post.month}>{post.month.replace('-', '.')}</time>
+          <strong>{post.title}</strong>
+          <small>CHAPTER {String(post.chapter).padStart(2,'0')}</small>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      ))}
+    </section>
+  ))}
+</Journal>

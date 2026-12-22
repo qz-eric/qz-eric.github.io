@@ -11,6 +11,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
     "@fortawesome/fontawesome-free": "6.7.2",
     "@astrojs/check": "^0.9.4",
     "@astrojs/mdx": "^3.1.8",

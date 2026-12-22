@@ -1,0 +1,62 @@
+---
+import Journal from '../../../components/Journal.astro';
+import HeartRate from '../../../components/HeartRate.astro';
+import { runs, runSlug, duration, secondsOf, formatPace } from '../../../data/running';
+
+export function getStaticPaths() {
+  return runs.map(run => ({ params: { run: runSlug(run) }, props: { run } }));
+}
+
+const { run } = Astro.props;
+const date = run.date.replaceAll('-', '.') + (run.when ?? '');
+let elapsed = 0;
+const splits = (run.splits ?? []).map(([time, bpm], i) => {
+  const seconds = secondsOf(time);
+  elapsed += seconds;
+  return { km: i + 1, seconds, time: duration(seconds), bpm, cumulative: duration(elapsed) };
+});
+const tail = run.tail;
+const hasHours = elapsed + (tail ? secondsOf(tail.time) : 0) >= 3600;
+const fastest = Math.min(...splits.map(split => split.seconds));
+---
+<Journal title={date + ' · ' + run.title}>
+  <section class="run-detail">
+    <a href={`/running/log/#${runSlug(run)}`}><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Run Log</a>
+    <time datetime={run.date}>{date}</time>
+    <h1>{run.title}</h1>
+    <dl class="metrics">
+      <div><dt>距离</dt><dd>{run.km.toFixed(2)} <small>km</small></dd></div>
+      <div><dt>用时</dt><dd>{run.time}</dd></div>
+      <div><dt>平均配速</dt><dd>{formatPace(run.pace)} <small>/km</small></dd></div>
+      <div><dt>平均心率</dt><dd><HeartRate bpm={run.bpm} /> <small>bpm</small></dd></div>
+    </dl>
+    <h2>每公里分段</h2>
+    {splits.length > 0 ? (
+      <table>
+        <thead><tr><th>公里</th><th>分段用时</th><th>累计用时</th><th>配速 <small>/km</small></th><th>心率 <small>bpm</small></th></tr></thead>
+        <tbody>
+          {splits.map(split => (
+            <tr class:list={{ fastest: splits.length > 1 && split.seconds === fastest }}>
+              <th scope="row">{split.km}</th>
+              <td>{split.time}</td>
+              <td class:list={{ 'hour-gap': hasHours && split.cumulative.length === 5 }}>{split.cumulative}</td>
+              <td>{formatPace(split.time).replace(':','′')}″</td>
+              <td><HeartRate bpm={split.bpm} /></td>
+            </tr>
+          ))}
+          {tail && (
+            <tr>
+              <th scope="row" aria-label={`尾段 ${tail.km} 公里`}>+{tail.km.toFixed(2)}</th>
+              <td>{duration(secondsOf(tail.time))}</td>
+              <td>{duration(elapsed + secondsOf(tail.time))}</td>
+              <td>{formatPace(tail.pace).replace(':','′')}″</td>
+              <td><HeartRate bpm={tail.bpm} /></td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    ) : <p>这次跑步暂未收录每公里分段。</p>}
+    {run.note && <p>{run.note}</p>}
+    <HeartRate legend />
+  </section>
+</Journal>
