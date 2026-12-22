@@ -6,7 +6,7 @@
 <script>
   import {
     AdditiveBlending, BackSide, BufferGeometry, Float32BufferAttribute, Mesh, OrthographicCamera,
-    Points, PointsMaterial, Scene, ShaderMaterial, SphereGeometry, TextureLoader, WebGLRenderer
+    MathUtils, Points, Scene, ShaderMaterial, SphereGeometry, TextureLoader, WebGLRenderer
   } from 'three';
 
   async function initEarth(canvas: HTMLCanvasElement) {
@@ -67,12 +67,42 @@
         }`,
       transparent: true, blending: AdditiveBlending, side: BackSide, depthWrite: false
     }));
+    // A fixed sky gives the moving Earth a stationary frame of reference.
     const stars = new BufferGeometry();
-    stars.setAttribute('position', new Float32BufferAttribute(
-      Array.from({length: 1600}, () => [Math.random()*6-3, Math.random()*2-1, -2]).flat(), 3
-    ));
-    const sky = new Points(stars, new PointsMaterial({
-      color: 0xaccbf2, transparent: true, opacity: 0.48, size: 1.1, sizeAttenuation: false
+    const positions = [];
+    const brightness = [];
+    MathUtils.seededRandom(2026);
+    for (let i = 0; i < 4800; i++) {
+      positions.push(MathUtils.seededRandom() * 2 - 1, MathUtils.seededRandom() * 2 - 1, -2);
+      brightness.push(MathUtils.seededRandom() ** 4);
+    }
+    stars.setAttribute('position', new Float32BufferAttribute(positions, 3));
+    stars.setAttribute('light', new Float32BufferAttribute(brightness, 1));
+    const sky = new Points(stars, new ShaderMaterial({
+      uniforms: { pixelRatio: { value: 1 } },
+      vertexShader: `
+        attribute float light;
+        uniform float pixelRatio;
+        varying float intensity;
+        void main() {
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+          // Keep the portrait and typography clear of bright stars.
+          intensity = light * mix(0.26, 1., smoothstep(0.2, 0.52, abs(gl_Position.x)));
+          gl_PointSize = pixelRatio * (intensity > 0.96 ? 15. : 1.65 + intensity * 2.4);
+        }`,
+      fragmentShader: `
+        varying float intensity;
+        void main() {
+          vec2 p = abs(gl_PointCoord - 0.5) * 2.;
+          float r = length(p);
+          float alpha = (0.38 + 0.62 * intensity) * exp(-3.4 * r * r);
+          if (intensity > 0.96) {
+            float rays = exp(-30. * min(p.x, p.y) - 3. * r);
+            alpha = exp(-34. * r * r) + 0.85 * rays + 0.16 * exp(-4. * r);
+          }
+          gl_FragColor = vec4(mix(vec3(0.55, 0.72, 1.), vec3(1.), intensity), alpha);
+        }`,
+      transparent: true, blending: AdditiveBlending, depthWrite: false
     }));
     scene.add(sky, earth, air);
 
@@ -110,7 +140,9 @@
       earth.position.set((compact ? 0.58 : 0.95) * aspect, -radius - (compact ? 0.64 : 0.23), 0);
       air.position.copy(earth.position);
       air.scale.setScalar(radius * 1.095);
-      sky.scale.x = Math.max(1, aspect / 3);
+      sky.scale.x = aspect;
+      sky.material.uniforms.pixelRatio.value = renderer.getPixelRatio();
+      stars.setDrawRange(0, Math.min(brightness.length, Math.round(width * height / 550)));
       sync();
     }
     new ResizeObserver(resize).observe(canvas);
