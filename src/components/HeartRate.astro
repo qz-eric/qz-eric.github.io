@@ -1,44 +1,13 @@
 ---
+import { defaultLimits, type HeartRateLimits } from '../data/running';
+
 interface Props {
   bpm?: number;
-  legend?: boolean;
+  limits?: HeartRateLimits;
 }
 
-const { bpm, legend } = Astro.props;
-const zones = [
-  { min: 0,   label: '缓和热身', color: '#a4bffc' },
-  { min: 133, label: '有氧耐力', color: '#5b87f7' },
-  { min: 152, label: '有氧动力', color: '#24c58d' },
-  { min: 165, label: '乳酸阈值', color: '#a6d34b' },
-  { min: 170, label: '无氧耐力', color: '#ffb45b' },
-  { min: 179, label: '无氧动力', color: '#ff6674' }
-].map((zone, i, all) => {
-  const next = all[i + 1];
-  const range = !next ? `≥${zone.min}` : i === 0 ? `≤${next.min - 1}` : `${zone.min}–${next.min - 1}`;
-  return { ...zone, range, upper: next?.min ?? Infinity };
-});
-const zone = bpm == null ? undefined : zones.find(z => bpm < z.upper);
+const { bpm, limits = defaultLimits } = Astro.props;
+const colors = ['#a4bffc', '#5b87f7', '#24c58d', '#a6d34b', '#ffb45b', '#ff6674'];
+const zone = bpm == null ? undefined : limits.filter(min => bpm >= min).length;
 ---
-{legend ? (
-  <ul class="zones" aria-label="心率区间（bpm）">
-    {zones.map(z => (
-      <li style={{'--zone': z.color}}>{z.label} <span>{z.range}</span></li>
-    ))}
-  </ul>
-) : zone ? (
-  <span class="heart-rate" style={{'--zone': zone.color}} title={`${zone.label} · ${zone.range} bpm`}>{bpm}</span>
-) : '—'}
-
-<style>
-  .heart-rate {color:color-mix(in srgb, var(--zone) 62%, black)}
-  .zones {list-style:none;padding:0;margin:22px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
-  .zones li {display:flex;align-items:center;gap:5px;white-space:nowrap}
-  .zones li::before {content:'';width:10px;height:10px;border-radius:50%;background:var(--zone)}
-  .zones span {font-variant-numeric:tabular-nums}
-  @media(max-width:900px) {
-    .zones {display:grid;grid-template-columns:repeat(3,1fr)}
-  }
-  @media(max-width:500px) {
-    .zones {grid-template-columns:repeat(2,1fr);font-size:12px}
-  }
-</style>
+{zone == null ? '—' : <span class="heart-rate" style={{color: colors[zone]}}>{bpm}</span>}

@@ -1,6 +1,10 @@
 // One tuple per complete kilometre, in order. Omit unavailable heart rates.
 type Split = [time: string, bpm?: number];
 
+// Keep's lower limits for zones 2–6, in ascending order.
+export type HeartRateLimits = [number, number, number, number, number];
+export const defaultLimits: HeartRateLimits = [133, 152, 165, 170, 179];
+
 export type Run = {
   suffix?: string; // Stable URL suffix for same-day or undated runs.
   splits?: Split[];
@@ -11,6 +15,7 @@ export type Run = {
   time: string;
   pace: string; // Keep's displayed pace, before distance rounding
   bpm?: number;
+  heartRateLimits?: HeartRateLimits;
   title: string;
   note?: string;
 };
@@ -34,11 +39,13 @@ export const runs: Run[] = [
     date: '2026-12-21', km: 10.06, time: '1:23:09', pace: '8:15', bpm: 152, title: '轻松跑', note: '前 5 公里 42:47，后 5 公里 39:49。10 公里分段 1:22:36。' },
   {
     date: '2026-12-19', km: 3, time: '25:53', pace: '8:37', bpm: 145, title: '轻松跑',
+    heartRateLimits: [139, 156, 167, 172, 180],
     splits: [['8:40',143], ['8:27',145], ['8:48',147]],
     note: '分段用时之和与设备总用时相差 2 秒，均保留原始读数。'
   },
   {
     date: '2026-12-17', km: 5.05, time: '39:38', pace: '7:50', bpm: 153, title: '强度阈值跑',
+    heartRateLimits: [134, 153, 166, 171, 179],
     splits: [['8:39',139], ['6:36',159], ['6:49',166], ['7:46',162], ['9:16',148]],
     note: '有氧跑后完成 4 组训练，每组按目标配速跑 3 分钟，再轻松跑 2 分钟，最后以有氧跑收尾。'
   },
@@ -54,6 +61,7 @@ export const runs: Run[] = [
     date: '2026-12-05', km: 5, time: '37:20', pace: '7:28', bpm: 174, title: '校园马拉松', note: '大风缩程，取 5 公里分段成绩。' },
   {
     date: '2026-12-03', km: 2.04, time: '16:23', pace: '7:59', bpm: 149, title: '轻松跑',
+    heartRateLimits: [133, 152, 165, 170, 179],
     splits: [['7:53',145], ['8:04',152]],
     note: '前 2 公里用时 15:57，最后 0.04 公里计入总用时。'
   },
@@ -72,10 +80,12 @@ export const runs: Run[] = [
   },
   {
     date: '2026-11-19', km: 3.12, time: '22:20', pace: '7:08', bpm: 173, title: '轻松跑',
+    heartRateLimits: [135, 154, 166, 171, 179],
     splits: [['6:11',171], ['7:14',174], ['7:31',174]],
     tail: { km: 0.12, time: '1:24', pace: '11:12', bpm: 175 }
   },
   {
+    heartRateLimits: [137, 155, 166, 171, 180],
     splits: [['7:04',171], ['7:35',180], ['7:53',175]],
     date: '2026-11-11', km: 3.07, time: '23:19', pace: '7:34', bpm: 176, title: '轻松跑' },
   {

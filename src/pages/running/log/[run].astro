@@ -28,7 +28,7 @@ const fastest = Math.min(...splits.map(split => split.seconds));
       <div><dt>距离</dt><dd>{run.km.toFixed(2)} <small>km</small></dd></div>
       <div><dt>用时</dt><dd>{run.time}</dd></div>
       <div><dt>平均配速</dt><dd>{formatPace(run.pace)} <small>/km</small></dd></div>
-      <div><dt>平均心率</dt><dd><HeartRate bpm={run.bpm} /> <small>bpm</small></dd></div>
+      <div><dt>平均心率</dt><dd><HeartRate bpm={run.bpm} limits={run.heartRateLimits} /> <small>bpm</small></dd></div>
     </dl>
     <h2>每公里分段</h2>
     {splits.length > 0 ? (
@@ -41,7 +41,7 @@ const fastest = Math.min(...splits.map(split => split.seconds));
               <td>{split.time}</td>
               <td class:list={{ 'hour-gap': hasHours && split.cumulative.length === 5 }}>{split.cumulative}</td>
               <td>{formatPace(split.time).replace(':','′')}″</td>
-              <td><HeartRate bpm={split.bpm} /></td>
+              <td><HeartRate bpm={split.bpm} limits={run.heartRateLimits} /></td>
             </tr>
           ))}
           {tail && (
@@ -50,13 +50,12 @@ const fastest = Math.min(...splits.map(split => split.seconds));
               <td>{duration(secondsOf(tail.time))}</td>
               <td>{duration(elapsed + secondsOf(tail.time))}</td>
               <td>{formatPace(tail.pace).replace(':','′')}″</td>
-              <td><HeartRate bpm={tail.bpm} /></td>
+              <td><HeartRate bpm={tail.bpm} limits={run.heartRateLimits} /></td>
             </tr>
           )}
         </tbody>
       </table>
     ) : <p>这次跑步暂未收录每公里分段。</p>}
     {run.note && <p>{run.note}</p>}
-    <HeartRate legend />
   </section>
 </Journal>

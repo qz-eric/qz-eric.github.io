@@ -8,7 +8,6 @@ const hasHours = runs.some(run => secondsOf(run.time) >= 3600);
 <Journal title="跑步记录">
   <h1 class="heading">RUN LOG<span>.</span></h1>
   <div class="log">
-    <HeartRate legend />
     {months.map(month => {
       const sessions = runs.filter(r => r.date.startsWith(month));
       return <section>
@@ -29,7 +28,7 @@ const hasHours = runs.some(run => secondsOf(run.time) >= 3600);
                 <td class:list={{ 'distance-gap': run.km.toFixed(2).length === 4 }}>{run.km.toFixed(2)}</td>
                 <td class:list={{ 'hour-gap': hasHours && secondsOf(run.time) < 3600 }}>{duration(secondsOf(run.time))}</td>
                 <td>{formatPace(run.pace)}</td>
-                <td><HeartRate bpm={run.bpm} /> <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></td>
+                <td><HeartRate bpm={run.bpm} limits={run.heartRateLimits} /> <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></td>
               </tr>
             ))}
           </tbody>
