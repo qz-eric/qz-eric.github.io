@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qz-eric.github.io/qinzheng.github.io/sitemap.xml
+Sitemap: https://qz-eric.github.io/sitemap.xml
