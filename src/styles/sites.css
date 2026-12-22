@@ -1,0 +1,53 @@
+body.portfolio-site {background:#faf9f7;color:#292622;--primary:#126bb3;--ink:#232220;--paper:#fff;--line:#dfddd8}
+
+body.portfolio-site .site-header {background:#f7f5f2f5;box-shadow:none;border-bottom:1px solid #0001}
+.header-inner {width:90%;min-height:60px}
+.brand strong {font:bold 22px Georgia,serif;color:#1675be}
+.site-nav .nav-link {font:500 15px Arial,sans-serif;color:#282622;padding:8px 7px;background:none}
+.site-nav .nav-link:hover {color:#1273c2}
+.faculty .portrait {
+ display:grid;place-items:center;min-height:calc(100svh - 60px);position:relative;text-align:center;
+ background:radial-gradient(ellipse at 24% 42%,#dcdedf,transparent 62%),linear-gradient(130deg,#efeeeb,#efe6dc);
+ padding:45px 18px;
+}
+.portrait canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.portrait>div {position:relative}
+.portrait img {display:block;margin:auto;width:min(350px,65vw,40svh);aspect-ratio:1;object-fit:cover;object-position:50% 65%;border-radius:50%;padding:5px;border:5px solid transparent;background:linear-gradient(#fff9f1,#fff9f1) padding-box,linear-gradient(130deg,#1975bc,#df774a) border-box;box-shadow:0 12px 40px #26222136}
+.portrait h1 {font:bold 60px Georgia,serif;color:#211f1c;margin:32px 0 20px}
+.portrait h2 {font:600 24px Arial,sans-serif;color:#1477c7;margin:0}
+.portrait p {font:16px/1.6 Arial,sans-serif;color:#595651;margin:10px auto 28px}
+.profiles {display:flex;justify-content:center;gap:21px}
+.profiles a {font-size:23px;color:#706c65}
+.profiles a:hover {color:#1477c7}
+.resume {max-width:960px}
+.resume section {padding:68px 0;border-bottom:1px solid #dedbd7;scroll-margin-top:60px}
+.resume h2 {font:bold 36px Georgia,serif;margin-bottom:26px}
+.resume article {margin:26px 0}
+.resume p,.track-story p {font:18px/1.75 Palatino,'Book Antiqua',serif;margin:10px 0 18px}
+.resume small {color:#146dad;font:15px Arial,sans-serif}
+.resume h3 {margin-top:6px}
+.footer-note a {font-size:13px;color:#686766;margin-left:6px}
+.resume .beyond {display:block;max-width:540px;padding:22px;background:#171c39;color:#ccd6ff;margin:40px 0;border-radius:8px;font:15px/1.6 Arial,sans-serif}
+.beyond small {color:#a8b4db;font-size:12px}
+.beyond strong {display:block;color:white;font-size:22px;margin:4px 0 12px}
+.space {background:#070f27 url('/images/ultramarine.png') center/cover;min-height:78svh;display:grid;align-items:center;color:white}
+.space h1 {font-size:54px;color:white;margin:16px 0}
+.space p,.space a {color:#eef1ff}
+.space a {display:inline-block;margin:28px 24px 0 0;border-bottom:1px solid}
+body.portfolio-site[data-site="works"] .site-header,body[data-site="works"] .site-nav {background:#080f25}
+[data-site="works"] .site-header :is(strong,.nav-link) {color:#eef2ff;background:none}
+[data-site="works"] .nav-toggle span {background:#eee}
+[data-site="works"] .literary-band {background:#eef0f9}
+@media(max-width:700px){
+ .space {background-position:82% center;align-items:end;padding-bottom:36px;box-shadow:inset 0 -240px 120px -80px #03091b}
+ .space h1 {font-size:36px}
+ .space p {font-size:14px}
+}
+.portfolio-site .site-nav .nav-link.is-active {color:#1567a6;background:transparent}
+body[data-site="works"] .site-nav .nav-link.is-active {color:#a6c9ff}
+.portfolio-site .nav-toggle span {background:#26364a}
+.portfolio-site .nav-toggle {background:white}
+.portfolio-site .site-footer {background:#efefec;color:#4e5659}
+.portfolio-site .site-footer :is(p,strong) {color:#495258}
+[data-site="running"] .brand strong {color:#374a41}
+@media(max-width:700px){.space {background-position:92% center}}

@@ -21,22 +21,16 @@ const dateEn = note.data.date.toLocaleDateString('en-US', { year: 'numeric', mon
     <span
       class="tag note-type"
       data-lang-zh={noteCategoryLabels[note.data.category] ?? note.data.category}
-      data-lang-en={note.data.category}
-    >
-      {noteCategoryLabels[note.data.category] ?? note.data.category}
-    </span>
-    <time datetime={note.data.date.toISOString()} data-lang-zh={dateZh} data-lang-en={dateEn}>{dateZh}</time>
+      data-lang-en={note.data.category}>{note.data.category}</span>
+    <time datetime={note.data.date.toISOString()} data-lang-zh={dateZh} data-lang-en={dateEn}>{dateEn}</time>
   </div>
   <h3>
     <a
       href={withBase(`/notes/${note.slug}/`)}
       data-lang-zh={note.data.title}
-      data-lang-en={note.data.titleEn ?? note.data.title}
-    >
-      {note.data.title}
-    </a>
+      data-lang-en={note.data.titleEn ?? note.data.title}>{note.data.titleEn ?? note.data.title}</a>
   </h3>
-  <p data-lang-zh={note.data.summary} data-lang-en={note.data.summaryEn ?? note.data.summary}>{note.data.summary}</p>
+  <p data-lang-zh={note.data.summary} data-lang-en={note.data.summaryEn ?? note.data.summary}>{note.data.summaryEn ?? note.data.summary}</p>
   <div class="keyword-list">
     {note.data.tags.map((tag) => <span>{tag}</span>)}
   </div>

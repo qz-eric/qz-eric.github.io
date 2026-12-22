@@ -26,19 +26,16 @@ const dateZh = entry.data.date.toLocaleDateString('zh-CN');
 const dateEn = entry.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 
-<Layout backdrop="/images/arctic-sea-ice.webp" title={entry.data.title} description={entry.data.summary}>
+<Layout backdrop="/images/arctic-sea-ice.webp" title={entry.data.titleEn} description={entry.data.summaryEn}>
   <article class="reading-page">
     <header class="reading-header">
-      <a class="back-link" href={withBase('/notes/')} data-lang-zh="返回笔记列表" data-lang-en="Back to notes">返回笔记列表</a>
+      <a class="back-link" href={withBase('/notes/')} data-lang-zh="返回笔记列表" data-lang-en="Back to notes">Back to notes</a>
       <p
         class="eyebrow"
         data-lang-zh={`${noteCategoryLabels[entry.data.category] ?? entry.data.category} · ${dateZh}`}
-        data-lang-en={`${entry.data.category} · ${dateEn}`}
-      >
-        {noteCategoryLabels[entry.data.category] ?? entry.data.category} · {dateZh}
-      </p>
-      <h1 data-lang-zh={entry.data.title} data-lang-en={entry.data.titleEn ?? entry.data.title}>{entry.data.title}</h1>
-      <p data-lang-zh={entry.data.summary} data-lang-en={entry.data.summaryEn ?? entry.data.summary}>{entry.data.summary}</p>
+        data-lang-en={`${entry.data.category} · ${dateEn}`}>{`${entry.data.category} · ${dateEn}`}</p>
+      <h1 data-lang-zh={entry.data.title} data-lang-en={entry.data.titleEn ?? entry.data.title}>{entry.data.titleEn ?? entry.data.title}</h1>
+      <p data-lang-zh={entry.data.summary} data-lang-en={entry.data.summaryEn ?? entry.data.summary}>{entry.data.summaryEn ?? entry.data.summary}</p>
       <div class="keyword-list centered">
         {entry.data.tags.map((tag) => <span>{tag}</span>)}
       </div>

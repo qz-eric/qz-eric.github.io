@@ -1,0 +1,39 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import { works } from '../../data/works';
+import { withBase } from '../../utils/paths';
+
+interface Props {
+  entry: CollectionEntry<'works'>;
+}
+
+export async function getStaticPaths() {
+  const entries = await getCollection('works', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const work = works.find((item) => item.slug === entry.slug);
+const { Content } = await entry.render();
+---
+
+<Layout title={entry.data.title} description={entry.data.summary} bodyClass="literary-page">
+  <article class="reading-page">
+    <header class="reading-header">
+      <a class="back-link" href={withBase('/works/')} data-lang-zh="返回作品列表" data-lang-en="Back to writing">返回作品列表</a>
+      <p class="eyebrow">{work?.category ?? entry.data.category} · {entry.data.year}</p>
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.summary}</p>
+      <div class="keyword-list centered">
+        {entry.data.tags.map((tag) => <span>{tag}</span>)}
+      </div>
+    </header>
+    <div class="prose literary-prose">
+      <Content />
+    </div>
+  </article>
+</Layout>

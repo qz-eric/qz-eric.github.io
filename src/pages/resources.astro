@@ -39,17 +39,14 @@ const categoryGroups = categories.map((category) => ({
 }));
 ---
 
-<Layout backdrop="/images/arctic-sea-ice.webp" title="资料与笔记" description="大气科学本科与研究生课程笔记、数学讲义和助教作业解答。">
+<Layout backdrop="/images/arctic-sea-ice.webp" title="Resources" description="Zheng Qin, atmospheric science research and teaching at the University of Science and Technology of China.">
   <section class="page-hero compact">
     <div class="container">
-      <p class="eyebrow" data-lang-zh="资料与笔记" data-lang-en="Resources & Notes">资料与笔记</p>
-      <h1 data-lang-zh="资料与笔记" data-lang-en="Resources & Notes">资料与笔记</h1>
+      <p class="eyebrow" data-lang-zh="资料与笔记" data-lang-en="Resources & Notes">Resources & Notes</p>
+      <h1 data-lang-zh="资料与笔记" data-lang-en="Resources & Notes">Resources & Notes</h1>
       <p
         data-lang-zh="汇集大气科学本科与研究生课程笔记、数学讲义及助教作业解答。"
-        data-lang-en="Course notes in undergraduate and graduate atmospheric science, mathematics materials, and teaching-assistant homework solutions."
-      >
-        汇集大气科学本科与研究生课程笔记、数学讲义及助教作业解答。
-      </p>
+        data-lang-en="Course notes in undergraduate and graduate atmospheric science, mathematics materials, and teaching-assistant homework solutions.">Course notes in undergraduate and graduate atmospheric science, mathematics materials, and teaching-assistant homework solutions.</p>
     </div>
   </section>
 
@@ -57,8 +54,8 @@ const categoryGroups = categories.map((category) => ({
     <div class="container">
       <div class="section-heading resource-hub-heading">
         <div>
-          <p class="eyebrow" data-lang-zh="分类索引" data-lang-en="Archive Index">分类索引</p>
-          <h2 data-lang-zh="课程与学习资料" data-lang-en="Courses & Study Materials">课程与学习资料</h2>
+          <p class="eyebrow" data-lang-zh="分类索引" data-lang-en="Archive Index">Archive Index</p>
+          <h2 data-lang-zh="课程与学习资料" data-lang-en="Courses & Study Materials">Courses & Study Materials</h2>
         </div>
       </div>
 
@@ -69,10 +66,7 @@ const categoryGroups = categories.map((category) => ({
               href={`#${group.id}`}
               data-resource-nav
               data-lang-zh={group.category}
-              data-lang-en={group.labelEn}
-            >
-              {group.category}
-            </a>
+              data-lang-en={group.labelEn}>{group.labelEn}</a>
           ))
         }
       </nav>
@@ -87,18 +81,12 @@ const categoryGroups = categories.map((category) => ({
                     <p
                       class="eyebrow"
                       data-lang-zh={group.eyebrowZh}
-                      data-lang-en={group.eyebrowEn}
-                    >
-                      {group.eyebrowZh}
-                    </p>
-                    <h2 data-lang-zh={group.category} data-lang-en={group.labelEn}>{group.category}</h2>
+                      data-lang-en={group.eyebrowEn}>{group.eyebrowEn}</p>
+                    <h2 data-lang-zh={group.category} data-lang-en={group.labelEn}>{group.labelEn}</h2>
                   </div>
                   <span
                     data-lang-zh={`${group.items.length} 个条目`}
-                    data-lang-en={`${group.items.length} ${group.items.length === 1 ? 'item' : 'items'}`}
-                  >
-                    {group.items.length} 个条目
-                  </span>
+                    data-lang-en={`${group.items.length} ${group.items.length === 1 ? 'item' : 'items'}`}>{`${group.items.length} ${group.items.length === 1 ? 'item' : 'items'}`}</span>
                 </div>
                 <div class="resource-grid resource-slide-grid">
                   {group.items.map((resource) => <ResourceItem resource={resource} />)}

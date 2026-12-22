@@ -9,31 +9,31 @@ import { withBase } from '../utils/paths';
 <Layout
   bodyClass="orbit-page"
   backdrop="/images/earth-orbit.webp"
-  title="关于我"
-  description="个人介绍、教育经历、研究兴趣、技能栈与联系方式。"
+  title="About"
+  description="Zheng Qin, atmospheric science research and teaching at the University of Science and Technology of China."
 >
   <section class="page-hero compact">
     <div class="container">
-      <p class="eyebrow" data-lang-zh="关于我" data-lang-en="About">关于我</p>
-      <h1 data-lang-zh="关于我" data-lang-en="About Me">关于我</h1>
-      <p data-lang-zh={profile.bioShort} data-lang-en={profile.bioShortEn}>{profile.bioShort}</p>
+      <p class="eyebrow" data-lang-zh="关于我" data-lang-en="About">About</p>
+      <h1 data-lang-zh="关于我" data-lang-en="About Me">About Me</h1>
+      <p data-lang-zh={profile.bioShort} data-lang-en={profile.bioShortEn}>{profile.bioShortEn}</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container two-column wide-left">
       <article class="prose intro-text">
-        <h2 data-lang-zh="个人介绍" data-lang-en="Profile">个人介绍</h2>
+        <h2 data-lang-zh="个人介绍" data-lang-en="Profile">Profile</h2>
         {profile.bioLong.map((paragraph, index) => (
-          <p data-lang-zh={paragraph} data-lang-en={profile.bioLongEn[index] ?? paragraph}>{paragraph}</p>
+          <p data-lang-zh={paragraph} data-lang-en={profile.bioLongEn[index] ?? paragraph}>{profile.bioLongEn[index] ?? paragraph}</p>
         ))}
       </article>
       <aside class="contact-panel">
         <img src={withBase(profile.avatar)} alt={`${profile.formalNameCn} 个人头像`} width="128" height="128" />
-        <h2 data-lang-zh={profile.formalNameCn} data-lang-en={profile.formalNameEn}>{profile.formalNameCn}</h2>
-        <p data-lang-zh={profile.nameCn} data-lang-en={profile.nameEn}>{profile.nameCn}</p>
-        <p data-lang-zh={profile.currentRole} data-lang-en={profile.currentRoleEn}>{profile.currentRole}</p>
-        <p data-lang-zh={profile.affiliation} data-lang-en={profile.affiliationEn}>{profile.affiliation}</p>
+        <h2 data-lang-zh={profile.formalNameCn} data-lang-en={profile.formalNameEn}>{profile.formalNameEn}</h2>
+        <p data-lang-zh={profile.nameCn} data-lang-en={profile.nameEn}>{profile.nameEn}</p>
+        <p data-lang-zh={profile.currentRole} data-lang-en={profile.currentRoleEn}>{profile.currentRoleEn}</p>
+        <p data-lang-zh={profile.affiliation} data-lang-en={profile.affiliationEn}>{profile.affiliationEn}</p>
         <a href={`mailto:${profile.email}`}>{profile.email}</a>
       </aside>
     </div>
@@ -42,29 +42,23 @@ import { withBase } from '../utils/paths';
   <section class="section soft-band">
     <div class="container">
       <div class="section-heading">
-        <p class="eyebrow" data-lang-zh="教育经历" data-lang-en="Education">教育经历</p>
-        <h2 data-lang-zh="教育经历" data-lang-en="Education">教育经历</h2>
+        <p class="eyebrow" data-lang-zh="教育经历" data-lang-en="Education">Education</p>
+        <h2 data-lang-zh="教育经历" data-lang-en="Education">Education</h2>
       </div>
       <ol class="education-list">
         {
           profile.education.map((item) => (
             <li>
-              <span class="education-stage" data-lang-zh={item.stage} data-lang-en={item.stageEn}>{item.stage}</span>
+              <span class="education-stage" data-lang-zh={item.stage} data-lang-en={item.stageEn}>{item.stageEn}</span>
               <div>
-                <h3 data-lang-zh={item.degree} data-lang-en={item.degreeEn}>{item.degree}</h3>
+                <h3 data-lang-zh={item.degree} data-lang-en={item.degreeEn}>{item.degreeEn}</h3>
                 <p
                   data-lang-zh={`${item.institution} · ${item.department}`}
-                  data-lang-en={`${item.institutionEn} · ${item.departmentEn}`}
-                >
-                  {item.institution} · {item.department}
-                </p>
+                  data-lang-en={`${item.institutionEn} · ${item.departmentEn}`}>{`${item.institutionEn} · ${item.departmentEn}`}</p>
                 <p
                   data-lang-zh={`${item.period} · ${item.location}`}
-                  data-lang-en={`${item.periodEn} · ${item.locationEn}`}
-                >
-                  {item.period} · {item.location}
-                </p>
-                <p data-lang-zh={item.description} data-lang-en={item.descriptionEn}>{item.description}</p>
+                  data-lang-en={`${item.periodEn} · ${item.locationEn}`}>{`${item.periodEn} · ${item.locationEn}`}</p>
+                <p data-lang-zh={item.description} data-lang-en={item.descriptionEn}>{item.descriptionEn}</p>
               </div>
             </li>
           ))
@@ -77,8 +71,8 @@ import { withBase } from '../utils/paths';
     <div class="container two-column">
       <div class="research-panel">
         <div class="section-heading">
-          <p class="eyebrow" data-lang-zh="研究兴趣" data-lang-en="Interests">研究兴趣</p>
-          <h2 data-lang-zh="研究问题" data-lang-en="Research Questions">研究问题</h2>
+          <p class="eyebrow" data-lang-zh="研究兴趣" data-lang-en="Interests">Interests</p>
+          <h2 data-lang-zh="研究问题" data-lang-en="Research Questions">Research Questions</h2>
         </div>
         <div class="card-grid one">
           {currentWorks.map((work) => (
@@ -88,17 +82,17 @@ import { withBase } from '../utils/paths';
       </div>
       <div class="skills-panel">
         <div class="section-heading">
-          <p class="eyebrow" data-lang-zh="技能" data-lang-en="Skills">技能</p>
-          <h2 data-lang-zh="技能栈" data-lang-en="Skills">技能栈</h2>
+          <p class="eyebrow" data-lang-zh="技能" data-lang-en="Skills">Skills</p>
+          <h2 data-lang-zh="技能栈" data-lang-en="Skills">Skills</h2>
         </div>
         <div class="stack">
           {
             profile.skills.map((group) => (
               <article class="skill-block">
-                <h3 data-lang-zh={group.name} data-lang-en={group.nameEn}>{group.name}</h3>
+                <h3 data-lang-zh={group.name} data-lang-en={group.nameEn}>{group.nameEn}</h3>
                 <div class="keyword-list">
                   {group.items.map((skill, index) => (
-                    <span data-lang-zh={skill} data-lang-en={group.itemsEn[index] ?? skill}>{skill}</span>
+                    <span data-lang-zh={skill} data-lang-en={group.itemsEn[index] ?? skill}>{group.itemsEn[index] ?? skill}</span>
                   ))}
                 </div>
               </article>
@@ -113,16 +107,16 @@ import { withBase } from '../utils/paths';
     <div class="container two-column">
       <div class="research-panel">
         <div class="section-heading">
-          <p class="eyebrow" data-lang-zh="研究经历" data-lang-en="Research Experience">研究经历</p>
-          <h2 data-lang-zh="研究经历" data-lang-en="Research Experience">研究经历</h2>
+          <p class="eyebrow" data-lang-zh="研究经历" data-lang-en="Research Experience">Research Experience</p>
+          <h2 data-lang-zh="研究经历" data-lang-en="Research Experience">Research Experience</h2>
         </div>
         <ol class="compact-list research-list">
           {
             profile.researchExperience.map((item) => (
               <li>
-                <strong data-lang-zh={item.period} data-lang-en={item.periodEn}>{item.period}</strong>
-                <span data-lang-zh={item.title} data-lang-en={item.titleEn}>{item.title}</span>
-                <p data-lang-zh={item.description} data-lang-en={item.descriptionEn}>{item.description}</p>
+                <strong data-lang-zh={item.period} data-lang-en={item.periodEn}>{item.periodEn}</strong>
+                <span data-lang-zh={item.title} data-lang-en={item.titleEn}>{item.titleEn}</span>
+                <p data-lang-zh={item.description} data-lang-en={item.descriptionEn}>{item.descriptionEn}</p>
               </li>
             ))
           }
@@ -130,19 +124,17 @@ import { withBase } from '../utils/paths';
       </div>
       <div class="teaching-panel">
         <div class="section-heading">
-          <p class="eyebrow" data-lang-zh="助教经历" data-lang-en="Teaching">助教经历</p>
-          <h2 data-lang-zh="助教经历" data-lang-en="Teaching Experience">助教经历</h2>
+          <p class="eyebrow" data-lang-zh="助教经历" data-lang-en="Teaching">Teaching</p>
+          <h2 data-lang-zh="助教经历" data-lang-en="Teaching Experience">Teaching Experience</h2>
         </div>
         <ol class="compact-list teaching-list">
           {
             profile.teachingExperience.map((item) => (
               <li>
-                <strong data-lang-zh={item.period} data-lang-en={item.periodEn}>{item.period}</strong>
-                <span data-lang-zh={item.title} data-lang-en={item.titleEn}>{item.title}</span>
-                <p data-lang-zh={`${item.role} · ${item.course}`} data-lang-en={`${item.roleEn} · ${item.courseEn}`}>
-                  {item.role} · {item.course}
-                </p>
-                <p data-lang-zh={item.description} data-lang-en={item.descriptionEn}>{item.description}</p>
+                <strong data-lang-zh={item.period} data-lang-en={item.periodEn}>{item.periodEn}</strong>
+                <span data-lang-zh={item.title} data-lang-en={item.titleEn}>{item.titleEn}</span>
+                <p data-lang-zh={`${item.role} · ${item.course}`} data-lang-en={`${item.roleEn} · ${item.courseEn}`}>{`${item.roleEn} · ${item.courseEn}`}</p>
+                <p data-lang-zh={item.description} data-lang-en={item.descriptionEn}>{item.descriptionEn}</p>
               </li>
             ))
           }
@@ -155,14 +147,11 @@ import { withBase } from '../utils/paths';
     <div class="container">
       <article class="wechat-panel">
         <div>
-          <p class="eyebrow" data-lang-zh="微信公众号" data-lang-en="WeChat Official Account">微信公众号</p>
-          <h2 data-lang-zh="扫码关注" data-lang-en="Scan to Follow">扫码关注</h2>
+          <p class="eyebrow" data-lang-zh="微信公众号" data-lang-en="WeChat Official Account">WeChat Official Account</p>
+          <h2 data-lang-zh="扫码关注" data-lang-en="Scan to Follow">Scan to Follow</h2>
           <p
             data-lang-zh="这里会同步部分科研记录、读书笔记和阶段性思考。"
-            data-lang-en="This account shares selected research records, reading notes, and personal reflections."
-          >
-            这里会同步部分科研记录、读书笔记和阶段性思考。
-          </p>
+            data-lang-en="This account shares selected research records, reading notes, and personal reflections.">This account shares selected research records, reading notes, and personal reflections.</p>
         </div>
         <img src={withBase('/images/wxgzh.jpg')} alt="微信公众号二维码" width="220" height="220" loading="lazy" />
       </article>

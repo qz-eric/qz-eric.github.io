@@ -18,13 +18,11 @@ const statusLabels: Record<CurrentWork['status'], string> = {
 
 <article class="current-work-card" id={work.id}>
   <div class="item-heading">
-    <span class="tag project-status" data-lang-zh={statusLabels[work.status]} data-lang-en={work.status}>
-      {statusLabels[work.status]}
-    </span>
-    <span data-lang-zh={work.titleZh} data-lang-en={work.title}>{work.titleZh}</span>
+    <span class="tag project-status" data-lang-zh={statusLabels[work.status]} data-lang-en={work.status}>{work.status}</span>
+    <span data-lang-zh={work.titleZh} data-lang-en={work.title}>{work.title}</span>
   </div>
-  <h3 data-lang-zh={work.titleZh} data-lang-en={work.title}>{work.titleZh}</h3>
-  <p data-lang-zh={work.summary} data-lang-en={work.summaryEn}>{work.summary}</p>
+  <h3 data-lang-zh={work.titleZh} data-lang-en={work.title}>{work.title}</h3>
+  <p data-lang-zh={work.summary} data-lang-en={work.summaryEn}>{work.summaryEn}</p>
   <div class="keyword-list">
     {work.tags.map((tag) => <span>{tag}</span>)}
   </div>
@@ -36,7 +34,7 @@ const statusLabels: Record<CurrentWork['status'], string> = {
         target={isExternal(work.href) ? '_blank' : undefined}
         rel={isExternal(work.href) ? 'noopener noreferrer' : undefined}
       >
-        <span data-lang-zh="查看研究脉络" data-lang-en="View research context">查看研究脉络</span>
+        <span data-lang-zh="查看研究脉络" data-lang-en="View research context">View research context</span>
       </a>
     )
   }

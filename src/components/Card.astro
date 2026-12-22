@@ -24,15 +24,15 @@ const cardHref = href ? withBase(href) : '';
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
     >
-      {eyebrow && <span class="eyebrow" data-lang-zh={eyebrow} data-lang-en={eyebrowEn ?? eyebrow}>{eyebrow}</span>}
-      <h3 data-lang-zh={title} data-lang-en={titleEn ?? title}>{title}</h3>
-      {description && <p data-lang-zh={description} data-lang-en={descriptionEn ?? description}>{description}</p>}
+      {eyebrow && <span class="eyebrow" data-lang-zh={eyebrow} data-lang-en={eyebrowEn ?? eyebrow}>{eyebrowEn ?? eyebrow}</span>}
+      <h3 data-lang-zh={title} data-lang-en={titleEn ?? title}>{titleEn ?? title}</h3>
+      {description && <p data-lang-zh={description} data-lang-en={descriptionEn ?? description}>{descriptionEn ?? description}</p>}
     </a>
   ) : (
     <article class="card">
-      {eyebrow && <span class="eyebrow" data-lang-zh={eyebrow} data-lang-en={eyebrowEn ?? eyebrow}>{eyebrow}</span>}
-      <h3 data-lang-zh={title} data-lang-en={titleEn ?? title}>{title}</h3>
-      {description && <p data-lang-zh={description} data-lang-en={descriptionEn ?? description}>{description}</p>}
+      {eyebrow && <span class="eyebrow" data-lang-zh={eyebrow} data-lang-en={eyebrowEn ?? eyebrow}>{eyebrowEn ?? eyebrow}</span>}
+      <h3 data-lang-zh={title} data-lang-en={titleEn ?? title}>{titleEn ?? title}</h3>
+      {description && <p data-lang-zh={description} data-lang-en={descriptionEn ?? description}>{descriptionEn ?? description}</p>}
     </article>
   )
 }

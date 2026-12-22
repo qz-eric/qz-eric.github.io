@@ -12,27 +12,24 @@ const selectedPublications = publications.filter((publication) => publication.st
 <Layout
   bodyClass="orbit-page"
   backdrop="/images/earth-orbit.webp"
-  title="研究"
-  description="当前研究项目、研究经历和正式成果入口。"
+  title="Research"
+  description="Zheng Qin, atmospheric science research and teaching at the University of Science and Technology of China."
 >
   <section class="page-hero compact">
     <div class="container">
-      <p class="eyebrow" data-lang-zh="研究" data-lang-en="Research">研究</p>
-      <h1 data-lang-zh="研究" data-lang-en="Research">研究</h1>
+      <p class="eyebrow" data-lang-zh="研究" data-lang-en="Research">Research</p>
+      <h1 data-lang-zh="研究" data-lang-en="Research">Research</h1>
       <p
         data-lang-zh="当前研究以卫星观测下的云与降水过程为主线，围绕东北冷涡、云微物理结构和机器学习反演组织。"
-        data-lang-en="My current research centers on cloud and precipitation processes observed by satellites, with a focus on the Northeast China Cold Vortex, cloud microphysical structures, and machine-learning retrieval."
-      >
-        当前研究以卫星观测下的云与降水过程为主线，围绕东北冷涡、云微物理结构和机器学习反演组织。
-      </p>
+        data-lang-en="My current research centers on cloud and precipitation processes observed by satellites, with a focus on the Northeast China Cold Vortex, cloud microphysical structures, and machine-learning retrieval.">My current research centers on cloud and precipitation processes observed by satellites, with a focus on the Northeast China Cold Vortex, cloud microphysical structures, and machine-learning retrieval.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section-heading">
-        <p class="eyebrow" data-lang-zh="当前研究" data-lang-en="Current Work">当前研究</p>
-        <h2 data-lang-zh="当前研究" data-lang-en="Current Work">当前研究</h2>
+        <p class="eyebrow" data-lang-zh="当前研究" data-lang-en="Current Work">Current Work</p>
+        <h2 data-lang-zh="当前研究" data-lang-en="Current Work">Current Work</h2>
       </div>
       <div class="card-grid">
         {currentWorks.map((work) => <CurrentWorkCard work={work} />)}
@@ -44,16 +41,16 @@ const selectedPublications = publications.filter((publication) => publication.st
     <div class="container two-column">
       <div>
         <div class="section-heading">
-          <p class="eyebrow" data-lang-zh="研究经历" data-lang-en="Experience">研究经历</p>
-          <h2 data-lang-zh="研究经历" data-lang-en="Research Experience">研究经历</h2>
+          <p class="eyebrow" data-lang-zh="研究经历" data-lang-en="Experience">Experience</p>
+          <h2 data-lang-zh="研究经历" data-lang-en="Research Experience">Research Experience</h2>
         </div>
         <ol class="compact-list">
           {
             profile.researchExperience.map((item) => (
               <li>
-                <strong data-lang-zh={item.period} data-lang-en={item.periodEn}>{item.period}</strong>
-                <span data-lang-zh={item.title} data-lang-en={item.titleEn}>{item.title}</span>
-                <p data-lang-zh={item.description} data-lang-en={item.descriptionEn}>{item.description}</p>
+                <strong data-lang-zh={item.period} data-lang-en={item.periodEn}>{item.periodEn}</strong>
+                <span data-lang-zh={item.title} data-lang-en={item.titleEn}>{item.titleEn}</span>
+                <p data-lang-zh={item.description} data-lang-en={item.descriptionEn}>{item.descriptionEn}</p>
               </li>
             ))
           }
@@ -61,13 +58,13 @@ const selectedPublications = publications.filter((publication) => publication.st
       </div>
       <div>
         <div class="section-heading">
-          <p class="eyebrow" data-lang-zh="入口" data-lang-en="Records">入口</p>
-          <h2 data-lang-zh="相关入口" data-lang-en="Related Pages">相关入口</h2>
+          <p class="eyebrow" data-lang-zh="入口" data-lang-en="Records">Records</p>
+          <h2 data-lang-zh="相关入口" data-lang-en="Related Pages">Related Pages</h2>
         </div>
         <div class="stack">
-          <a class="entry-card" href={withBase('/publications/')} data-lang-zh="发表成果" data-lang-en="Publications">发表成果</a>
-          <a class="entry-card" href={withBase('/activities/')} data-lang-zh="学术活动" data-lang-en="Academic Activities">学术活动</a>
-          <a class="entry-card" href={withBase('/resources/')} data-lang-zh="资料归档" data-lang-en="Resources Archive">资料归档</a>
+          <a class="entry-card" href={withBase('/publications/')} data-lang-zh="发表成果" data-lang-en="Publications">Publications</a>
+          <a class="entry-card" href={withBase('/activities/')} data-lang-zh="学术活动" data-lang-en="Academic Activities">Academic Activities</a>
+          <a class="entry-card" href={withBase('/resources/')} data-lang-zh="资料归档" data-lang-en="Resources Archive">Resources Archive</a>
         </div>
       </div>
     </div>
@@ -78,8 +75,8 @@ const selectedPublications = publications.filter((publication) => publication.st
       <section class="section soft-band">
         <div class="container">
           <div class="section-heading">
-            <p class="eyebrow" data-lang-zh="发表成果" data-lang-en="Publications">发表成果</p>
-            <h2 data-lang-zh="正式成果" data-lang-en="Peer-reviewed Publications">正式成果</h2>
+            <p class="eyebrow" data-lang-zh="发表成果" data-lang-en="Publications">Publications</p>
+            <h2 data-lang-zh="正式成果" data-lang-en="Peer-reviewed Publications">Peer-reviewed Publications</h2>
           </div>
           <div class="compact-publication-list">
             {

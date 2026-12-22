@@ -10,13 +10,10 @@ const hrefFor = (href: string) => (isExternal(href) || href.startsWith('#') ? hr
 <footer class="site-footer">
   <div class="footer-inner">
     <div>
-      <strong>{profile.siteName}</strong>
+      <strong>{profile.nameEn}</strong>
       <p
         data-lang-zh={`${profile.affiliation} · ${profile.location}`}
-        data-lang-en={`${profile.affiliationEn} · ${profile.locationEn}`}
-      >
-        {profile.affiliation} · {profile.location}
-      </p>
+        data-lang-en={`${profile.affiliationEn} · ${profile.locationEn}`}>{`${profile.affiliationEn} · ${profile.locationEn}`}</p>
     </div>
     <div class="footer-links">
       {
@@ -26,12 +23,12 @@ const hrefFor = (href: string) => (isExternal(href) || href.startsWith('#') ? hr
             target={isExternal(link.href) ? '_blank' : undefined}
             rel={isExternal(link.href) ? 'noopener noreferrer' : undefined}
           >
-            {link.label}
+            {link.label === '微信公众号' ? 'WeChat' : link.label}
           </a>
         ))
       }
       <a href={`mailto:${profile.email}`}>Email</a>
     </div>
-    <p class="footer-note">© {year} {profile.nameEn}. Built with Astro.</p>
+    <p class="footer-note">© {year} {profile.nameEn}. <a href="/works/">Writing</a> · <a href="/running/">Running</a></p>
   </div>
 </footer>

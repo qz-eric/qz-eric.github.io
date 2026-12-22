@@ -1,0 +1,17 @@
+---
+import Journal from '../../components/Journal.astro';
+import { frontmatter } from '../../journal/origin.md';
+import { withBase } from '../../utils/paths';
+---
+<Journal title="跑步手记">
+  <a class="entry" href={withBase('/running/origin/')}>
+    <svg viewBox="0 0 970 468" aria-label="红色跑道" role="img">
+      {Array.from({length:4},(_,i)=><path fill="none" stroke="#e7bfac" stroke-width="4" d={`M0 ${90+i*81} Q415 ${64+i*81} 970 ${218+i*79}`}/>)}
+    </svg>
+    <small>001 — THE BEGINNING</small>
+    <h1>{frontmatter.title}</h1>
+    <em>The Wind from Years Gone By.</em>
+    <p>关于奔跑、时间，以及那些尚未完成的故事。</p>
+    <footer>DECEMBER 2026 <span>CHAPTER 01</span></footer>
+  </a>
+</Journal>

@@ -30,21 +30,18 @@ const fullTextLabelEn = i18n?.fullTextLabel ?? resource.fullText?.label;
     <div class="resource-badges">
       <span class="tag resource">{resource.type}</span>
       <span class:list={['tag', 'resource-status', resource.status === 'Complete' ? 'complete' : 'todo']}>
-        <span data-lang-zh={statusLabel.zh} data-lang-en={statusLabel.en}>{statusLabel.zh}</span>
+        <span data-lang-zh={statusLabel.zh} data-lang-en={statusLabel.en}>{statusLabel.en}</span>
       </span>
     </div>
     <span
       data-lang-zh={`${resource.level} · ${resource.year}`}
-      data-lang-en={`${resourceLevelLabelsEn[resource.level]} · ${resource.year}`}
-    >
-      {resource.level} · {resource.year}
-    </span>
+      data-lang-en={`${resourceLevelLabelsEn[resource.level]} · ${resource.year}`}>{`${resourceLevelLabelsEn[resource.level]} · ${resource.year}`}</span>
   </div>
-  <h3 data-lang-zh={resource.title} data-lang-en={i18n?.title ?? resource.title}>{resource.title}</h3>
-  <p class="item-theme" data-lang-zh={resource.course} data-lang-en={i18n?.course ?? resource.course}>{resource.course}</p>
-  <p data-lang-zh={resource.description} data-lang-en={i18n?.description ?? resource.description}>{resource.description}</p>
+  <h3 data-lang-zh={resource.title} data-lang-en={i18n?.title ?? resource.title}>{i18n?.title ?? resource.title}</h3>
+  <p class="item-theme" data-lang-zh={resource.course} data-lang-en={i18n?.course ?? resource.course}>{i18n?.course ?? resource.course}</p>
+  <p data-lang-zh={resource.description} data-lang-en={i18n?.description ?? resource.description}>{i18n?.description ?? resource.description}</p>
   <div class="keyword-list">
-    {resource.tags.map((tag, index) => <span data-lang-zh={tag} data-lang-en={i18n?.tags[index] ?? tag}>{tag}</span>)}
+    {resource.tags.map((tag, index) => <span data-lang-zh={tag} data-lang-en={i18n?.tags[index] ?? tag}>{i18n?.tags[index] ?? tag}</span>)}
   </div>
   {
     resource.fullText && (
@@ -54,16 +51,13 @@ const fullTextLabelEn = i18n?.fullTextLabel ?? resource.fullText?.label;
         target={isExternal(resource.fullText.href) ? '_blank' : undefined}
         rel={isExternal(resource.fullText.href) ? 'noopener noreferrer' : undefined}
         data-lang-zh={resource.fullText.label}
-        data-lang-en={fullTextLabelEn}
-      >
-        {resource.fullText.label}
-      </a>
+        data-lang-en={fullTextLabelEn}>{fullTextLabelEn}</a>
     )
   }
   {
     visibleSections.length > 0 && (
       <div class="resource-sections">
-        <p class="resource-sections-title" data-lang-zh="章节 / 周次" data-lang-en="Sections">章节 / 周次</p>
+        <p class="resource-sections-title" data-lang-zh="章节 / 周次" data-lang-en="Sections">Sections</p>
         <div class="resource-section-list">
           {visibleSections.map((section) => (
             <a
@@ -72,9 +66,9 @@ const fullTextLabelEn = i18n?.fullTextLabel ?? resource.fullText?.label;
               target={isExternal(section.href) ? '_blank' : undefined}
               rel={isExternal(section.href) ? 'noopener noreferrer' : undefined}
             >
-              <span data-lang-zh={section.labelZh ?? section.label} data-lang-en={section.label}>{section.labelZh ?? section.label}</span>
-              <strong data-lang-zh={section.title} data-lang-en={section.titleEn ?? section.label}>{section.title}</strong>
-              {section.description && <small data-lang-zh={section.description} data-lang-en={section.label}>{section.description}</small>}
+              <span data-lang-zh={section.labelZh ?? section.label} data-lang-en={section.label}>{section.label}</span>
+              <strong data-lang-zh={section.title} data-lang-en={section.titleEn ?? section.label}>{section.titleEn ?? section.label}</strong>
+              {section.description && <small data-lang-zh={section.description} data-lang-en={section.label}>{section.label}</small>}
             </a>
           ))}
         </div>
@@ -84,10 +78,7 @@ const fullTextLabelEn = i18n?.fullTextLabel ?? resource.fullText?.label;
               class="resource-more"
               href={withBase(resourceDetailHref)}
               data-lang-zh={`还有 ${remainingSectionCount} 个章节，进入资料与笔记页查看。`}
-              data-lang-en={`${remainingSectionCount} more sections. View in Resources & Notes.`}
-            >
-              还有 {remainingSectionCount} 个章节，进入资料与笔记页查看。
-            </a>
+              data-lang-en={`${remainingSectionCount} more sections. View in Resources & Notes.`}>{`${remainingSectionCount} more sections. View in Resources & Notes.`}</a>
           )
         }
       </div>

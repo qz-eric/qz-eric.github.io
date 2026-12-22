@@ -1,5 +1,5 @@
 ---
-import { profile } from '../data/profile';
+
 import { resourceCategories, resourceCategoryLabelsEn, resourceCategorySlugs } from '../data/resources';
 import { stripBase, withBase } from '../utils/paths';
 
@@ -9,13 +9,18 @@ const resourceSubItems = resourceCategories.map((category) => ({
   labelEn: resourceCategoryLabelsEn[category]
 }));
 
-const navItems = [
-  { href: '/', labelZh: '首页', labelEn: 'Home' },
-  { href: '/about/', labelZh: '关于我', labelEn: 'About Me' },
-  { href: '/research/', labelZh: '研究', labelEn: 'Research' },
-  { href: '/publications/', labelZh: '发表成果', labelEn: 'Publications' },
-  { href: '/resources/', labelZh: '资料＆笔记', labelEn: 'Resources & Notes', children: resourceSubItems },
-  { href: '/teaching/', labelZh: '助教', labelEn: 'TA' }
+const personal = /^\/(works|running)/.test(Astro.url.pathname);
+const navItems: {href:string; labelEn:string; labelZh?:string; children?:typeof resourceSubItems}[] = personal ? [
+  {href:'/',labelEn:'Research Home'}, {href:'/works/',labelEn:'Writing'}, {href:'/running/',labelEn:'Running'}
+] : [
+  {href:'/',labelEn:'Home'},
+  {href:'/#about',labelEn:'About'},
+  {href:'/#education',labelEn:'Education'},
+  {href:'/#experience',labelEn:'Experience'},
+  {href:'/#projects',labelEn:'Projects'},
+  {href:'/#research',labelEn:'Research'},
+  {href:'/resources/',labelEn:'Resources',children:resourceSubItems},
+  {href:'/#contact',labelEn:'Contact'}
 ];
 
 const normalizePath = (path: string) => (path === '/' ? '/' : path.replace(/\/$/, ''));
@@ -30,17 +35,17 @@ const isActive = (href: string) => {
 ---
 
 <header class="site-header">
-  <a class="skip-link" href="#main-content" data-lang-zh="跳到正文" data-lang-en="Skip to content">跳到正文</a>
+  <a class="skip-link" href="#main-content" data-lang-zh="跳到正文" data-lang-en="Skip to content">Skip to content</a>
   <div class="header-inner">
-    <a class="brand" href={withBase('/')} aria-label="返回首页">
-      <strong>{profile.siteName}</strong>
+    <a class="brand" href={personal ? '/' + Astro.url.pathname.split('/')[1] + '/' : '/'} aria-label="Home">
+      <strong>{personal ? (Astro.url.pathname.startsWith('/works') ? 'Project Ultramarine' : 'The Long Run.') : 'Portfolio'}</strong>
     </a>
-    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" data-nav-toggle>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
       <span></span>
       <span></span>
       <span></span>
     </button>
-    <nav class="site-nav" aria-label="主导航" data-site-nav>
+    <nav class="site-nav" aria-label="Navigation" data-site-nav>
       {
         navItems.map((item) => (
           <div
@@ -54,22 +59,19 @@ const isActive = (href: string) => {
               aria-haspopup={item.children ? 'true' : undefined}
               aria-expanded={item.children ? 'false' : undefined}
             >
-              <span data-lang-zh={item.labelZh} data-lang-en={item.labelEn}>{item.labelZh}</span>
+              <span data-lang-zh={item.labelZh} data-lang-en={item.labelEn}>{item.labelEn}</span>
             </a>
             {
               item.children && (
                 <div class="nav-submenu" data-header-resource-menu>
-                  <strong data-lang-zh="资料分类" data-lang-en="Resource Sections">资料分类</strong>
+                  <strong data-lang-zh="资料分类" data-lang-en="Resource Sections">Resource Sections</strong>
                   <div>
                     {item.children.map((child) => (
                       <a
                         href={withBase(child.href)}
                         data-resource-subnav-link
                         data-lang-zh={child.labelZh}
-                        data-lang-en={child.labelEn}
-                      >
-                        {child.labelZh}
-                      </a>
+                        data-lang-en={child.labelEn}>{child.labelEn}</a>
                     ))}
                   </div>
                 </div>
@@ -79,42 +81,20 @@ const isActive = (href: string) => {
         ))
       }
     </nav>
-    <div class="language-switch" aria-label="语言切换">
-      <button type="button" data-lang-option="zh" aria-pressed="true">中文</button>
-      <button type="button" data-lang-option="en" aria-pressed="false">EN</button>
-    </div>
+
   </div>
 </header>
 
 <script>
   const toggle = document.querySelector('[data-nav-toggle]');
   const nav = document.querySelector('[data-site-nav]');
-  const langButtons = document.querySelectorAll<HTMLButtonElement>('[data-lang-option]');
-  const translatableNodes = document.querySelectorAll<HTMLElement>('[data-lang-zh][data-lang-en]');
   const resourceMenuParent = document.querySelector<HTMLElement>('[data-resource-menu-parent]');
   const resourceMenuTrigger = document.querySelector<HTMLAnchorElement>('[data-resource-menu-trigger]');
   const resourceSubnavLinks = document.querySelectorAll<HTMLAnchorElement>('[data-resource-subnav-link]');
-  const languageStorageKey = 'site-language';
 
   const setHeaderResourceMenuOpen = (isOpen: boolean) => {
     resourceMenuParent?.classList.toggle('is-subnav-open', isOpen);
     resourceMenuTrigger?.setAttribute('aria-expanded', String(isOpen));
-  };
-
-  const applyLanguage = (language?: string | null) => {
-    const normalized = language === 'en' ? 'en' : 'zh';
-    document.documentElement.lang = normalized === 'en' ? 'en' : 'zh-CN';
-    translatableNodes.forEach((node) => {
-      node.textContent = normalized === 'en'
-        ? node.dataset.langEn ?? ''
-        : node.dataset.langZh ?? '';
-    });
-    langButtons.forEach((button) => {
-      const isActive = button.dataset.langOption === normalized;
-      button.setAttribute('aria-pressed', String(isActive));
-      button.classList.toggle('is-active', isActive);
-    });
-    sessionStorage.setItem(languageStorageKey, normalized);
   };
 
   toggle?.addEventListener('click', () => {
@@ -122,6 +102,12 @@ const isActive = (href: string) => {
     toggle.setAttribute('aria-expanded', String(isOpen));
   });
 
+  nav?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) {
+      nav.classList.remove('is-open');
+      toggle?.setAttribute('aria-expanded','false');
+    }
+  });
   resourceMenuParent?.addEventListener('mouseenter', () => {
     setHeaderResourceMenuOpen(true);
   });
@@ -148,11 +134,4 @@ const isActive = (href: string) => {
     }
   });
 
-  langButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      applyLanguage(button.dataset.langOption);
-    });
-  });
-
-  applyLanguage(sessionStorage.getItem(languageStorageKey) ?? 'zh');
 </script>

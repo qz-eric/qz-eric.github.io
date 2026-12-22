@@ -19,18 +19,15 @@ const visibleGroups = groups
 
 <Layout
   title="Publications"
-  description="正式论文、预印本、研究软件与数据集归档。"
+  description="Zheng Qin, atmospheric science research and teaching at the University of Science and Technology of China."
 >
   <section class="page-hero compact">
     <div class="container">
-      <p class="eyebrow" data-lang-zh="发表成果" data-lang-en="Publications">发表成果</p>
-      <h1 data-lang-zh="发表成果" data-lang-en="Publications">发表成果</h1>
+      <p class="eyebrow" data-lang-zh="发表成果" data-lang-en="Publications">Publications</p>
+      <h1 data-lang-zh="发表成果" data-lang-en="Publications">Publications</h1>
       <p
         data-lang-zh="这里优先归档正式论文，同时为预印本、研究软件和数据集保留清晰的数据结构。"
-        data-lang-en="This page primarily archives peer-reviewed papers while keeping a clear structure for preprints, research software, and datasets."
-      >
-        这里优先归档正式论文，同时为预印本、研究软件和数据集保留清晰的数据结构。
-      </p>
+        data-lang-en="This page primarily archives peer-reviewed papers while keeping a clear structure for preprints, research software, and datasets.">This page primarily archives peer-reviewed papers while keeping a clear structure for preprints, research software, and datasets.</p>
     </div>
   </section>
 
@@ -43,16 +40,10 @@ const visibleGroups = groups
               <p
                 class="eyebrow"
                 data-lang-zh={publicationCategoryLabels[category]}
-                data-lang-en={publicationCategoryLabelsEn[category]}
-              >
-                {publicationCategoryLabels[category]}
-              </p>
+                data-lang-en={publicationCategoryLabelsEn[category]}>{publicationCategoryLabelsEn[category]}</p>
               <h2
                 data-lang-zh={publicationCategoryLabels[category]}
-                data-lang-en={publicationCategoryLabelsEn[category]}
-              >
-                {publicationCategoryLabels[category]}
-              </h2>
+                data-lang-en={publicationCategoryLabelsEn[category]}>{publicationCategoryLabelsEn[category]}</h2>
             </div>
             <div class="stack">
               {items.map((publication) => <PublicationItem publication={publication} />)}

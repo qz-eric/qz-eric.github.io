@@ -29,15 +29,12 @@ const activityToneClass: Record<Activity['type'], string> = {
             <span
               class="tag activity-tag"
               data-lang-zh={activityTypeLabels[item.type]}
-              data-lang-en={activityTypeLabelsEn[item.type]}
-            >
-              {activityTypeLabels[item.type]}
-            </span>
-            <span data-lang-zh={item.location} data-lang-en={item.locationEn}>{item.location}</span>
+              data-lang-en={activityTypeLabelsEn[item.type]}>{activityTypeLabelsEn[item.type]}</span>
+            <span data-lang-zh={item.location} data-lang-en={item.locationEn}>{item.locationEn}</span>
           </div>
-          <h3 data-lang-zh={item.title} data-lang-en={item.titleEn}>{item.title}</h3>
-          <p class="item-theme" data-lang-zh={item.theme} data-lang-en={item.themeEn}>{item.theme}</p>
-          <p data-lang-zh={item.description} data-lang-en={item.descriptionEn}>{item.description}</p>
+          <h3 data-lang-zh={item.title} data-lang-en={item.titleEn}>{item.titleEn}</h3>
+          <p class="item-theme" data-lang-zh={item.theme} data-lang-en={item.themeEn}>{item.themeEn}</p>
+          <p data-lang-zh={item.description} data-lang-en={item.descriptionEn}>{item.descriptionEn}</p>
           {item.links.length > 0 && (
             <div class="inline-links">
               {item.links.map((link) => (
@@ -46,7 +43,7 @@ const activityToneClass: Record<Activity['type'], string> = {
                   target={isExternal(link.href) ? '_blank' : undefined}
                   rel={isExternal(link.href) ? 'noopener noreferrer' : undefined}
                 >
-                  <span data-lang-zh={link.label} data-lang-en={link.labelEn ?? link.label}>{link.label}</span>
+                  <span data-lang-zh={link.label} data-lang-en={link.labelEn ?? link.label}>{link.labelEn ?? link.label}</span>
                 </a>
               ))}
             </div>

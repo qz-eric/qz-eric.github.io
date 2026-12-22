@@ -1,131 +1,98 @@
 ---
+import '@fortawesome/fontawesome-free/css/all.min.css';
 import Layout from '../components/Layout.astro';
-import CurrentWorkCard from '../components/CurrentWorkCard.astro';
 import SelectedPublication from '../components/SelectedPublication.astro';
-import ResourceItem from '../components/ResourceItem.astro';
 import { currentWorks } from '../data/currentWork';
 import { profile } from '../data/profile';
 import { publications } from '../data/publications';
-import { resourceCategories, resourceCategoryLabelsEn, resourceCategorySlugs, resources } from '../data/resources';
-import { withBase } from '../utils/paths';
-
-const selectedPublication =
-  publications.find((publication) => publication.graphicalAbstract?.showOnHome) ??
-  publications.find((publication) => publication.status === 'Published');
-
-const featuredResourceIds = [
-  'fluid-mechanics-course',
-  'atmospheric-physics-course',
-  'atmospheric-observation-course',
-  'advanced-atmospheric-dynamics',
-  'computational-fluid-dynamics',
-];
-const featuredResources = featuredResourceIds
-  .map((id) => resources.find((resource) => resource.id === id))
-  .filter((resource): resource is (typeof resources)[number] => Boolean(resource));
-
+const paper = publications.find(p => p.graphicalAbstract?.showOnHome) ?? publications[0];
 ---
-
-<Layout bodyClass="home-page" backdrop={profile.heroImage}>
-  <section class="hero">
-    <div class="hero-overlay">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">{profile.siteName}</p>
-          <h1 data-lang-zh={profile.formalNameCn} data-lang-en={profile.formalNameEn}>{profile.formalNameCn}</h1>
-          <p
-            class="hero-role"
-            data-lang-zh={`${profile.currentRole} · ${profile.affiliation}`}
-            data-lang-en={`${profile.currentRoleEn}, ${profile.affiliationEn}`}
-          >
-            {profile.currentRole} · {profile.affiliation}
-          </p>
-          <p class="hero-field" data-lang-zh="大气科学 · 卫星遥感 · 云微物理" data-lang-en="Atmospheric science · Satellite remote sensing · Cloud microphysics">大气科学 · 卫星遥感 · 云微物理</p>
-          <p
-            data-lang-zh={profile.bioShort}
-            data-lang-en={profile.bioShortEn}
-          >
-            {profile.bioShort}
-          </p>
-          <div class="hero-actions">
-            <a class="button" href={withBase('/research/')} data-lang-zh="研究" data-lang-en="Research">研究</a>
-            <a class="button secondary" href={withBase('/publications/')} data-lang-zh="发表成果" data-lang-en="Publications">发表成果</a>
-          </div>
-        </div>
-        <aside class="profile-panel" aria-label="个人概览">
-          <img class="profile-photo" src={withBase(profile.avatar)} alt={`${profile.formalNameCn} 个人照片`} width="320" height="420" />
-          <div>
-            <strong data-lang-zh={profile.nameCn} data-lang-en={profile.nameEn}>{profile.nameCn}</strong>
-            <span data-lang-zh={profile.affiliation} data-lang-en={profile.affiliationEn}>{profile.affiliation}</span>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </div>
-        </aside>
+<Layout bodyClass="faculty" image={profile.avatar}>
+  <section class="portrait">
+    <canvas aria-hidden="true"></canvas>
+    <div>
+      <img src={profile.avatar} alt="Zheng Qin" />
+      <h1>{profile.nameEn}</h1>
+      <h2>PhD Student in Geophysics</h2>
+      <p>University of Science and Technology of China</p>
+      <div class="profiles">
+        {profile.socialLinks.filter(l=>l.href.startsWith('https')).map(l=>
+          <a href={l.href} target="_blank" rel="noopener noreferrer" title={l.label} aria-label={l.label}>
+            <i class={l.label==='GitHub'?'fa-brands fa-github':l.label==='ORCID'?'fa-brands fa-orcid':'fa-solid fa-graduation-cap'}></i>
+          </a>)}
+        <a href={`mailto:${profile.email}`} title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
   </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow" data-lang-zh="当前研究" data-lang-en="Current Work">当前研究</p>
-        <h2 data-lang-zh="当前研究" data-lang-en="Current Work">当前研究</h2>
-      </div>
-      <div class="card-grid">
-        {currentWorks.map((work) => <CurrentWorkCard work={work} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section resource-note-band">
-    <div class="container">
-      <div class="section-heading split-heading">
-        <div>
-          <p class="eyebrow" data-lang-zh="资料与笔记" data-lang-en="Resources & Notes">资料与笔记</p>
-          <h2 data-lang-zh="资料＆笔记" data-lang-en="Resources & Notes">资料＆笔记</h2>
-          <p
-            class="section-summary"
-            data-lang-zh="分享流体力学、大气物理学、大气探测学、高等大气动力学与计算流体力学笔记，并归档数学讲义与助教资料。"
-            data-lang-en="Notes on fluid mechanics, atmospheric physics, atmospheric observation, advanced atmospheric dynamics, and computational fluid dynamics, alongside mathematics and teaching materials."
-          >
-            分享流体力学、大气物理学、大气探测学、高等大气动力学与计算流体力学笔记，并归档数学讲义与助教资料。
-          </p>
-        </div>
-        <div class="split-actions">
-          <a class="text-button" href={withBase('/resources/')} data-lang-zh="进入资料馆" data-lang-en="View resources">进入资料馆</a>
-        </div>
-      </div>
-      <nav class="resource-home-nav" aria-label="资料分类入口">
-        {
-          resourceCategories.map((category) => (
-            <a
-              href={withBase(`/resources/#resource-${resourceCategorySlugs[category]}`)}
-              data-lang-zh={category}
-              data-lang-en={resourceCategoryLabelsEn[category]}
-            >
-              {category}
-            </a>
-          ))
-        }
-      </nav>
-      <div class="resource-note-grid resources-only">
-        <div class="stack">
-          {featuredResources.map((resource) => <ResourceItem resource={resource} compact />)}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {
-    selectedPublication && (
-      <section class="section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow" data-lang-zh="代表成果" data-lang-en="Selected Publication">代表成果</p>
-            <h2 data-lang-zh="代表成果" data-lang-en="Selected Publication">代表成果</h2>
-          </div>
-          <SelectedPublication publication={selectedPublication} />
-        </div>
-      </section>
-    )
-  }
+  <div class="resume container">
+    <section id="about">
+      <h2>About Me</h2>
+      <p>I’m Zheng Qin, a PhD student at the School of Earth and Space Sciences, University of Science and Technology of China. I use satellite observations to study how clouds and precipitation evolve over the life cycle of the Northeast China Cold Vortex.</p>
+      <p>I also develop machine learning methods for retrieving precipitation from geostationary satellite observations.</p>
+      <a href="/about/">Full profile</a>
+    </section>
+    <section id="education">
+      <h2>Education</h2>
+      {profile.education.map(item=><article><small>{item.periodEn}</small><h3>{item.degreeEn}</h3><p>{item.institutionEn}</p></article>)}
+    </section>
+    <section id="experience">
+      <h2>Experience</h2>
+      {[...profile.researchExperience,...profile.teachingExperience].map(item=><article><small>{item.periodEn}</small><h3>{item.titleEn}</h3><p>{item.descriptionEn}</p></article>)}
+      <a href="/activities/">Academic activities</a> · <a href="/teaching/">Teaching</a> · <a href="/cv/">CV</a>
+    </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      {currentWorks.map(work=><article><h3><a href={work.href}>{work.title}</a></h3><p>{work.summaryEn}</p></article>)}
+    </section>
+    <section id="research">
+      <h2>Research</h2>
+      {paper && <SelectedPublication publication={paper} />}
+      <a href="/publications/">Publications</a> · <a href="/research/">Research interests</a> · <a href="/notes/">Notes</a>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>{profile.affiliationEn}</p>
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    </section>
+    <a class="beyond" href="/works/"><small>BEYOND ACADEMIA</small><strong>Hey, I’m building another world.</strong>Project Ultramarine · An ongoing science fiction project ↗</a>
+  </div>
 </Layout>
+<script>
+  const canvas = document.querySelector('canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const dots = Array.from({length:115},()=>({x:Math.random(),y:Math.random(),phase:Math.random()*6.28}));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function draw(time:number) {
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const scale=Math.min(devicePixelRatio,2);
+    if(canvas.width!==Math.round(w*scale)||canvas.height!==Math.round(h*scale)){
+      canvas.width=Math.round(w*scale);
+      canvas.height=Math.round(h*scale);
+    }
+    ctx.setTransform(scale,0,0,scale,0,0);
+    ctx.clearRect(0,0,w,h);
+    const points=dots.slice(0,Math.min(115,Math.round(w/11))).map(d=>[
+      d.x*w+Math.cos(time/7500+d.phase)*27,d.y*h+Math.sin(time/9000+d.phase)*30
+    ]);
+    points.forEach(([x,y],i)=>{
+      ctx.fillStyle='#2584cb66';
+      ctx.beginPath();ctx.arc(x,y,1.6,0,2*Math.PI);ctx.fill();
+      for(let j=0;j<i;j++){
+        const [a,b]=points[j],distance=Math.hypot(a-x,b-y);
+        if(distance>150)continue;
+        ctx.strokeStyle='rgba(40,121,193,'+(.26*(1-distance/150))+')';
+        ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(x,y);ctx.stroke();
+      }
+    });
+  }
+  let frame=0;
+  function loop(time:number){
+    draw(time);
+    if(!reduced.matches)frame=requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(([entry])=>{
+    cancelAnimationFrame(frame);
+    if(entry.isIntersecting)frame=requestAnimationFrame(loop);
+  }).observe(canvas);
+  window.addEventListener('resize',()=>draw(performance.now()));
+</script>
