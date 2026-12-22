@@ -7,6 +7,10 @@ title: 风从旧日吹来
 
 红色的塑胶跑道，主席台前五颜六色的气球，蓝白相间的校服，成都七中第三十八届田径运动会。照片中的我穿着一件灰白色的背心，胸前别着蓝色的七号号码布，脚上是一双如今已不知去向的蓝色运动鞋。
 
+<figure>
+  <img src="/images/running/origin/race.jpg" width="1536" height="1024" alt="高中运动会的红色跑道上，胸前别着蓝色七号号码布的我迎面跑来">
+</figure>
+
 最后一张照片里，我张开了双臂。
 
 跑道旁是正在鼓掌的同学，而在我的身后，还有尚未跑完这段路的人。
@@ -37,6 +41,14 @@ title: 风从旧日吹来
 
 这些经历被他写入了《当我谈跑步时，我谈些什么》。
 
+<figure>
+  <div class="photo-pair">
+    <img src="https://www.runsociety.com/wp-content/uploads/2016/10/Haruki-Murakami-Running-6.jpg" width="960" height="720" alt="村上春树沿海边跑步" loading="lazy" referrerpolicy="no-referrer">
+    <img src="https://runlovers.it/wp-content/uploads/2013/04/tumblr_mjahuzhmVG1qjd1kgo1_1280.jpg" width="980" height="550" alt="村上春树在希腊马拉松镇的纪念碑旁" loading="lazy" referrerpolicy="no-referrer">
+  </div>
+  <figcaption>村上春树，<a href="https://www.runsociety.com/inspiration/9-famous-celebrities-who-run-to-inspire-you/" target="_blank" rel="noopener noreferrer">海边跑步时（RunSociety）</a>与<a href="https://runlovers.it/2013/arte-di-correre-murakami-haruki/" target="_blank" rel="noopener noreferrer">马拉松镇的终点（Runlovers）</a>。</figcaption>
+</figure>
+
 我对这本书感兴趣的地方，在于一个以精神活动为职业的人，为何会如此郑重地对待自己的身体。
 
 作家似乎应该更多地生活在自己的精神世界中。人们想象中的作家，是坐在书桌前的，是伏案的，是在深夜的灯光下，与某些尚不存在于现实中的人物交谈的。
@@ -53,11 +65,11 @@ title: 风从旧日吹来
 
 ---
 
-今年秋天，在东北冷涡项目的结题评审会上，我认识了谢作威研究员。
+有一回，我认识了一位前辈。此前，我只在论文里见过这个名字。
 
-东北冷涡是我目前主要的研究方向之一。因此，能够在现实中与研究这一领域的老师交流，对我而言本就是一件令人高兴的事情。
+能和这位前辈当面聊聊研究，对我而言，本就是一件令人高兴的事情。
 
-而在科研之外，我发现谢老师也是一位跑步爱好者，有着每天跑步的习惯，也曾参加过马拉松比赛。
+后来我才知道，这位前辈也喜欢跑步。
 
 我记得自己在了解到这件事时，有一种很特别的欣喜。
 
@@ -75,7 +87,7 @@ title: 风从旧日吹来
 
 跑得快的人，未必是强大的人；而强大，似乎也并非某个可以被秒表完整记录的东西。
 
-谢老师与《强风吹拂》，现实与虚构中的两阵风，在那个秋天几乎同时吹到了我的身旁。
+那位前辈与《强风吹拂》，现实与虚构中的两阵风，在那个秋天几乎同时吹到了我的身旁。
 
 于是，在十一月，我重新开始了跑步。
 
@@ -130,6 +142,10 @@ title: 风从旧日吹来
 正如今天的我，重新看到了高中时的那几张照片。
 
 照片中的少年张开双臂。
+
+<figure class="portrait">
+  <img src="/images/running/origin/finish.jpg" width="898" height="1536" loading="lazy" alt="我在同学们的掌声中张开双臂，跑过终点">
+</figure>
 
 那一日的风向已经无从考证。
 

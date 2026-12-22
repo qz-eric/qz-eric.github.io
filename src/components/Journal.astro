@@ -32,6 +32,12 @@ const { title } = Astro.props;
   article {max-width:710px;margin:auto}
   article {font:18px/2 Georgia,"Songti SC",SimSun,serif}
   article h1 {line-height:1.4;margin-bottom:0}
+  article figure {margin:32px auto}
+  article figure.portrait {max-width:380px}
+  article figure img {display:block;width:100%;height:auto;border-radius:4px}
+  article .photo-pair {display:grid;grid-template-columns:1fr 1.336fr;gap:8px}
+  article figcaption {margin-top:10px;text-align:center;font:14px/1.8 Georgia,"Songti SC",SimSun,serif;color:#59695f}
+  article figcaption a {text-decoration:underline;text-underline-offset:3px;text-decoration-color:#adaca1}
   article p:first-of-type {color:#945342;margin:12px 0 48px}
   article p:last-child {text-align:right;margin:42px 0}
   article hr {width:64px;border:none;border-top:1px solid #ad6252;margin:50px auto}
