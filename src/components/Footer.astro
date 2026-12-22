@@ -32,6 +32,6 @@ const hrefFor = (href: string) => (isExternal(href) || href.startsWith('#') ? hr
       }
       <a href={`mailto:${profile.email}`}>Email</a>
     </div>
-    <p class="footer-note">© {year} {profile.nameEn}. Built with Astro.</p>
+    <p class="footer-note">© {year} {profile.nameEn}. <a href={withBase('/running/')}>The Long Run</a></p>
   </div>
 </footer>
