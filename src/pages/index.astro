@@ -1,5 +1,6 @@
 ---
 import '@fortawesome/fontawesome-free/css/all.min.css';
+import EarthScene from '../components/EarthScene.astro';
 import Layout from '../components/Layout.astro';
 import SelectedPublication from '../components/SelectedPublication.astro';
 import { currentWorks } from '../data/currentWork';
@@ -9,7 +10,7 @@ const paper = publications.find(p => p.graphicalAbstract?.showOnHome) ?? publica
 ---
 <Layout bodyClass="faculty" image={profile.avatar}>
   <section class="portrait">
-    <canvas aria-hidden="true"></canvas>
+    <EarthScene />
     <div>
       <img src={profile.avatar} alt="Zheng Qin" />
       <h1>{profile.nameEn}</h1>
@@ -57,42 +58,3 @@ const paper = publications.find(p => p.graphicalAbstract?.showOnHome) ?? publica
     <a class="beyond" href="/works/"><small>BEYOND ACADEMIA</small><strong>Hey, I’m building another world.</strong>Project Ultramarine · An ongoing science fiction project ↗</a>
   </div>
 </Layout>
-<script>
-  const canvas = document.querySelector('canvas')!;
-  const ctx = canvas.getContext('2d')!;
-  const dots = Array.from({length:115},()=>({x:Math.random(),y:Math.random(),phase:Math.random()*6.28}));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  function draw(time:number) {
-    const w=canvas.clientWidth,h=canvas.clientHeight;
-    const scale=Math.min(devicePixelRatio,2);
-    if(canvas.width!==Math.round(w*scale)||canvas.height!==Math.round(h*scale)){
-      canvas.width=Math.round(w*scale);
-      canvas.height=Math.round(h*scale);
-    }
-    ctx.setTransform(scale,0,0,scale,0,0);
-    ctx.clearRect(0,0,w,h);
-    const points=dots.slice(0,Math.min(115,Math.round(w/11))).map(d=>[
-      d.x*w+Math.cos(time/7500+d.phase)*27,d.y*h+Math.sin(time/9000+d.phase)*30
-    ]);
-    points.forEach(([x,y],i)=>{
-      ctx.fillStyle='#2584cb66';
-      ctx.beginPath();ctx.arc(x,y,1.6,0,2*Math.PI);ctx.fill();
-      for(let j=0;j<i;j++){
-        const [a,b]=points[j],distance=Math.hypot(a-x,b-y);
-        if(distance>150)continue;
-        ctx.strokeStyle='rgba(40,121,193,'+(.26*(1-distance/150))+')';
-        ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(x,y);ctx.stroke();
-      }
-    });
-  }
-  let frame=0;
-  function loop(time:number){
-    draw(time);
-    if(!reduced.matches)frame=requestAnimationFrame(loop);
-  }
-  new IntersectionObserver(([entry])=>{
-    cancelAnimationFrame(frame);
-    if(entry.isIntersecting)frame=requestAnimationFrame(loop);
-  }).observe(canvas);
-  window.addEventListener('resize',()=>draw(performance.now()));
-</script>

@@ -5,20 +5,42 @@ body.portfolio-site .site-header {background:#f7f5f2f5;box-shadow:none;border-bo
 .brand strong {font:bold 22px Georgia,serif;color:#1675be}
 .site-nav .nav-link {font:500 15px Arial,sans-serif;color:#282622;padding:8px 7px;background:none}
 .site-nav .nav-link:hover {color:#1273c2}
+@media(min-width:781px) {
+ .portfolio-site .brand {min-width:0}
+ .portfolio-site .brand strong {white-space:nowrap}
+ .portfolio-site .nav-submenu {left:auto;right:0;transform:translateY(-8px)}
+ .portfolio-site .nav-submenu::before {left:auto;right:32px}
+ .portfolio-site .nav-item-wrap:is(.is-subnav-open,:focus-within) .nav-submenu {transform:none}
+}
+@media(min-width:781px) and (max-width:960px) {
+ .portfolio-site .site-nav .nav-link {padding-inline:4px;font-size:14px}
+}
+body.faculty::before,body.faculty::after {display:none}
 .faculty .portrait {
- display:grid;place-items:center;min-height:calc(100svh - 60px);position:relative;text-align:center;
- background:radial-gradient(ellipse at 24% 42%,#dcdedf,transparent 62%),linear-gradient(130deg,#efeeeb,#efe6dc);
- padding:45px 18px;
+ display:grid;place-items:center;min-height:calc(94svh - 60px);position:relative;text-align:center;
+ background:#030812 url('/images/earth-orbit.webp') center/cover;
+ padding:42px 18px 62px;
 }
 .portrait canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.portrait>div {position:relative}
+.portrait canvas.ready {background:#030812}
+.portrait>div {position:relative;text-shadow:0 2px 10px #020710,0 0 32px #020710}
+.orbit-control {
+ position:absolute;bottom:18px;right:4%;width:40px;height:40px;border:1px solid #ffffff65;
+ border-radius:50%;background:#0510209c;color:white;font-size:15px;
+}
+.orbit-control:hover,.orbit-control:focus-visible {background:#133b5c}
 .portrait img {display:block;margin:auto;width:min(350px,65vw,40svh);aspect-ratio:1;object-fit:cover;object-position:50% 65%;border-radius:50%;padding:5px;border:5px solid transparent;background:linear-gradient(#fff9f1,#fff9f1) padding-box,linear-gradient(130deg,#1975bc,#df774a) border-box;box-shadow:0 12px 40px #26222136}
-.portrait h1 {font:bold 60px Georgia,serif;color:#211f1c;margin:32px 0 20px}
-.portrait h2 {font:600 24px Arial,sans-serif;color:#1477c7;margin:0}
-.portrait p {font:16px/1.6 Arial,sans-serif;color:#595651;margin:10px auto 28px}
+.portrait h1 {font:bold 60px Georgia,serif;color:#fff;margin:32px 0 20px}
+.portrait h2 {font:600 24px Arial,sans-serif;color:#98d8ff;margin:0}
+.portrait p {font:16px/1.6 Arial,sans-serif;color:#f1f6fc;margin:10px auto 28px}
 .profiles {display:flex;justify-content:center;gap:21px}
-.profiles a {font-size:23px;color:#706c65}
-.profiles a:hover {color:#1477c7}
+.profiles a {font-size:23px;color:#e8f2fc}
+.profiles a:hover {color:#98d8ff}
+@media(max-width:600px) {
+ .portrait h1 {font-size:46px;margin:24px 0 12px}
+ .portrait h2 {font-size:20px}
+ .portrait p {max-width:290px;margin-bottom:18px;text-wrap:balance}
+}
 .resume {max-width:960px}
 .resume section {padding:68px 0;border-bottom:1px solid #dedbd7;scroll-margin-top:60px}
 .resume h2 {font:bold 36px Georgia,serif;margin-bottom:26px}

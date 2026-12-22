@@ -1,0 +1,131 @@
+<canvas class="orbit" aria-hidden="true"></canvas>
+<button type="button" class="orbit-control" aria-label="Pause rotation" title="Pause rotation" hidden>
+  <i class="fa-solid fa-pause" aria-hidden="true"></i>
+</button>
+
+<script>
+  import {
+    AdditiveBlending, BackSide, BufferGeometry, Float32BufferAttribute, Mesh, OrthographicCamera,
+    Points, PointsMaterial, Scene, ShaderMaterial, SphereGeometry, TextureLoader, WebGLRenderer
+  } from 'three';
+
+  async function initEarth(canvas: HTMLCanvasElement) {
+    const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
+    if (!context) return;
+    const control = document.querySelector<HTMLButtonElement>('.orbit-control')!;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const renderer = new WebGLRenderer({ canvas, context, alpha: true });
+    const scene = new Scene();
+    const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 60);
+    camera.position.z = 30;
+
+    // Three.js planet maps: https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets
+    const loader = new TextureLoader();
+    const [day, night, terrain] = await Promise.all(
+      ['day', 'night', 'bump_roughness_clouds'].map(name =>
+        loader.loadAsync('/images/earth_' + name + '_4096.jpg'))
+    );
+    const geometry = new SphereGeometry(1, 128, 96);
+    const vertexShader = `
+      varying vec2 coords;
+      varying vec3 surface;
+      void main() {
+        coords = uv;
+        surface = normalMatrix * normal;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+      }`;
+    const earth = new Mesh(geometry, new ShaderMaterial({
+      uniforms: { day: {value:day}, night: {value:night}, terrain: {value:terrain} },
+      vertexShader,
+      fragmentShader: `
+        uniform sampler2D day, night, terrain;
+        varying vec2 coords;
+        varying vec3 surface;
+        void main() {
+          vec3 n = normalize(surface);
+          float sun = dot(n, normalize(vec3(0.92, 0.14, -0.34)));
+          float lit = smoothstep(-0.2, 0.26, sun);
+          float rim = pow(1. - max(n.z, 0.), 3.);
+          vec3 map = texture2D(terrain, coords).rgb;
+          vec3 land = texture2D(day, coords).rgb * vec3(0.85, 1.05, 1.22);
+          vec3 clouds = mix(land, vec3(1.), smoothstep(0.12, 0.93, map.b));
+          vec3 dark = texture2D(night, coords).rgb * vec3(2.4, 1.85, 1.25);
+          vec3 color = mix(dark + clouds * 0.055, clouds * (0.46 + 0.65 * max(sun,0.)), lit);
+          color += vec3(0.19, 0.55, 0.94) * rim * (0.42 + lit);
+          gl_FragColor = vec4(color, 1.);
+        }`
+    }));
+    const air = new Mesh(geometry, new ShaderMaterial({
+      vertexShader,
+      fragmentShader: `
+        varying vec3 surface;
+        void main() {
+          vec3 n = normalize(surface);
+          float sun = clamp(dot(n.xy, vec2(0.87, 0.56)), 0., 1.);
+          float edge = pow(clamp((1. - length(n.xy)) * 11., 0., 1.), 5.);
+          gl_FragColor = vec4(vec3(0.2, 0.57, 1.), edge * (0.15 + sun));
+        }`,
+      transparent: true, blending: AdditiveBlending, side: BackSide, depthWrite: false
+    }));
+    const stars = new BufferGeometry();
+    stars.setAttribute('position', new Float32BufferAttribute(
+      Array.from({length: 1600}, () => [Math.random()*6-3, Math.random()*2-1, -2]).flat(), 3
+    ));
+    const sky = new Points(stars, new PointsMaterial({
+      color: 0xaccbf2, transparent: true, opacity: 0.48, size: 1.1, sizeAttenuation: false
+    }));
+    scene.add(sky, earth, air);
+
+    // Start above East Asia. The axial tilt stays fixed as the surface rotates.
+    earth.rotation.set(-0.46, 2.38, -0.18, 'ZXY');
+    let moving = !motion.matches;
+    let visible = true;
+    let previous = 0;
+    let frame = 0;
+    function render(time: number) {
+      if (moving && previous) earth.rotation.y += Math.min(time - previous, 100) * 0.000026;
+      previous = time;
+      renderer.render(scene, camera);
+      if (moving && visible && !document.hidden) frame = requestAnimationFrame(render);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      previous = 0;
+      if (visible && !document.hidden) frame = requestAnimationFrame(render);
+      control.title = moving ? 'Pause rotation' : 'Resume rotation';
+      control.setAttribute('aria-label', control.title);
+      control.firstElementChild!.className = moving ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+    }
+    function resize() {
+      const {clientWidth: width, clientHeight: height} = canvas;
+      const aspect = width / height;
+      const compact = width <= 760;
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+      renderer.setSize(width, height, false);
+      camera.left = -aspect;
+      camera.right = aspect;
+      camera.updateProjectionMatrix();
+      const radius = 1.22 * aspect + 0.58;
+      earth.scale.setScalar(radius);
+      earth.position.set((compact ? 0.58 : 0.95) * aspect, -radius - (compact ? 0.64 : 0.23), 0);
+      air.position.copy(earth.position);
+      air.scale.setScalar(radius * 1.095);
+      sky.scale.x = Math.max(1, aspect / 3);
+      sync();
+    }
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(canvas);
+    control.addEventListener('click', () => { moving = !moving; sync(); });
+    motion.addEventListener('change', () => { moving = !motion.matches; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    control.hidden = false;
+    canvas.classList.add('ready');
+    resize();
+  }
+
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.orbit');
+  if (canvas) initEarth(canvas).catch(error => console.warn('Using static Earth image', error));
+</script>
