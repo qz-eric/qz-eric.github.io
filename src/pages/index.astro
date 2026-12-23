@@ -30,8 +30,7 @@ const paper = publications.find(p => p.graphicalAbstract?.showOnHome) ?? publica
   <div class="resume container">
     <section id="about">
       <h2>About Me</h2>
-      <p>I’m Zheng Qin, a PhD student at the School of Earth and Space Sciences, University of Science and Technology of China. I use satellite observations to study how clouds and precipitation evolve over the life cycle of the Northeast China Cold Vortex.</p>
-      <p>I also develop machine learning methods for retrieving precipitation from geostationary satellite observations.</p>
+      {profile.bioLongEn.map(paragraph => <p>{paragraph}</p>)}
       <a href="/about/">Full profile</a>
     </section>
     <section id="education">

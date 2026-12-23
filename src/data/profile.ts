@@ -84,23 +84,23 @@ export const profile = {
     'Scientific writing, academic communication, and knowledge archiving'
   ],
   bioShort:
-    '我研究卫星观测下的云与降水过程，当前关注东北冷涡生命周期、云微物理结构及机器学习反演。这里保存我的论文、科研记录、课程资料与长期思考。',
+    '我用卫星观测研究两个相互关联的问题：一场冷涡中，云是如何演变的？从太空看到的云，又能告诉我们多少关于地面降雨的信息？',
   bioShortEn:
-    'I study cloud and precipitation processes using satellite observations, statistical methods, and machine learning. This website archives my research records, teaching materials, and long-term ideas.',
+    'How do clouds evolve within a cold vortex, and what can they tell us about rainfall at the surface? I use satellite observations to study both questions.',
 
   bioLong: [
-    '我的研究主要围绕卫星遥感观测、云微物理和机器学习展开。目前的工作聚焦东北冷涡背景下的云微物理特征分析，利用卫星数据研究不同天气系统中的云类型、云微物理性质及其空间分布规律。',
+    '我是秦政，中国科学技术大学地球和空间科学学院地球物理学博士研究生。我最初用 WRF 模式研究东亚风场，如今更多地从卫星观测中追踪云和降水的变化。',
 
-    '我也在整理基于静止气象卫星的云微物理参数反演与机器学习降水反演思路，关注模型基线、特征解释、资料误差和物理约束如何进入实际科研流程。',
+    '我特别关注东北冷涡。随着冷涡形成、发展和消散，我研究云中水滴与冰晶的大小和分布如何变化。我也利用机器学习方法，从静止气象卫星观测中估算地面降雨量。',
 
-    '这个网站记录我的论文、科研记录、课程资料和助教归档，也保存个人思考。'
+    '科研之外，我为高中生辅导物理和数学，也在线讲授 AP 微积分。闲暇时，我喜欢跑步、骑行和写作，也在学着做菜。'
   ],
   bioLongEn: [
-    'My research focuses on satellite remote sensing, cloud microphysics, and machine learning. Current work examines cloud microphysical characteristics under the Northeast China Cold Vortex using satellite data, with attention to cloud types, microphysical properties, and spatial structures within weather systems.',
+    'I’m Zheng Qin, a PhD student in geophysics at the School of Earth and Space Sciences, University of Science and Technology of China. My early research focused on modeling winds over East Asia with WRF. Today, I use satellite observations to study clouds and precipitation.',
 
-    'I am also organizing ideas on cloud microphysical retrieval and machine-learning-based precipitation estimation using geostationary satellite observations, with interest in baselines, feature interpretation, data uncertainty, and physical constraints in reproducible research workflows.',
+    'I’m particularly interested in the Northeast China Cold Vortex. As a vortex forms, matures and dissipates, I study how the size and distribution of water droplets and ice crystals change within its clouds. I also develop machine learning methods to estimate rainfall at the surface from geostationary satellite observations.',
 
-    'This website records my papers, research records, course materials, and teaching archives, while also preserving personal reflections.'
+    'Outside my research, I tutor high school students in physics and mathematics and teach AP Calculus online. In my free time, I enjoy running, cycling and writing. I’m also learning to cook.'
   ],
   education: [
     {
