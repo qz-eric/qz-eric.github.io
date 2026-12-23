@@ -3,25 +3,27 @@ import { withBase } from '../utils/paths';
 
 interface Props {
   items: { title: string; summary: string; href: string; image: string; alt: string }[];
-  research?: boolean;
+  variant?: 'project' | 'research' | 'blog';
 }
 
-const { items, research = false } = Astro.props;
+const { items, variant = 'project' } = Astro.props;
+const blog = variant === 'blog';
+const research = variant === 'research';
 ---
-<div class:list={['portfolio-grid', { research }]}>
+<div class:list={['portfolio-grid', { research, blog }]}>
   {items.map(({ image, alt, title, summary, href }) => {
     const external = href.startsWith('https://');
     const github = href.startsWith('https://github.com/');
     return (
-      <a class={research ? 'research-topic' : 'project'} href={withBase(href)} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+      <a class={research ? 'research-topic' : variant} href={withBase(href)} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
         <div class="figure">
-          <img class:list={{ photo: image === 'satellite' }} src={withBase(`/images/projects/${image}.webp`)} alt={alt} loading="lazy" />
+          <img class:list={{ photo: image === 'satellite' }} src={withBase(blog ? image : `/images/projects/${image}.webp`)} alt={alt} loading="lazy" />
         </div>
         <h3>{title}</h3>
         <p>{summary}</p>
         <span>
           {github && <i class="fa-brands fa-github" aria-hidden="true"></i>}
-          {research ? 'View research' : github ? 'View project on GitHub' : 'View project'}
+          {blog ? 'Read more' : research ? 'View research' : github ? 'View project on GitHub' : 'View project'}
           <i class={external ? 'fa-solid fa-arrow-up-right-from-square' : 'fa-solid fa-arrow-right'} aria-hidden="true"></i>
         </span>
       </a>
@@ -70,6 +72,10 @@ const { items, research = false } = Astro.props;
     font: 600 14px/1.4 Arial, sans-serif;
   }
   .portfolio-grid span i:last-child {font-size: 12px}
+  .blog .figure {aspect-ratio: 2.5}
+  .blog .figure img {padding: 0; object-fit: cover; object-position: center 60%}
+  .blog span {align-self: flex-start; border: 1px solid currentColor; border-radius: 24px; padding: 7px 15px}
+  .blog a:is(:hover, :focus-visible) span {background: #1469a5; border-color: #1469a5; color: white}
   .research {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px}
   .research h3 {font-size: 19px}
   .research .figure {aspect-ratio: 1.7}

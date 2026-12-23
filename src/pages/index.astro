@@ -35,7 +35,13 @@ const paper = publications.find(p => p.graphicalAbstract?.showOnHome) ?? publica
     </section>
     <section id="education">
       <h2>Education</h2>
-      {profile.education.map(item=><article><small>{item.periodEn}</small><h3>{item.degreeEn}</h3><p>{item.institutionEn}</p></article>)}
+      {profile.education.map(item => (
+        <article>
+          <h3>{item.degreeEn}</h3>
+          <small>{item.periodEn}</small>
+          <p>{item.institutionEn}</p>
+        </article>
+      ))}
     </section>
     <section id="experience">
       <h2>Experience</h2>
@@ -48,15 +54,33 @@ const paper = publications.find(p => p.graphicalAbstract?.showOnHome) ?? publica
     </section>
     <section id="research">
       <h2>Research</h2>
-      <PortfolioGrid research items={currentWorks.map(({ title, href, preview }) => ({ title, href, ...preview }))} />
+      <PortfolioGrid variant="research" items={currentWorks.map(({ title, href, preview }) => ({ title, href, ...preview }))} />
       {paper && <SelectedPublication publication={paper} />}
       <a href="/publications/">Publications</a> · <a href="/research/">Research interests</a> · <a href="/notes/">Notes</a>
+    </section>
+    <section id="blog">
+      <h2>Other Worlds</h2>
+      <PortfolioGrid variant="blog" items={[
+        {
+          title: 'Project Ultramarine',
+          summary: 'My fiction and essays, including an ongoing story about humans and machines.',
+          href: '/works/',
+          image: '/images/ultramarine.png',
+          alt: ''
+        },
+        {
+          title: 'The Long Run',
+          summary: 'A running journal, from my first races on the school track to the miles I run today.',
+          href: '/running/',
+          image: '/images/running/track.svg',
+          alt: ''
+        }
+      ]} />
     </section>
     <section id="contact">
       <h2>Contact</h2>
       <p>{profile.affiliationEn}</p>
       <a href={`mailto:${profile.email}`}>{profile.email}</a>
     </section>
-    <a class="beyond" href="/works/"><small>BEYOND ACADEMIA</small><strong>Hey, I’m building another world.</strong>Project Ultramarine · An ongoing science fiction project ↗</a>
   </div>
 </Layout>

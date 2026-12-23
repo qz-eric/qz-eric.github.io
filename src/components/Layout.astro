@@ -133,29 +133,33 @@ const ogImage = image && new URL(withBase(image), Astro.site ?? Astro.url).toStr
     const targets = [
       ...revealTargets,
       ...document.querySelectorAll<HTMLElement>(
-        '.resume section > h2, #about > p, .resume section > article, .portfolio-grid > a, .resume .beyond, main .education-list > li, main .compact-list > li'
+        '.resume section > h2, #about > p, .resume section > article, .portfolio-grid > a, main .education-list > li, main .compact-list > li'
       )
     ];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const initialized = new WeakSet<Element>();
+    const reveals = new WeakMap<Element, Animation>();
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
+        // Leave the initial viewport (including direct anchor visits) fully visible.
+        if (!initialized.has(target)) {
+          initialized.add(target);
+          continue;
+        }
+        // The slide itself can briefly move a target back across the viewport edge.
+        if (!isIntersecting || reveals.get(target)?.playState === 'running') continue;
         if (reducedMotion.matches || target.matches(':target, :focus-within')) continue;
         const delay = target.matches('.portfolio-grid > a') && window.innerWidth > 900
           ? Array.from(target.parentElement!.children).indexOf(target) % 3 * 100
           : 0;
-        target.animate(
+        reveals.set(target, target.animate(
           [{ opacity: 0, translate: '0 64px' }, { opacity: 1, translate: '0 0' }],
           { duration: 750, easing: 'ease', delay, fill: 'backwards' }
-        );
+        ));
       }
     });
 
-    // Keep the initial viewport and direct anchor visits readable without waiting for animation.
-    for (const target of new Set(targets)) {
-      if (target.getBoundingClientRect().top >= window.innerHeight) observer.observe(target);
-    }
+    for (const target of new Set(targets)) observer.observe(target);
   } else if (shouldAnimateReveal) {
     const initialViewportBottom = window.innerHeight + 48;
     const revealTarget = (target: HTMLElement) => {
