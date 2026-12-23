@@ -3,7 +3,7 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import EarthScene from '../components/EarthScene.astro';
 import Layout from '../components/Layout.astro';
 import SelectedPublication from '../components/SelectedPublication.astro';
-import { currentWorks } from '../data/currentWork';
+import ProjectGrid from '../components/ProjectGrid.astro';
 import { profile } from '../data/profile';
 import { publications } from '../data/publications';
 const paper = publications.find(p => p.graphicalAbstract?.showOnHome) ?? publications[0];
@@ -43,7 +43,7 @@ const paper = publications.find(p => p.graphicalAbstract?.showOnHome) ?? publica
     </section>
     <section id="projects">
       <h2>Projects</h2>
-      {currentWorks.map(work=><article><h3><a href={work.href}>{work.title}</a></h3><p>{work.summaryEn}</p></article>)}
+      <ProjectGrid />
     </section>
     <section id="research">
       <h2>Research</h2>
