@@ -1,28 +1,23 @@
 ---
-import { Image } from 'astro:assets';
-import forecast from '../assets/projects/forecast-24h.jpeg';
-import vortex from '../assets/projects/vortex.png';
-import satellite from '../assets/projects/satellite.png';
-import microphysics from '../assets/projects/microphysics.png';
 import { currentWorks } from '../data/currentWork';
 import { withBase } from '../utils/paths';
 
 const research = [
   {
     id: 'nccv-life-cycle',
-    image: vortex,
+    image: 'vortex',
     alt: 'Frequency and spatial distribution of nine cloud types in cold vortices',
     summary: 'I track how cloud structure and precipitation change as a Northeast China Cold Vortex forms, matures and dissipates.'
   },
   {
     id: 'ml-precipitation-retrieval',
-    image: satellite,
+    image: 'satellite',
     alt: 'A satellite scanning the atmosphere from orbit',
     summary: 'I use multispectral satellite observations and reanalysis data to estimate rainfall and investigate what drives each prediction.'
   },
   {
     id: 'satellite-cloud-microphysics',
-    image: microphysics,
+    image: 'microphysics',
     alt: 'Liquid and ice particle sizes and water paths by radius and direction',
     summary: 'I compare cloud particle sizes and water paths across cloud types using satellite measurements of liquid droplets and ice crystals.'
   }
@@ -31,7 +26,7 @@ const projects = [
   {
     title: 'Numerical Weather Prediction',
     summary: 'In five introductory labs during my final undergraduate year, I went from Python and Fortran basics to mapping winds and making a 24-hour forecast of wind and geopotential height over East Asia.',
-    image: forecast,
+    image: 'forecast-24h',
     alt: 'East Asia at forecast hour 24: geopotential height and wind barbs',
     href: 'https://github.com/qz-eric/Num_Predict_and_Simu'
   },
@@ -47,7 +42,7 @@ const projects = [
     return (
       <a class="project" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
         <div class="figure">
-          <Image class:list={{ photo: image === satellite }} src={image} alt={alt} width={840} quality={90} loading="lazy" />
+          <img class:list={{ photo: image === 'satellite' }} src={withBase(`/images/projects/${image}.webp`)} alt={alt} loading="lazy" />
         </div>
         <h3>{title}</h3>
         <p>{summary}</p>
