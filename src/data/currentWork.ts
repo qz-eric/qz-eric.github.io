@@ -7,13 +7,19 @@ export interface CurrentWork {
   status: CurrentWorkStatus;
   summary: string;
   summaryEn: string;
-  href?: string;
+  href: string;
+  preview: { image: string; alt: string; summary: string };
   tags: string[];
 }
 
 export const currentWorks: CurrentWork[] = [
   {
     id: 'nccv-life-cycle',
+    preview: {
+      image: 'vortex',
+      alt: 'Frequency and spatial distribution of nine cloud types in cold vortices',
+      summary: 'I track how cloud structure and precipitation change as a Northeast China Cold Vortex forms, matures and dissipates.'
+    },
     title: 'Northeast China Cold Vortex Life Cycle',
     titleZh: '东北冷涡生命周期',
     status: 'Active',
@@ -26,6 +32,11 @@ export const currentWorks: CurrentWork[] = [
   },
   {
     id: 'ml-precipitation-retrieval',
+    preview: {
+      image: 'satellite',
+      alt: 'A satellite scanning the atmosphere from orbit',
+      summary: 'I use multispectral satellite observations and reanalysis data to estimate rainfall and investigate what drives each prediction.'
+    },
     title: 'Machine-Learning Precipitation Retrieval',
     titleZh: '机器学习降水反演',
     status: 'Ongoing',
@@ -38,6 +49,11 @@ export const currentWorks: CurrentWork[] = [
   },
   {
     id: 'satellite-cloud-microphysics',
+    preview: {
+      image: 'microphysics',
+      alt: 'Liquid and ice particle sizes and water paths by radius and direction',
+      summary: 'I compare cloud particle sizes and water paths across cloud types using satellite measurements of liquid droplets and ice crystals.'
+    },
     title: 'Satellite Cloud Microphysics',
     titleZh: '卫星云微物理',
     status: 'Exploratory',
