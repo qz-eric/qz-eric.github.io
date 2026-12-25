@@ -8,7 +8,7 @@ export const defaultLimits: HeartRateLimits = [133, 152, 165, 170, 179];
 export type Run = {
   suffix?: string; // Stable URL suffix for same-day or undated runs.
   splits?: Split[];
-  tail?: { km: number; time: string; pace: string; bpm: number };
+  tail?: { km: number; time: string; pace: string; bpm?: number };
   date: string; // YYYY-MM-DD, or YYYY-MM for an undated session
   when?: string;
   km: number;
@@ -31,6 +31,11 @@ export const bests = [
 ];
 
 export const runs: Run[] = [
+  {
+    date: '2026-12-25', km: 5, time: '44:18', pace: '8:51', bpm: 151, title: '户外跑步',
+    splits: [['8:38',148], ['9:05',148], ['8:48',151], ['9:05',151], ['8:35',154]],
+    note: 'Keep 的 5 公里分段用时为 44:11，平均配速 8′50″/km，平均心率 150 次/分。训练总览用时 44:18，相差 7 秒。'
+  },
   {
     splits: [
       ['8:01',147], ['8:34',150], ['8:55',149], ['8:49',149], ['8:28',150],
@@ -56,6 +61,12 @@ export const runs: Run[] = [
   {
     splits: [['8:40',147], ['8:43',149], ['8:37',149], ['8:24',152], ['8:42',152]],
     date: '2026-12-11', km: 5.02, time: '43:24', pace: '8:37', bpm: 150, title: '轻松跑' },
+  {
+    date: '2026-12-07', km: 1.77, time: '14:44', pace: '8:17', bpm: 95, title: '户外跑步',
+    splits: [['7:53',146]],
+    tail: { km: 0.77, time: '6:51', pace: '8:48' },
+    note: '训练时长 14:44，总时长 33:01。Keep 总览显示平均心率 95 次/分，最后 0.77 公里未显示心率。'
+  },
   {
     splits: [['6:51',164], ['7:28',173], ['8:08',174], ['7:33',178], ['7:20',183]],
     date: '2026-12-05', km: 5, time: '37:20', pace: '7:28', bpm: 174, title: '校园马拉松', note: '大风缩程，取 5 公里分段成绩。' },
