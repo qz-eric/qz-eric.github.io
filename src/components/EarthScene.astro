@@ -10,8 +10,21 @@
   } from 'three';
 
   async function initEarth(canvas: HTMLCanvasElement) {
+    const { connection, deviceMemory } = navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+      deviceMemory?: number;
+    };
+    const network = connection?.effectiveType;
+    if (connection?.saveData || network === 'slow-2g' || network === '2g') return;
+
     const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
     if (!context) return;
+    const limit = context.getParameter(context.MAX_TEXTURE_SIZE);
+    if (limit < 2048) return;
+    // Pick once, including landscape phones. Resizing must not start a second set.
+    const compactMaps = canvas.clientWidth <= 760 || matchMedia('(pointer: coarse)').matches
+      || (deviceMemory ?? Infinity) <= 4 || network === '3g' || limit < 4096;
+
     const control = document.querySelector<HTMLButtonElement>('.orbit-control')!;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const renderer = new WebGLRenderer({ canvas, context, alpha: true });
@@ -21,10 +34,22 @@
 
     // Three.js planet maps: https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets
     const loader = new TextureLoader();
-    const [day, night, terrain] = await Promise.all(
-      ['day', 'night', 'bump_roughness_clouds'].map(name =>
-        loader.loadAsync('/images/earth_' + name + '_4096.jpg'))
-    );
+    async function loadMaps(size: number) {
+      const results = await Promise.allSettled(
+        ['day', 'night', 'bump_roughness_clouds'].map(name =>
+          loader.loadAsync(`/images/earth_${name}_${size}.jpg`))
+      );
+      const maps = results.flatMap(r => r.status === 'fulfilled' ? [r.value] : []);
+      if (maps.length === results.length) return maps;
+      maps.forEach(map => map.dispose());
+      console.warn(`Incomplete Earth textures at ${size}px`);
+    }
+    const maps = (compactMaps ? undefined : await loadMaps(4096)) ?? await loadMaps(2048);
+    if (!maps) {
+      renderer.dispose();
+      return;
+    }
+    const [day, night, terrain] = maps;
     const geometry = new SphereGeometry(1, 128, 96);
     const vertexShader = `
       varying vec2 coords;
@@ -116,12 +141,16 @@
       if (moving && previous) earth.rotation.y += Math.min(time - previous, 100) * 0.000026;
       previous = time;
       renderer.render(scene, camera);
+      if (control.hidden && !renderer.getContext().isContextLost()) {
+        canvas.classList.add('ready');
+        control.hidden = false;
+      }
       if (moving && visible && !document.hidden) frame = requestAnimationFrame(render);
     }
     function sync() {
       cancelAnimationFrame(frame);
       previous = 0;
-      if (visible && !document.hidden) frame = requestAnimationFrame(render);
+      if (visible && !document.hidden && !renderer.getContext().isContextLost()) frame = requestAnimationFrame(render);
       control.title = moving ? 'Pause rotation' : 'Resume rotation';
       control.setAttribute('aria-label', control.title);
       control.firstElementChild!.className = moving ? 'fa-solid fa-pause' : 'fa-solid fa-play';
@@ -153,8 +182,12 @@
     control.addEventListener('click', () => { moving = !moving; sync(); });
     motion.addEventListener('change', () => { moving = !motion.matches; sync(); });
     document.addEventListener('visibilitychange', sync);
-    control.hidden = false;
-    canvas.classList.add('ready');
+    canvas.addEventListener('webglcontextlost', () => {
+      cancelAnimationFrame(frame);
+      canvas.classList.remove('ready');
+      control.hidden = true;
+    });
+    canvas.addEventListener('webglcontextrestored', sync);
     resize();
   }
 
