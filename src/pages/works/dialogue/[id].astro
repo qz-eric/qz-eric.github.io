@@ -40,6 +40,13 @@ const description = dialogue?.passages.find(p => p.label === 'Eric')?.text.split
             <div>{text.split('\n').map(line => <p>{line}</p>)}</div>
           </section>
         ))}
+        {dialogue.closingPoem && (
+          <section class="closing-poem" id="poem" aria-labelledby="poem-title">
+            <h2 id="poem-title"><a href="#poem">{dialogue.closingPoem.title}</a></h2>
+            {dialogue.closingPoem.text.split('\n\n').map(stanza => <p>{stanza}</p>)}
+            <div class="signature-line">——{dialogue.closingPoem.author}</div>
+          </section>
+        )}
         <aside>
           <p>据 Eric 与 AI「溯」的对话整理，部分问答依原意重述。</p>
           {dialogue.link && <a href={dialogue.link[0]}>{dialogue.link[1]} ↗</a>}
@@ -87,6 +94,11 @@ const description = dialogue?.passages.find(p => p.label === 'Eric')?.text.split
   time { display:inline-block; margin-left:.5em }
   blockquote { margin:1em 0 0; white-space:pre-line; line-height:2 }
   figure blockquote { font-size:clamp(16px,1.35vw,20px); letter-spacing:.05em }
+  .closing-poem { margin:clamp(44px,6vw,84px) auto 0; padding:clamp(36px,5vw,70px) 0; border-block:1px solid var(--line); scroll-margin-top:1.5rem }
+  .closing-poem h2 { font-size:clamp(28px,3vw,36px); color:var(--ink); text-align:center; letter-spacing:.32em; padding-left:.32em; margin-bottom:1.5em }
+  .closing-poem p,.signature-line { max-width:32em; margin:0 auto; white-space:pre-line; font-size:clamp(16px,1.32vw,18px); letter-spacing:.045em; line-height:2.1 }
+  .closing-poem p+p { margin-top:1.1em }
+  .signature-line { text-align:right; margin-top:1.8em; color:var(--rust) }
   aside { margin:3em 0 0 5.2rem; font-size:14px; line-height:2; color:var(--muted) }
   aside a,.poem a { display:inline-block; margin-top:.6em; color:var(--rust); font-size:14px }
   .poem { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4% }

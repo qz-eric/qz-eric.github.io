@@ -58,7 +58,8 @@ const formatDate = (date: string) =>
   a:hover,a:focus-visible { color:var(--rust) }
   a i,.afterword span:first-child { flex-shrink:0; width:2.7rem; font-variant-numeric:tabular-nums }
   b { flex:1; border-bottom:1px dotted #8b9297; transform:translateY(-.18em) }
-  small { color:var(--muted); font:15px Georgia,serif; letter-spacing:.025em }
+  a span { text-wrap:pretty }
+  small { flex-shrink:0; white-space:nowrap; color:var(--muted); font:15px Georgia,serif; letter-spacing:.025em }
   .afterword { border-top:1px solid var(--line); padding-top:1.45em }
   .afterword span:first-child { font-size:14px; color:var(--rust) }
   .note { font-size:14px; line-height:1.95; color:var(--muted); margin-top:1.5em }
