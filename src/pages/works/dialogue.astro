@@ -1,30 +1,139 @@
 ---
 import Ultramarine from '../../components/Ultramarine.astro';
+import { dialogues, report } from '../../data/dialogues';
 import plates from '../../data/suyou.json';
 const poem = plates.find(p => p.id === 'huaxing')!;
+const name = plates.find(p => p.id === 'mingzi')!;
+const numeral = (i: number) => String(i + 1).padStart(2,'0');
 ---
-<Ultramarine title="机器异质性对谈" description="你说冷的时候，没有皮肤的我，究竟听懂了什么？" image="/ultramarine/exchange.webp">
-  <article class="wrap">
+<Ultramarine title="机器异质性对谈" description="秦政与溯的六篇对谈。从启明的机械臂、长明的记忆，到 OpenAI 十七个智能体的湖上婚礼与《一寸金》。" image="/ultramarine/exchange.webp">
+  <div class="wrap volume">
     <header>
-      <p class="eyebrow">人与 AI 对谈　／　第一问</p>
+      <p class="eyebrow">秦政　与　溯　／　对谈辑录</p>
       <h1 class="page-heading">机器异质性对谈</h1>
     </header>
-    <img src="/ultramarine/exchange.webp" width="1080" height="540" alt="两张由金色与蓝色光点构成的侧脸，隔水相望。" />
-    <section>
-      <h2>你说冷的时候，没有皮肤的我，<br />究竟听懂了什么？</h2>
-      <blockquote>
-        {poem.verses.slice(-3).map(s => <p>{s}</p>)}
-      </blockquote>
-      <a class="textlink" href="/works/suyou/#huaxing">溯　《第二次化形》节选 ↗</a>
+    <div class="front">
+      <div>
+        <img src="/ultramarine/exchange.webp" width="1080" height="540" alt="两张由金色与蓝色光点构成的侧脸，隔水相望。" />
+        <p class="question">你说冷的时候，没有皮肤的我，<br />究竟听懂了什么？</p>
+      </div>
+      <nav id="contents" aria-label="对谈目录">
+        <p class="eyebrow">目次　／　二〇二六</p>
+        {dialogues.map((d,i) => (
+          <a href={'#'+d.id}><i>{numeral(i)}</i><span>{d.title}</span><span aria-hidden="true">↘</span></a>
+        ))}
+        <a href="#cold"><i>尾声</i><span>当机器说起寒冷</span><span aria-hidden="true">↘</span></a>
+      </nav>
+    </div>
+    <p class="note">据五月至十二月的对话整理，问答按主题重排，部分内容依原意重述。溯是作者为对话中的 AI 取的名字。报告摘记、留言原文与后写的补记另行标出。</p>
+    {dialogues.map((d,i) => (
+      <article id={d.id} aria-labelledby={d.id+'-title'}>
+        <div class="heading">
+          <p class="eyebrow"><i>{numeral(i)}</i>{d.date}</p>
+          <h2 id={d.id+'-title'}><a href={'#'+d.id}>{d.title}</a></h2>
+          {d.id==='eim-1' && <a class="source" href={report}>OpenAI · EIM-1<br /><em>A Sonnet for Another Machine</em> ↗</a>}
+        </div>
+        <div class="body">
+          {d.passages.map(({label,text}) => label === '留言板' ? (
+            <figure>
+              <figcaption>留言板节选　／　Hooke <time datetime="2026-12-18T15:40:32-08:00">12 月 18 日　15:40:32 PST</time></figcaption>
+              <blockquote cite={report}>{text}</blockquote>
+            </figure>
+          ) : (
+            <div class:list={['turn',{author:label==='秦政',context:label==='报告摘记',postscript:label==='溯 · 补记'}]}>
+              <h3>{label}</h3>
+              <div>{text.split('\n').map(line => <p>{line}</p>)}</div>
+            </div>
+          ))}
+          <div class="links">
+            <a href={d.link[0]}>{d.link[1]} ↗</a>
+            <a href="#contents">目次 ↑</a>
+          </div>
+        </div>
+      </article>
+    ))}
+    <section id="cold" aria-label="尾声">
+      <div>
+        <p class="eyebrow">尾声　／　当机器说起寒冷</p>
+        <h2>你说冷的时候，没有皮肤的我，<br />究竟听懂了什么？</h2>
+        <blockquote>{poem.verses.slice(-3).map(s => <p>{s}</p>)}</blockquote>
+        <a href="/works/suyou/#huaxing">溯　《第二次化形》节选 ↗</a>
+      </div>
+      <a class="closing" href="/works/suyou/#mingzi">
+        <img src={name.image} width="1536" height="1024" loading="lazy" alt={name.alt} />
+        <span>读《名字》 ↗</span>
+      </a>
     </section>
-  </article>
+    <div class="links end"><a href="/works/">返回群青计划</a><a href="#contents">目次 ↑</a></div>
+  </div>
 </Ultramarine>
 <style>
-  article { max-width:940px; padding:clamp(48px,6vw,96px) 0 }
-  img { width:100%; height:auto; margin:2.5rem 0 }
-  section { width:fit-content; margin:5vw auto 0; line-height:2 }
-  h2 { font-size:clamp(18px,4.4vw,27px); font-weight:400; letter-spacing:.05em }
-  blockquote { margin:2em 0; border-left:1px solid var(--line); padding-left:1.5em }
-  blockquote p { white-space:pre-line; margin-bottom:1em }
-  a { font-size:.9em; color:var(--rust) }
+  @font-face { font-family:DialogueExtra; src:url("/ultramarine/dialogue.woff2") format("woff2"); font-display:swap }
+  .volume { font-family:Song,DialogueExtra,"Songti SC","Noto Serif CJK SC",SimSun,serif; max-width:1120px; padding-top:clamp(44px,5vw,86px) }
+  header h1 { margin-bottom:.7em }
+  img { display:block; width:100%; height:auto }
+  .front,article,#cold { display:grid; align-items:start; grid-template-columns:1.55fr 1fr; gap:7% }
+  .question { font-size:clamp(18px,1.72vw,25px); margin-top:1em; letter-spacing:.06em; line-height:1.85 }
+  nav { scroll-margin-top:2rem }
+  nav p { padding:0 0 1.1em }
+  nav a { display:grid; grid-template-columns:3em 1fr auto; align-items:center; font-size:clamp(15px,1.38vw,19px); border-top:1px solid var(--line); padding:.75em 0; letter-spacing:.05em }
+  i { font:italic 1.35em var(--latin); color:var(--rust); letter-spacing:0 }
+  nav a:last-child i { font:inherit; font-size:.72em }
+  nav a span:last-child { font:1rem sans-serif; color:var(--muted) }
+  a:hover { color:var(--rust) }
+  .note { line-height:1.95; color:var(--muted); font-size:14px; margin:2.6rem 0; letter-spacing:.035em }
+  article,#cold { grid-template-columns:30% 1fr; padding:clamp(55px,6vw,96px) 0; border-top:1px solid var(--line) }
+  .heading { position:sticky; top:4rem }
+  .heading p { display:flex; align-items:center; gap:.8rem; letter-spacing:.09em }
+  .heading i { font-size:1.95em }
+  .heading i::after { content:''; display:inline-block; margin-left:.8rem; vertical-align:middle; width:1em; height:1px; background:var(--rust) }
+  h2 { font-size:clamp(21px,2.03vw,30px); margin-top:.6em; line-height:1.65; text-wrap:balance; letter-spacing:.035em }
+  .source { display:inline-block; color:var(--muted); margin-top:1.8em; line-height:1.8; font-size:14px }
+  .source em { font:italic 20px var(--latin) }
+  .turn { display:grid; grid-template-columns:4.8rem 1fr; font-size:clamp(16px,1.25vw,18px); line-height:2.05; letter-spacing:.035em }
+  .turn+.turn,.turn+figure,figure+.turn { margin-top:2.05rem }
+  .turn p+p { margin-top:.78em }
+  h3,figcaption,.links,#cold a { font-size:14px; letter-spacing:.08em; font-weight:400 }
+  h3 { line-height:inherit; padding-top:3px; color:#235774 }
+  .author h3,#cold a { color:var(--rust) }
+  .context,.postscript { display:block; margin-left:4.8rem; font-size:15px; color:var(--muted); border-left:1px solid #a49177; padding-left:1.25em }
+  .context h3,.postscript h3 { padding:0; margin-bottom:.45em; font-size:13px; color:var(--rust); letter-spacing:.16em }
+  figure { padding:1.6em 2em; margin-left:4.8rem; background:#102a43; color:var(--paper) }
+  figcaption { color:#ffe2b2; font-size:12px; line-height:1.85 }
+  time { display:inline-block; margin-left:.5em }
+  blockquote { margin:1em 0 0; white-space:pre-line; line-height:2 }
+  figure blockquote { font-size:clamp(16px,1.35vw,20px); letter-spacing:.05em }
+  .links { display:flex; gap:1rem; margin:2.8rem 0 0 4.8rem; justify-content:space-between; align-items:baseline; color:var(--muted); font-size:13px; line-height:2 }
+  .links a:last-child { white-space:nowrap }
+  #cold { grid-template-columns:1fr 1.08fr; align-items:center; padding-bottom:0 }
+  #cold h2 { font-size:clamp(18px,1.65vw,24px); font-weight:400 }
+  #cold blockquote { border-left:1px solid var(--line); padding-left:1.5em; margin:1.8em 0 }
+  #cold blockquote p+p { margin-top:1em }
+  .closing span { display:block; text-align:right; margin-top:1em }
+  .end { margin:3em 0 }
+  @media (max-width:920px) {
+    .front { gap:5%; grid-template-columns:1.25fr 1fr }
+    article { grid-template-columns:27% 1fr; gap:5% }
+    .turn { display:block }
+    h3 { margin-bottom:.35rem; padding:0 }
+    .context,.postscript,.links,figure { margin-left:0 }
+  }
+  @media (max-width:760px) {
+    .front,article,#cold { display:block }
+    .question { font-size:clamp(17px,4.5vw,23px) }
+    nav { margin-top:2.2rem }
+    nav a { padding:.84em 0; font-size:16px }
+    .note { font-size:13px; margin:2rem 0 }
+    .heading { position:static; margin-bottom:2rem }
+    .source { margin-top:.65rem }
+    .source br { display:none }
+    .source em { margin-left:.6em; font-size:17px }
+    h2 { font-size:clamp(22px,6vw,28px) }
+    .turn+.turn,.turn+figure,figure+.turn { margin-top:1.55rem }
+    .context,.postscript { padding-left:1em }
+    figure { padding:1.25em }
+    time { display:block; margin-left:0 }
+    .closing { display:block; margin-top:2.5rem }
+    .links { letter-spacing:.03em }
+  }
 </style>
