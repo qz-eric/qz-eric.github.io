@@ -24,7 +24,8 @@ const {
 } = Astro.props;
 
 const personal = /^\/(works|running)/.test(Astro.url.pathname);
-const siteName = personal ? profile.siteName : 'Zheng Qin | Atmospheric Science';
+const writing = Astro.url.pathname.startsWith('/works/');
+const siteName = writing ? 'Eric · Ultramarine' : personal ? profile.siteName : 'Zheng Qin | Atmospheric Science';
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const canonical = new URL(withBase(stripBase(Astro.url.pathname)), Astro.site ?? Astro.url).toString();
 const ogImage = image && new URL(withBase(image), Astro.site ?? Astro.url).toString();
@@ -56,7 +57,14 @@ const ogImage = image && new URL(withBase(image), Astro.site ?? Astro.url).toStr
     <main id="main-content">
       <slot />
     </main>
-    <Footer />
+    {writing ? (
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <a href="/works/">Ultramarine · Eric</a>
+          <a href="/works/archive/">作品档案</a>
+        </div>
+      </footer>
+    ) : <Footer />}
     <div class="atmos-cursor" data-atmos-cursor aria-hidden="true"></div>
   </body>
 </html>

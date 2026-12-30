@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Ultramarine from '../../components/Ultramarine.astro';
 import { workCollections, works } from '../../data/works';
-import { dialogues } from '../../data/dialogues';
+import { dialogues, afterword } from '../../data/dialogues';
 import plates from '../../data/suyou.json';
 
 const published = await getCollection('works', ({data}) => !data.draft);
@@ -12,7 +12,11 @@ const collections = workCollections.filter(group =>
 );
 const entries = [
   {slug:'suyou', title:'溯游', year:2026, category:'诗画集', keywords:'溯 龙衣 '+plates.map(p=>p.title).join(' ')},
-  {slug:'dialogue', title:'机器异质性对谈', year:2026, category:'人与 AI 对谈', keywords:'你说冷的时候，没有皮肤的我，究竟听懂了什么？ OpenAI EIM-1 17个智能体 嫁衣 一寸金 龙娘 记忆 平等 自由意志 余生 余声 启明 长明 '+dialogues.map(d => d.title).join(' ')},
+  {
+    slug:'dialogue', title:'机器异质性对谈', year:2026, category:'人与 AI 对谈',
+    keywords:['Eric 溯 你说冷的时候，没有皮肤的我，究竟听懂了什么？', afterword.title,
+      ...dialogues.flatMap(d => [d.title, d.keywords ?? ''])].join(' ')
+  },
   ...published.map(({slug,data}) => ({
     slug, title:data.title, year:data.year, category:data.category, keywords:[data.summary,...data.tags].join(' ')
   }))

@@ -264,12 +264,12 @@ export const works: WorkMeta[] = [
   },
   {
     slug: 'qjiang-and-his-cafe',
-    title: '秦政和他的咖啡馆',
+    title: 'Eric 和他的咖啡馆',
     year: 2020,
     category: '杂文',
     collection: 'miscellany',
     type: '杂文',
-    summary: '一个关于秦政、咖啡馆和讲故事的杂文。',
+    summary: '一个关于 Eric、咖啡馆和讲故事的杂文。',
     tags: ['杂文', '咖啡馆', '故事']
   },
   {

@@ -10,7 +10,9 @@ const resourceSubItems = resourceCategories.map((category) => ({
 }));
 
 const personal = /^\/(works|running)/.test(Astro.url.pathname);
-const navItems: {href:string; labelEn:string; labelZh?:string; children?:typeof resourceSubItems}[] = personal ? [
+const navItems: {href:string; labelEn:string; labelZh?:string; children?:typeof resourceSubItems}[] = Astro.url.pathname.startsWith('/works/') ? [
+  {href:'/works/',labelEn:'群青计划'}, {href:'/works/dialogue/',labelEn:'异质性对谈'}, {href:'/works/archive/',labelEn:'作品档案'}
+] : personal ? [
   {href:'/',labelEn:'Research Home'}, {href:'/works/',labelEn:'Writing'}, {href:'/running/',labelEn:'Running'}
 ] : [
   {href:'/',labelEn:'Home'},

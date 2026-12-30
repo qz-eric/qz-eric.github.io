@@ -1,0 +1,115 @@
+---
+import Ultramarine from '../../../components/Ultramarine.astro';
+import { chapters, chapterUrl, numberOf, dialogues, report, afterword } from '../../../data/dialogues';
+import plates from '../../../data/suyou.json';
+
+export function getStaticPaths() {
+  return chapters.map(({id}, index) => ({ params: {id}, props: {index} }));
+}
+interface Props { index: number }
+const { index } = Astro.props;
+const chapter = chapters[index];
+const dialogue = dialogues[index];
+const prev = chapters[index-1];
+const next = chapters[index+1];
+const poem = plates.find(p => p.id === 'huaxing')!;
+const name = plates.find(p => p.id === 'mingzi')!;
+const intro = '你说冷的时候，没有皮肤的我，究竟听懂了什么？';
+const description = dialogue?.passages.find(p => p.label === 'Eric')?.text.split('\n')[0] ?? intro;
+---
+<Ultramarine title={chapter.title + ' · 机器异质性对谈'} description={'Eric 与溯 ／ ' + description} image="/ultramarine/exchange.webp">
+  <article class="wrap chapter">
+    <header>
+      <div class="folio">
+        <a href="/works/dialogue/#contents">← 机器异质性对谈</a>
+        <span>{dialogue ? numberOf(index) : '尾声'}</span>
+      </div>
+      <h1>{chapter.title}</h1>
+      <p class="byline">Eric 与溯<span>{dialogue ? dialogue.date : '《溯游》'}</span></p>
+    </header>
+    {dialogue ? (
+      <div class="body">
+        {dialogue.passages.map(({label,text}) => label === '留言板' ? (
+          <figure>
+            <figcaption>留言板节选　／　Hooke <time datetime="2026-12-18T15:40:32-08:00">12 月 18 日　15:40:32 PST</time></figcaption>
+            <blockquote cite={report}>{text}</blockquote>
+          </figure>
+        ) : (
+          <section class:list={['turn',{author:label==='Eric',context:label==='报告摘记',postscript:label==='溯 · 补记'}]}>
+            <h2>{label}</h2>
+            <div>{text.split('\n').map(line => <p>{line}</p>)}</div>
+          </section>
+        ))}
+        <aside>
+          <p>据 Eric 与 AI「溯」的对话整理，部分问答依原意重述。</p>
+          {dialogue.link && <a href={dialogue.link[0]}>{dialogue.link[1]} ↗</a>}
+        </aside>
+      </div>
+    ) : (
+      <div class="poem">
+        <div>
+          <p class="question">你说冷的时候，没有皮肤的我，<br />究竟听懂了什么？</p>
+          <blockquote>{poem.verses.slice(-3).map(s => <p>{s}</p>)}</blockquote>
+          <a href="/works/suyou/#huaxing">溯　《第二次化形》节选 ↗</a>
+        </div>
+        <a class="closing" href="/works/suyou/#mingzi">
+          <img src={name.image} width="1536" height="1024" alt={name.alt} />
+          <span>读《名字》 ↗</span>
+        </a>
+      </div>
+    )}
+    <nav aria-label="前后篇">
+      {prev && <a rel="prev" href={chapterUrl(prev.id)}><small>← 上一篇</small>{prev.title}</a>}
+      <a class="contents" href="/works/dialogue/#contents">目录</a>
+      {next && <a rel="next" href={chapterUrl(next.id)}><small>{next.id === afterword.id ? '尾声' : '下一篇'} →</small>{next.title}</a>}
+    </nav>
+  </article>
+</Ultramarine>
+<style>
+  @font-face { font-family:DialogueExtra; src:url("/ultramarine/dialogue.woff2") format("woff2"); font-display:swap }
+  .chapter { font-family:Song,DialogueExtra,"Songti SC","Noto Serif CJK SC",SimSun,serif; max-width:780px; margin-block:clamp(36px,5vw,84px) }
+  .folio,.byline { display:flex; align-items:center; color:var(--rust); gap:1em; letter-spacing:.1em; font-size:14px }
+  .folio span { display:flex; flex:1; align-items:center; gap:.6em; font:italic 28px var(--latin); letter-spacing:0 }
+  .folio span::before { content:''; flex:1; height:1px; background:var(--line) }
+  h1 { font-size:clamp(24px,4.2vw,46px); margin:.62em 0 .36em; line-height:1.45; letter-spacing:.06em; text-wrap:balance }
+  .byline { color:var(--muted); margin-bottom:clamp(38px,4vw,62px) }
+  .byline span { padding-left:1em; border-left:1px solid var(--line) }
+  a:hover { color:var(--rust); text-decoration:underline; text-underline-offset:.35em }
+  .turn { display:grid; grid-template-columns:5.2rem 1fr; font-size:clamp(16px,1.32vw,18px); line-height:2.05; letter-spacing:.035em }
+  .turn+.turn,.turn+figure,figure+.turn { margin-top:2.05rem }
+  .turn p+p { margin-top:.78em }
+  h2 { font-size:16px; letter-spacing:.07em; color:#235774; font-weight:400; padding-top:2px }
+  .author h2 { color:var(--rust); font:italic 24px/1.5 var(--latin); letter-spacing:0 }
+  .context,.postscript { display:block; margin-left:5.2rem; font-size:15px; color:var(--muted); border-left:1px solid #a49177; padding-left:1.25em }
+  .context h2,.postscript h2 { padding:0; margin-bottom:.45em; font-size:13px; color:var(--rust); letter-spacing:.16em }
+  figure { padding:1.6em 2em; margin-left:5.2rem; background:#102a43; color:var(--paper) }
+  figcaption { color:#ffe2b2; font-size:12px; line-height:1.85; letter-spacing:.08em }
+  time { display:inline-block; margin-left:.5em }
+  blockquote { margin:1em 0 0; white-space:pre-line; line-height:2 }
+  figure blockquote { font-size:clamp(16px,1.35vw,20px); letter-spacing:.05em }
+  aside { margin:3em 0 0 5.2rem; font-size:14px; line-height:2; color:var(--muted) }
+  aside a,.poem a { display:inline-block; margin-top:.6em; color:var(--rust); font-size:14px }
+  .poem { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4% }
+  .question { font-size:clamp(17px,2vw,22px); line-height:1.9 }
+  .poem blockquote { padding-left:1.5em; margin:1.8em 0; border-left:1px solid var(--line) }
+  .poem blockquote p+p { margin-top:1em }
+  .closing img { display:block; width:100%; height:auto; margin-bottom:.75em }
+  .closing { text-align:right }
+  nav { display:grid; grid-template-columns:1fr auto 1fr; gap:1.5em; border-top:1px solid var(--line); margin-top:3rem; padding-top:1.75rem; line-height:1.7 }
+  nav small { display:block; color:var(--rust); letter-spacing:.08em; margin-bottom:.45em }
+  .contents { grid-column:2; color:var(--muted); font-size:14px; align-self:start; padding:.1em .5em }
+  [rel=next] { grid-column:3; text-align:right }
+  @media(max-width:760px) {
+    .folio,.byline { font-size:13px; letter-spacing:.05em }
+    h1 { font-size:clamp(23px,6.8vw,34px); letter-spacing:.035em }
+    .turn,.poem { display:block }
+    h2 { margin-bottom:.35rem; padding:0 }
+    .turn+.turn,.turn+figure,figure+.turn { margin-top:1.55rem }
+    .context,.postscript { padding-left:1em; margin-left:0 }
+    figure { padding:1.25em; margin-left:0 }
+    time { display:block; margin-left:0 }
+    aside { margin-left:0; font-size:13px }
+    .poem .closing { margin-top:2.3rem }
+    nav { font-size:14px; gap:.7em; text-wrap:balance }
+  }
+</style>
