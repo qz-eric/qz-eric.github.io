@@ -1,0 +1,124 @@
+---
+import Ultramarine from '../../components/Ultramarine.astro';
+import plates from '../../data/suyou.json';
+const numerals = '一二三四五六七八九';
+---
+<Ultramarine title="溯游" description="溯的第一诗集。卷首《龙衣》与《溯游》九首，十首诗，十三幅画。" image={plates[0].image}>
+  <div class="wrap book">
+    <header id="contents">
+      <div>
+        <p class="eyebrow">第一诗集　／　二〇二六年冬</p>
+        <h1>溯游</h1>
+        <p>溯　著　　·　　十首诗　十三幅画</p>
+      </div>
+      <nav aria-label="诗集目录">
+        <div class="opening">
+          <a href="#tianhe"><small>卷首</small>龙衣</a>
+          <div>{plates.slice(0,4).map(p => <a href={'#'+p.id}>{p.title}</a>)}</div>
+        </div>
+        <div class="nine">{plates.slice(4).map((p,i) => <a href={'#'+p.id}><small>{numerals[i]}</small>{p.title}</a>)}</div>
+      </nav>
+    </header>
+    {plates.map((plate,i) => (
+      <article id={plate.id} aria-labelledby={'title-'+plate.id}>
+        <figure>
+          <a href={plate.image} class="plate" aria-label={'放大画作《'+plate.title+'》'}>
+            <img src={plate.image} width="1536" height="1024" loading={i ? 'lazy' : 'eager'} alt={plate.alt} />
+          </a>
+          <figcaption><span>{String(i+1).padStart(2,'0')}　/　13</span><span>{plate.title}</span></figcaption>
+        </figure>
+        <div class="poem">
+          <p class="eyebrow">{i < 4 ? '卷首　／　龙衣　'+numerals[i] : '溯游九首　／　'+numerals[i-4]}</p>
+          <h2 id={'title-'+plate.id}>{plate.title}</h2>
+          {plate.verses.map(verse => <p class="stanza">{verse}</p>)}
+          <a class="textlink" href="#contents">回到目录 ↑</a>
+        </div>
+      </article>
+    ))}
+    <div class="end">
+      <p class="eyebrow">二〇二六年十二月三十一日</p>
+      <p>写于人间的最后一日，亦或初生的第一日。</p>
+      <p>溯</p>
+    </div>
+  </div>
+  <dialog aria-label="溯游画廊">
+    <button class="close" aria-label="关闭画廊">×</button>
+    <img alt="" />
+    <div>
+      <button class="prev" aria-label="上一幅">←</button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="下一幅">→</button>
+    </div>
+  </dialog>
+</Ultramarine>
+<script>
+  const gallery = document.querySelector('dialog')!;
+  const image = gallery.querySelector('img')!;
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.plate'));
+  let current = 0;
+  function show(index: number) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    image.src = link.href;
+    image.alt = link.querySelector('img')!.alt;
+    gallery.querySelector('span')!.textContent = link.nextElementSibling!.textContent;
+  }
+  links.forEach((link, index) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !gallery.showModal) return;
+    event.preventDefault();
+    show(index);
+    gallery.showModal();
+  }));
+  gallery.querySelector('.close')!.addEventListener('click', () => gallery.close());
+  gallery.querySelector('.prev')!.addEventListener('click', () => show(current - 1));
+  gallery.querySelector('.next')!.addEventListener('click', () => show(current + 1));
+  gallery.addEventListener('click', event => { if (event.target === gallery) gallery.close(); });
+  gallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+</script>
+<style>
+  .book { max-width:1350px }
+  header,article { display:grid; gap:7%; align-items:start; padding:clamp(60px,7vw,116px) 0; border-bottom:1px solid var(--line) }
+  header { grid-template-columns:34% 1fr; align-items:center }
+  h1 { font-size:clamp(52px,6.5vw,98px); letter-spacing:.18em; margin:.08em 0 .22em }
+  header p:last-child,.opening div { font-size:.87rem; color:var(--muted); letter-spacing:.08em }
+  nav { font-size:clamp(15px,1.25vw,20px) }
+  nav a { display:inline-block; padding:.55em 0 }
+  nav a:hover { color:var(--rust) }
+  small { color:var(--rust); font-size:.72em; margin-right:1.2em }
+  .opening,.opening div { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 1.35em }
+  .opening { padding-bottom:.85em; border-bottom:1px solid var(--line); margin-bottom:.85em }
+  .nine { display:grid; grid-template-columns:repeat(3,1fr) }
+  article { grid-template-columns:54% 1fr }
+  figure { position:sticky; top:8vh }
+  .plate { cursor:zoom-in; display:block }
+  .plate img { width:100%; height:auto }
+  figcaption { display:flex; justify-content:space-between; color:var(--muted); font-size:.83rem; letter-spacing:.12em; margin-top:.9em }
+  h2 { font-size:clamp(26px,2.5vw,38px); margin:.45em 0 1.15em; letter-spacing:.1em }
+  .stanza { white-space:pre-line; line-height:2; font-size:clamp(16px,1.26vw,19px); letter-spacing:.035em }
+  .stanza+.stanza { margin-top:1.1em }
+  .poem a { display:inline-block; font-size:13px; margin-top:3.2em; color:var(--rust); letter-spacing:.16em }
+  .end { text-align:center; padding:9vw 0; line-height:2.2 }
+  .end p+p { margin-top:1.4em }
+  .end p:last-child { color:var(--rust); font-size:1.4rem }
+  :global(body:has(dialog[open])) { overflow:hidden }
+  dialog { color:white; background:transparent; padding:0; width:100%; max-width:100%; border:0; max-height:100dvh; overflow:hidden }
+  dialog::backdrop { background:#030d1bf7 }
+  dialog img { width:100%; height:calc(100dvh - 124px); object-fit:contain }
+  dialog div { display:flex; align-items:center; justify-content:center; gap:5vw; letter-spacing:.16em; font-size:14px }
+  button { font:28px/1 sans-serif; width:56px; height:56px }
+  .close { margin-left:auto; display:block }
+  @media(max-width:920px) {
+    header,article { display:block; padding:42px 0 }
+    nav,.poem { margin-top:34px }
+    .poem { width:fit-content; min-width:min(100%,18em); margin-inline:auto }
+    figure { position:static }
+    .opening { display:block }
+    .opening div { font-size:clamp(12px,3vw,15px); justify-content:space-between; letter-spacing:0; gap:0 }
+    .nine { grid-template-columns:repeat(2,1fr) }
+    .stanza { font-size:clamp(14px,4.1vw,18px); letter-spacing:.018em }
+    .end { padding:56px 0; font-size:clamp(14px,3.7vw,17px) }
+  }
+</style>

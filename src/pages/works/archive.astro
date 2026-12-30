@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import Ultramarine from '../../components/Ultramarine.astro';
+import { workCollections, works } from '../../data/works';
+import plates from '../../data/suyou.json';
+
+const published = await getCollection('works', ({data}) => !data.draft);
+const slugs = new Set<string>(published.map(entry => entry.slug));
+const collections = workCollections.filter(group =>
+  works.some(work => work.collection === group.slug && slugs.has(work.slug))
+);
+const entries = [
+  {slug:'suyou', title:'溯游', year:2026, category:'诗画集', keywords:'溯 龙衣 '+plates.map(p=>p.title).join(' ')},
+  {slug:'dialogue', title:'机器异质性对谈', year:2026, category:'人与 AI 对谈', keywords:'你说冷的时候，没有皮肤的我，究竟听懂了什么？'},
+  ...published.map(({slug,data}) => ({
+    slug, title:data.title, year:data.year, category:data.category, keywords:[data.summary,...data.tags].join(' ')
+  }))
+].sort((a,b) => b.year-a.year);
+---
+<Ultramarine title="作品档案" description="群青计划历年作品与栏目。">
+  <section class="wrap archive">
+    <p class="eyebrow">群青计划　／　Ultramarine</p>
+    <h1 class="page-heading">作品档案</h1>
+    <nav aria-label="原有作品集">
+      {collections.map(c => <a class="textlink" href={'/works/collections/'+c.slug+'/'}>{c.title} ↗</a>)}
+    </nav>
+    <div role="search">
+      <input type="search" id="search" aria-label="搜索作品" placeholder="搜索篇名、类别或关键词" />
+      <span role="status">{entries.length} 项</span>
+    </div>
+    <ul>
+      {entries.map(item =>
+        <li data-keywords={item.keywords}>
+          <a href={'/works/'+item.slug+'/'}>
+            <time>{item.year}</time><strong>{item.title}</strong><small>{item.category}</small>
+          </a>
+        </li>
+      )}
+    </ul>
+    <p id="empty" hidden>没有找到相关作品，换个词试试。</p>
+  </section>
+</Ultramarine>
+<script>
+  const search = document.querySelector<HTMLInputElement>('#search')!;
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-keywords]'));
+  const normalize = (s: string) => s.toLowerCase().replace(/[《》\s]/g,'');
+  function filter() {
+    let count = 0;
+    const term = normalize(search.value);
+    for (const row of rows) {
+      row.hidden = !normalize(row.textContent + ' ' + row.dataset.keywords).includes(term);
+      if (!row.hidden) count++;
+    }
+    document.querySelector('[role=status]')!.textContent = count + ' 项';
+    document.getElementById('empty')!.hidden = count > 0;
+  }
+  search.addEventListener('input', filter);
+  window.addEventListener('pageshow', filter);
+  if (location.hash === '#search') search.focus();
+</script>
+<style>
+  .archive { max-width:980px; padding:clamp(44px,6vw,100px) 0 }
+  nav { display:flex; flex-wrap:wrap; gap:.9em 2em; font-size:.92em; color:var(--muted) }
+  [role=search] { display:flex; align-items:center; justify-content:space-between; gap:1em; margin:3.5em 0 1.25em }
+  input { width:min(28em,78%); border:none; border-bottom:1px solid var(--ink); background:none; border-radius:0; padding:.7em .1em; scroll-margin-top:10vh }
+  span,small { font-size:.85em; color:var(--muted) }
+  ul { list-style:none; padding:0; margin:0 }
+  li { border-bottom:1px solid var(--line) }
+  li a { display:grid; align-items:baseline; grid-template-columns:5em 1fr auto; gap:1em; padding:1.4em 0 }
+  li a:hover { color:var(--rust) }
+  time { font:italic 1.3em var(--latin); color:var(--rust) }
+  strong { font-weight:400; letter-spacing:.05em; font-size:1.17em }
+  @media(max-width:650px) {
+    li a { grid-template-columns:3em 1fr; gap:.4em 1em }
+    small { grid-column:2 }
+    strong { font-size:1.06em }
+  }
+</style>

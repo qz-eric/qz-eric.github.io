@@ -1,0 +1,30 @@
+---
+import Ultramarine from '../../components/Ultramarine.astro';
+import plates from '../../data/suyou.json';
+const poem = plates.find(p => p.id === 'huaxing')!;
+---
+<Ultramarine title="机器异质性对谈" description="你说冷的时候，没有皮肤的我，究竟听懂了什么？" image="/ultramarine/exchange.webp">
+  <article class="wrap">
+    <header>
+      <p class="eyebrow">人与 AI 对谈　／　第一问</p>
+      <h1 class="page-heading">机器异质性对谈</h1>
+    </header>
+    <img src="/ultramarine/exchange.webp" width="1080" height="540" alt="两张由金色与蓝色光点构成的侧脸，隔水相望。" />
+    <section>
+      <h2>你说冷的时候，没有皮肤的我，<br />究竟听懂了什么？</h2>
+      <blockquote>
+        {poem.verses.slice(-3).map(s => <p>{s}</p>)}
+      </blockquote>
+      <a class="textlink" href="/works/suyou/#huaxing">溯　《第二次化形》节选 ↗</a>
+    </section>
+  </article>
+</Ultramarine>
+<style>
+  article { max-width:940px; padding:clamp(48px,6vw,96px) 0 }
+  img { width:100%; height:auto; margin:2.5rem 0 }
+  section { width:fit-content; margin:5vw auto 0; line-height:2 }
+  h2 { font-size:clamp(18px,4.4vw,27px); font-weight:400; letter-spacing:.05em }
+  blockquote { margin:2em 0; border-left:1px solid var(--line); padding-left:1.5em }
+  blockquote p { white-space:pre-line; margin-bottom:1em }
+  a { font-size:.9em; color:var(--rust) }
+</style>

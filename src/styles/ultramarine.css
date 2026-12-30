@@ -1,0 +1,56 @@
+@font-face{font-family:Cormorant;src:url('/ultramarine/cormorant.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Cormorant;src:url('/ultramarine/cormorant_Italic.woff2') format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:Song;src:url('/ultramarine/song.woff2') format('woff2');font-display:swap}
+* { box-sizing:border-box }
+:root {
+  --paper:#faf8f2; --ink:#132c44; --rust:#99462e; --muted:#425567; --line:#132c4433;
+  --latin:Cormorant,Georgia,serif;
+}
+body { margin:0; color:var(--ink); background:var(--paper); font-family:Song,"Songti SC","Noto Serif CJK SC",SimSun,serif; -webkit-font-smoothing:antialiased }
+h1,h2,h3,p,figure { margin:0 }
+a { color:inherit; text-decoration:none }
+button,input { color:inherit; font:inherit }
+button { cursor:pointer; background:none; border:0; padding:0 }
+:focus-visible { outline:2px solid currentColor; outline-offset:5px }
+img,svg { display:block }
+[hidden] { display:none!important }
+.wrap { width:87%; max-width:1580px; margin-inline:auto }
+.skip { position:absolute; top:-100px; left:1rem; z-index:9; background:var(--paper); padding:1rem }
+.skip:focus { top:1rem }
+.mast { color:var(--paper); background:#081c34; position:relative; z-index:5 }
+.home .mast { position:absolute; inset:0 0 auto; background:linear-gradient(#02122d80,transparent) }
+.bar,.brand,#navigation,.signature,footer,footer div { display:flex; align-items:center }
+.bar,footer { justify-content:space-between }
+.bar { height:clamp(68px,6.1vw,110px) }
+.brand { gap:.65em; font-size:clamp(16px,1.4vw,25px); letter-spacing:.16em; font-weight:bold }
+.brand img { width:2.2em; height:auto }
+#navigation { font-size:clamp(14px,1.08vw,20px); letter-spacing:.11em; gap:3.3vw; text-shadow:0 1px 6px #00172e }
+#navigation a { padding-block:.6em; position:relative }
+#navigation a[aria-current]::after { position:absolute; content:""; bottom:0; height:1px; background:#ffdb9d; inset-inline:0 .1em }
+#navigation a:hover { color:#ffdb9d }
+#navigation .search { border-left:1px solid #fff7; padding:.1em 1.6vw .1em 2.5vw }
+.menu { display:none }
+footer { border-top:1px solid var(--line); padding:1.9em 0 2.3em; font-size:clamp(13px,1vw,17px); letter-spacing:.08em }
+footer div { gap:3em }
+.signature { font:italic 1.7em var(--latin); gap:.5em; letter-spacing:0 }
+.signature img { width:1.25em; height:auto; filter:brightness(0) saturate(100%) invert(18%) sepia(20%) saturate(1355%) hue-rotate(167deg) }
+footer a:hover,.textlink:hover { color:var(--rust) }
+.eyebrow { color:var(--rust); font-size:.84rem; letter-spacing:.2em }
+.page-heading { font-size:clamp(2rem,4vw,4rem); letter-spacing:.1em; margin:.25em 0 .55em }
+@media(max-width:780px) {
+  .wrap { width:88.35% }
+  .bar { height:clamp(60px,17vw,82px) }
+  .brand { font-size:clamp(16px,4vw,20px); gap:.48em }
+  .menu { display:grid; width:44px; height:44px; place-items:center end }
+  .menu[aria-expanded=true] path { d:path("M3 3L21 21M3 21L21 3") }
+  #navigation { display:none; position:absolute; inset:100% 0 auto; background:#081c34; padding:0 6% 20px; flex-flow:column; gap:0; align-items:stretch }
+  .mast.open { background:#081c34 }
+  .open #navigation { display:flex }
+  #navigation a,#navigation .search { padding:13px 0; border:0; border-top:1px solid #ffffff30 }
+  #navigation a[aria-current]::after { display:none }
+  #navigation .search { display:flex; gap:.8em }
+  .search::after { content:"搜索作品" }
+  footer { font-size:clamp(11px,2.8vw,14px); letter-spacing:.02em; gap:.9em; flex-wrap:wrap }
+  footer div { gap:clamp(12px,4vw,30px) }
+  .signature { gap:.3em; font-size:1.8em }
+}
