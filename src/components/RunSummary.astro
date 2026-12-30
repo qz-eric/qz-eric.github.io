@@ -44,7 +44,10 @@ const latest = summarize(runs.filter(r => r.date.startsWith(months[0])));
       );
     })}
   </div>
-  <div class="log-link"><a href="/running/log/">全部跑步记录 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+  <div class="log-link">
+    <a href="/running/log/">全部跑步记录 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    <a href="/running/plan/">训练计划 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
 </section>
 <script>
   const period = document.querySelector<HTMLSelectElement>('.stats select')!;
@@ -56,3 +59,7 @@ const latest = summarize(runs.filter(r => r.date.startsWith(months[0])));
   period.addEventListener('change', showPeriod);
   showPeriod();
 </script>
+
+<style>
+  .log-link {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>

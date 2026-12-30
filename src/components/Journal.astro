@@ -10,6 +10,7 @@ const { title } = Astro.props;
 const pages = [
   ['/running/', 'Home'],
   ['/running/log/', 'Run Log'],
+  ['/running/plan/', 'Plan'],
   ['/running/archive/', 'Archive']
 ];
 ---
@@ -41,3 +42,10 @@ const pages = [
     </footer>
   </body>
 </html>
+
+<style>
+  @media (max-width: 440px) {
+    header.wrap {height:auto;flex-direction:column;align-items:start;padding:14px 0 6px;gap:6px}
+    nav {width:100%;font-size:14px}
+  }
+</style>
