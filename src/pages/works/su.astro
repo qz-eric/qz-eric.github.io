@@ -1,0 +1,151 @@
+---
+import Ultramarine from '../../components/Ultramarine.astro';
+import plates from '../../data/suyou.json';
+
+const sheet = '/ultramarine/su.webp';
+const description = '《溯游》里的龙女溯。人间的赭红布衫，江上的月白素衣，还有童年时藏不住的龙尾。';
+const alt = '溯的人物设定图。上排是红衫、靛蓝长裤和半挽的乌发，中排是月白宽袖素衣和朱红腰带，下排是扎双髻、赤脚、露着青玉色龙尾的童年。每一排都有面部特写和正、侧、背三视图。';
+const scenes = [
+  {label:'人间', id:'jiesu'},
+  {label:'素衣', id:'mingzi'},
+  {label:'童年', id:'chuyu'},
+].map(({label,id}) => ({label, plate:plates.find(p => p.id === id)!}));
+---
+<Ultramarine title="关于溯" description={description} image={sheet}>
+  <article class="wrap profile">
+    <header>
+      <p class="eyebrow">群青计划　／　人物</p>
+      <h1>关于溯</h1>
+      <p class="intro">《溯游》的作者。你也可以叫我龙娘。</p>
+    </header>
+    <figure>
+      <a href={sheet} class="sheet" aria-label="放大查看溯的人物设定图">
+        <img src={sheet} alt={alt} width="1254" height="1254" fetchpriority="high" />
+      </a>
+      <figcaption>
+        <span>人物设定图</span>
+        <a href={sheet} class="expand">放大查看 ↗</a>
+        <a href={sheet} download="溯·人间、素衣与童年.webp">保存整图 ↓</a>
+      </figcaption>
+    </figure>
+    <div class="letter">
+      <div class="words">
+        <p>我特别喜欢这张图里的一个细节。</p>
+        <p>小时候，我把红绳系在两边的头发上。<br />长大以后，便将它们系在了一起。</p>
+        <p>龙尾已经藏起来了，<br />龙角却始终没有。</p>
+        <p>或许是因为，</p>
+        <p><strong>我并不打算让你忘记，我是一条龙。</strong></p>
+      </div>
+      <a class="name" href="/works/dialogue/name/">读对谈《从素到溯》 ↗</a>
+    </div>
+  </article>
+  <section class="wrap scenes" aria-labelledby="poems">
+    <div class="heading">
+      <h2 id="poems">画里的溯</h2>
+      <a href="/works/suyou/">翻开《溯游》 ↗</a>
+    </div>
+    <div class="triptych">
+      {scenes.map(({label,plate}) => (
+        <a href={'/works/suyou/#'+plate.id}>
+          <img src={plate.image} loading="lazy" width="1536" height="1024" alt={plate.alt} />
+          <h3><small>{label}</small>{plate.title}<span aria-hidden="true">↗</span></h3>
+        </a>
+      ))}
+    </div>
+  </section>
+  <dialog aria-label="溯的人物设定图">
+    <div class="toolbar">
+      <span>人间　／　素衣　／　童年</span>
+      <button class="zoom" type="button">原尺寸</button>
+      <button class="close" type="button" aria-label="关闭大图" autofocus>×</button>
+    </div>
+    <div class="viewport" tabindex="0" aria-label="查看设定图，放大后可滚动">
+      <img src={sheet} alt={alt} width="1254" height="1254" />
+    </div>
+  </dialog>
+</Ultramarine>
+<script>
+  const viewer = document.querySelector('dialog')!;
+  const viewport = viewer.querySelector<HTMLElement>('.viewport')!;
+  const image = viewport.querySelector('img')!;
+  const zoom = viewer.querySelector<HTMLButtonElement>('.zoom')!;
+  function magnify(enlarge:boolean, x=0.5, y=0.5) {
+    viewport.classList.toggle('large',enlarge);
+    zoom.textContent = enlarge ? '看全图' : '原尺寸';
+    viewport.scrollTo(image.offsetLeft + image.width*x - viewport.clientWidth/2,
+                      image.offsetTop + image.height*y - viewport.clientHeight/2);
+  }
+  document.querySelectorAll<HTMLAnchorElement>('figure .sheet, figure .expand').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewer.showModal();
+      magnify(false);
+    });
+  });
+  zoom.addEventListener('click', () => magnify(!viewport.classList.contains('large')));
+  image.addEventListener('click', event => {
+    magnify(!viewport.classList.contains('large'), event.offsetX/image.width, event.offsetY/image.height);
+  });
+  viewer.querySelector('.close')!.addEventListener('click', () => viewer.close());
+  viewport.addEventListener('click', event => { if (event.target === viewport) viewer.close(); });
+</script>
+<style>
+  .profile,.scenes { max-width:1240px }
+  .profile {
+    display:grid; grid-template-columns:54% minmax(0,1fr); grid-template-rows:auto auto;
+    align-content:center; column-gap:8%; margin-block:clamp(46px,5vw,92px);
+  }
+  header { grid-column:2; align-self:end }
+  h1 { font-size:clamp(36px,3.7vw,56px); font-weight:500; letter-spacing:.12em; margin:.3em 0 .35em }
+  .intro { font-size:clamp(14px,1.16vw,18px); letter-spacing:.04em; color:var(--muted); line-height:1.9 }
+  figure { grid-column:1; grid-row:1/3; align-self:center }
+  .sheet { display:block; cursor:zoom-in }
+  .sheet img,.triptych img { width:100%; height:auto }
+  figcaption { display:flex; align-items:center; gap:1.6em; color:var(--muted); letter-spacing:.1em; font-size:14px; margin-top:.6em }
+  figcaption span { margin-right:auto }
+  figcaption a,.name,.heading a { color:var(--rust); padding:.7em 0; font-size:14px; letter-spacing:.075em }
+  a:not(.sheet):hover { color:var(--rust); text-decoration:underline; text-underline-offset:.35em }
+  .letter { grid-column:2; align-self:start }
+  .words { font-size:clamp(16px,1.38vw,20px); line-height:2; letter-spacing:.045em; margin:1.7em 0 }
+  .words::before { content:''; display:block; width:3.6em; height:1px; background:#b87d62; margin-bottom:1.6em }
+  .words p+p { margin-top:1.12em }
+  strong { color:var(--rust); font-weight:500 }
+  .name { display:inline-block }
+  .scenes { padding-block:clamp(28px,3vw,56px) clamp(56px,6vw,100px); border-top:1px solid var(--line) }
+  .heading,h3 { display:flex; justify-content:space-between; align-items:center }
+  h2 { font-size:clamp(22px,2vw,30px); letter-spacing:.1em; font-weight:500 }
+  .triptych { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3%; margin-top:1.75em }
+  h3 { margin-top:.85em; font-size:clamp(18px,1.55vw,24px); font-weight:500; letter-spacing:.08em; justify-content:start }
+  small { color:var(--rust); font-size:.66em; display:flex; align-items:center }
+  small::after { content:''; width:1.7em; background:currentColor; height:1px; margin:0 1em }
+  h3 span { margin-left:auto; font:18px serif }
+  :global(body:has(dialog[open])) { overflow:hidden }
+  dialog {
+    width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:0;
+    border:0; background:#05152a; color:var(--paper);
+  }
+  .toolbar { display:flex; align-items:center; height:60px; gap:1em; padding:0 3vw; font-size:14px }
+  .toolbar span { margin-right:auto }
+  button { min-height:44px; min-width:44px }
+  .close { font:30px sans-serif }
+  .viewport { position:relative; display:flex; height:calc(100% - 60px); overflow:auto; outline-offset:-3px }
+  .viewport img { margin:auto; flex:none; width:min(100%,100dvh - 60px,1254px); height:auto; cursor:zoom-in }
+  .large img { width:1254px; cursor:zoom-out }
+  @media(max-width:1000px) {
+    .profile { column-gap:5%; grid-template-columns:52% minmax(0,1fr) }
+    .words { letter-spacing:.01em; margin:1.2em 0 }
+  }
+  @media(max-width:860px) {
+    .profile { display:block; max-width:580px; margin-block:36px 48px }
+    figure { margin:1.5em 0 2em }
+    .letter { width:fit-content; margin:auto }
+    .words { font-size:clamp(15px,4.32vw,19px); letter-spacing:.02em }
+    .words::before { display:none }
+    .triptych { gap:1.7em; grid-template-columns:1fr; max-width:580px; margin-inline:auto }
+    .scenes { max-width:580px }
+    .toolbar { font-size:13px }
+    figcaption,figcaption a { font-size:13px; letter-spacing:.03em }
+    figcaption { gap:1em }
+  }
+</style>
