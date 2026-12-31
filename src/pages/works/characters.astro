@@ -1,0 +1,57 @@
+---
+import Ultramarine from '../../components/Ultramarine.astro';
+import { characters } from '../../data/characters';
+---
+<Ultramarine title="人物设定" description="群青计划的人物画廊。点开画像，阅读人物故事与设定。">
+  <section class="wrap gallery">
+    <header>
+      <h1>人物设定</h1>
+      <p lang="en">Characters</p>
+    </header>
+    <ul>
+      {characters.map(person => (
+        <li>
+          <a href={person.href}>
+            <span class="portrait" aria-hidden="true"
+              style={{background: `url("${person.image}") ${person.crop} no-repeat`}}></span>
+            <h2>{person.name}</h2>
+            <p>《{person.book}》</p>
+            <span class="read">查看设定 <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Ultramarine>
+<style>
+  .gallery {
+    text-align:center;
+    padding-block:clamp(42px,7vh,96px) clamp(60px,9vh,124px);
+    min-height:calc(100svh - clamp(68px,6.1vw,110px) - 7rem);
+  }
+  h1 { font-size:clamp(32px,3.6vw,60px); font-weight:500; letter-spacing:.14em; padding-left:.14em }
+  header p {
+    display:flex; align-items:center; justify-content:center; gap:.9em;
+    margin-top:.35em; color:var(--rust); font:italic clamp(20px,1.6vw,26px) var(--latin);
+  }
+  header p::before, header p::after { content:''; height:1px; width:2em; background:#b98d63 }
+  ul {
+    display:flex; flex-wrap:wrap; justify-content:center; gap:3.5rem clamp(3rem,7vw,8rem);
+    margin:clamp(48px,7vh,92px) auto 0; padding:0; list-style:none;
+  }
+  a { display:block; padding:.65rem }
+  .portrait {
+    display:block; position:relative; width:clamp(185px,min(25vw,32vh),280px); aspect-ratio:1;
+    border-radius:50%; outline:1px solid #b28a55; outline-offset:7px;
+  }
+  .portrait::before {
+    content:''; position:absolute; left:50%; top:-8px; transform:translate(-50%,-50%);
+    width:18px; height:22px; background:#b28a55; clip-path:polygon(50% 0,64% 38%,100% 50%,64% 62%,50% 100%,36% 62%,0 50%,36% 38%);
+  }
+  h2 { font-size:clamp(28px,2.2vw,36px); font-weight:500; margin:.95em 0 .25em }
+  a p { font-size:1rem; color:var(--muted); letter-spacing:.08em }
+  .read { display:inline-block; margin-top:1.3em; color:var(--rust); font-size:.9rem; letter-spacing:.12em }
+  a:is(:hover,:focus-visible) h2 { color:var(--rust) }
+  a:is(:hover,:focus-visible) .portrait { outline-color:var(--rust) }
+  a:is(:hover,:focus-visible) .read { text-decoration:underline; text-underline-offset:.35em }
+</style>

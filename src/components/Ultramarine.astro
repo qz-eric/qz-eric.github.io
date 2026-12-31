@@ -1,5 +1,6 @@
 ---
 import '../styles/ultramarine.css';
+import { characters, directory } from '../data/characters';
 
 interface Props {
   title: string;
@@ -13,11 +14,12 @@ const links = [
   ['/works/suyou/', '溯游'],
   ['/works/dialogue/', '异质性对谈'],
   ['/works/archive/', '作品档案'],
-  ['/works/su/', '关于溯']
+  [directory, '人物设定']
 ];
 const path = Astro.url.pathname;
 const home = path === '/works/';
-const section = path.startsWith('/works/dialogue/') ? '/works/dialogue/' : '/works/archive/';
+const section = characters.some(person => person.href === path) ? directory
+  : path.startsWith('/works/dialogue/') ? '/works/dialogue/' : '/works/archive/';
 const active = links.some(([href]) => path === href) ? path : section;
 const about = '/works/#preface';
 ---

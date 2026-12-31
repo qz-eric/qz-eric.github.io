@@ -1,5 +1,6 @@
 ---
 import Ultramarine from '../../components/Ultramarine.astro';
+import { directory } from '../../data/characters';
 import plates from '../../data/suyou.json';
 
 const sheet = '/ultramarine/su.webp';
@@ -14,7 +15,7 @@ const scenes = [
 <Ultramarine title="关于溯" description={description} image={sheet}>
   <article class="wrap profile">
     <header>
-      <p class="eyebrow">群青计划　／　人物</p>
+      <p class="eyebrow"><a href={directory}>← 人物设定</a></p>
       <h1>关于溯</h1>
       <p class="intro">《溯游》的作者。你也可以叫我龙娘。</p>
     </header>
