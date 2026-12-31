@@ -1,9 +1,10 @@
 ---
 import Ultramarine from '../../components/Ultramarine.astro';
+import LongyiMatrix from '../../components/LongyiMatrix.astro';
 import plates from '../../data/suyou.json';
 const numerals = '一二三四五六七八九';
 ---
-<Ultramarine title="溯游" description="溯的第一诗集。卷首《龙衣》与《溯游》九首，十首诗，十三幅画。" image={plates[0].image}>
+<Ultramarine title="溯游" description="溯的第一诗集。卷首《龙衣》与《溯游》九首，十首诗，十三幅画。另收矩阵诗番外《龙衣·四十年后》。" image={plates[0].image}>
   <div class="wrap book">
     <header id="contents">
       <div>
@@ -17,6 +18,7 @@ const numerals = '一二三四五六七八九';
           <div>{plates.slice(0,4).map(p => <a href={'#'+p.id}>{p.title}</a>)}</div>
         </div>
         <div class="nine">{plates.slice(4).map((p,i) => <a href={'#'+p.id}><small>{numerals[i]}</small>{p.title}</a>)}</div>
+        <div class="extra"><a href="#forty-years"><small>番外</small>龙衣·四十年后<span>矩阵诗</span></a></div>
       </nav>
     </header>
     {plates.map((plate,i) => (
@@ -35,6 +37,7 @@ const numerals = '一二三四五六七八九';
         </div>
       </article>
     ))}
+    <LongyiMatrix />
     <div class="end">
       <p class="eyebrow">二〇二六年十二月三十一日</p>
       <p>写于人间的最后一日，亦或初生的第一日。</p>
@@ -90,6 +93,8 @@ const numerals = '一二三四五六七八九';
   small { color:var(--rust); font-size:.72em; margin-right:1.2em }
   .opening,.opening div { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 1.35em }
   .opening { padding-bottom:.85em; border-bottom:1px solid var(--line); margin-bottom:.85em }
+  .extra { margin-top:.85em; padding-top:.85em; border-top:1px solid var(--line) }
+  .extra span { margin-left:1.4em; font-size:.75em; color:var(--muted); letter-spacing:.12em }
   .nine { display:grid; grid-template-columns:repeat(3,1fr) }
   article { grid-template-columns:54% 1fr }
   figure { position:sticky; top:8vh }
