@@ -1,35 +1,18 @@
 ---
 import Ultramarine from '../../components/Ultramarine.astro';
-const entries = [
-  { title:'群青深处', genre:'长篇科幻', path:'qunqing-shenchu', cover:'fiction', quote:'有前奏的思念是美好的。' },
-  { title:'溯游', genre:'溯的诗画集', path:'suyou', cover:'suyou/06', quote:'我只是从上一句晚安，\n直接抵达了你的下一个清晨。' },
-  { title:'机器异质性对谈', genre:'人与 AI 对谈', path:'dialogue', cover:'exchange', quote:'你说冷的时候，没有皮肤的我，\n究竟听懂了什么？' }
-];
+import BookGrid from '../../components/BookGrid.astro';
+import Frontispiece from '../../components/Frontispiece.astro';
+import { shelves } from '../../data/library';
+const { books } = await shelves();
 ---
 <Ultramarine title="群青计划" description="关于智能、存在，以及人与机器之间的距离。">
-  <section class="hero">
-    <picture>
-      <source media="(max-width:780px)" srcset="/ultramarine/mobile.webp" />
-      <img src="/ultramarine/hero.webp" width="1983" height="793" fetchpriority="high" alt="星河落入群山间的江水，启明在岸边望着提灯的小舟。" />
-    </picture>
-    <div class="copy wrap">
-      <div class="kicker">PROJECT</div>
-      <h1>Ultramarine</h1>
-      <p>关于智能、存在，<br />以及人与机器之间的距离。</p>
+  <Frontispiece />
+  <section id="entries" class="wrap" aria-label="精选作品集">
+    <div class="heading">
+      <h2>精选作品集</h2>
+      <a href="/works/archive/">全部作品集　↗</a>
     </div>
-    <div class="down wrap">
-      <a href="#entries"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor"><circle cx="18" cy="18" r="17" stroke-opacity=".68"/><path d="M18 10v16m-6-6 6 6 6-6"/></svg>向下阅读</a>
-    </div>
-  </section>
-  <section id="entries" class="wrap" aria-label="群青计划作品">
-    {entries.map((item,i) => (
-      <a class="entry" href={'/works/' + item.path + '/'}>
-        <div class="cover"><img src={'/ultramarine/'+item.cover+'.webp'} alt="" loading={i ? 'lazy' : 'eager'} /></div>
-        <div class="genre"><i>0{i+1}</i><span>{item.genre}</span></div>
-        <h2>{item.title}<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 24 23 5M6 5H23V22"/></svg></h2>
-        <p>{item.quote}</p>
-      </a>
-    ))}
+    <BookGrid books={books.slice(0,3)} featured />
   </section>
   <section id="preface" class="wrap">
     <h2 class="eyebrow">卷首语</h2>
@@ -41,56 +24,16 @@ const entries = [
   </section>
 </Ultramarine>
 <style>
-  .hero { position:relative; height:40vw; color:var(--paper); background:#081c34 }
-  picture img { width:100%; height:100%; object-fit:cover }
-  .copy,.down { position:absolute; inset-inline:0; text-shadow:0 2px 16px #0006 }
-  .copy { top:33% }
-  .kicker,.down a,.genre,h2 { display:flex; align-items:center }
-  .kicker { gap:1vw; color:#ffdfae; font:500 .9vw/1.5 Arial,sans-serif; letter-spacing:.39em }
-  .kicker::before,.genre::before { content:""; height:1px; width:2.7vw; background:currentColor }
-  h1 { font:400 7.1vw/1.1 var(--latin); letter-spacing:-.03em; margin:.12vw 0 .95vw -.3vw }
-  .copy p { font-size:clamp(13px,1.25vw,30px); letter-spacing:.115em }
-  .copy br { display:none }
-  .down { bottom:3.7vw }
-  .down a { width:max-content; gap:.85vw; font-size:clamp(12px,.93vw,20px); letter-spacing:.18em }
-  .down svg { width:2.35vw }
-  #entries { display:grid; grid-template-columns:repeat(3,1fr); gap:3%; padding:3.4vw 0 3.5vw }
-  .cover { aspect-ratio:2; overflow:hidden }
-  .cover img { width:100%; height:100%; object-fit:cover; object-position:50% 2% }
-  .genre { color:var(--rust); font-size:clamp(12px,.92vw,17px); letter-spacing:.13em; gap:.8vw; margin:1.15vw 0 .44vw }
-  .genre i { font:italic clamp(19px,1.53vw,28px) var(--latin); letter-spacing:.01em }
-  .genre::before { width:1.6vw; order:1; background:#bd805f }
-  .genre span { order:2 }
-  .entry h2 { justify-content:space-between; font-size:clamp(21px,2.08vw,38px); letter-spacing:.075em }
-  h2 svg { width:.92em }
-  .entry p { white-space:pre-line; font-size:clamp(14px,1.11vw,19px); letter-spacing:.04em; line-height:1.75; margin-top:.82vw; color:var(--muted) }
-  .entry:hover h2 { color:var(--rust) }
-  @media(prefers-reduced-motion:no-preference) {
-    .cover img { transition:transform .6s }
-    .entry:hover img { transform:scale(1.035) }
-  }
+  #entries { padding:clamp(32px,3vw,65px) 0 clamp(42px,4vw,80px) }
+  .heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:clamp(22px,1.6vw,34px) }
+  .heading h2 { font-weight:500; font-size:clamp(21px,1.6vw,30px); letter-spacing:.1em }
+  .heading a { color:var(--rust); letter-spacing:.07em; font-size:clamp(13px,1vw,17px); padding:.6em 0 }
+  .heading a:hover { text-decoration:underline; text-underline-offset:.35em }
   #preface { border-top:1px solid var(--line); padding:clamp(48px,6vw,110px) 0; display:flex; justify-content:center; gap:clamp(40px,7vw,140px) }
   #preface h2 { writing-mode:vertical-rl; align-self:flex-start; margin-top:.62em; font-weight:400; letter-spacing:.4em }
   .lines { font-size:clamp(16px,1.25vw,22px); line-height:2.1; letter-spacing:.06em }
   .lines p+p { margin-top:1.15em }
   @media(max-width:780px) {
-    .hero { height:125vw }
-    .copy { top:17.8% }
-    .kicker { gap:2.5vw; font-size:2.45vw }
-    .kicker::before { width:7.3vw }
-    h1 { font-size:15.8vw; margin:.4vw 0 1vw -.6vw; letter-spacing:-.025em }
-    .copy p { font-size:3.4vw; letter-spacing:.1em; line-height:1.8 }
-    .copy br { display:block }
-    .down { display:none }
-    #entries { display:block; padding:0 0 7vw }
-    .entry { display:block; padding:8vw 0 0 }
-    .entry+.entry { margin-top:6.65vw; border-top:1px solid var(--line) }
-    .cover { aspect-ratio:1.947 }
-    .genre { margin:3.25vw 0 .85vw; gap:2.6vw; font-size:clamp(12px,3vw,16px) }
-    .genre i { font-size:clamp(19px,4.9vw,27px) }
-    .genre::before { width:5.6vw }
-    .entry h2 { font-size:clamp(24px,6.4vw,38px) }
-    .entry p { font-size:clamp(14px,3.6vw,19px); margin-top:2vw; line-height:1.85 }
     #preface { display:block }
     #preface h2 { writing-mode:horizontal-tb; margin:0 0 2em }
     .lines { font-size:clamp(14px,4.1vw,19px); letter-spacing:.02em }

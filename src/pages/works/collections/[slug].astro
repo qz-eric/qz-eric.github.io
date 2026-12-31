@@ -1,55 +1,65 @@
 ---
-import Layout from '../../../components/Layout.astro';
-import WorkItem from '../../../components/WorkItem.astro';
-import { workCollections, works, type WorkCollection, type WorkMeta } from '../../../data/works';
-import { getCollection } from 'astro:content';
-import { withBase } from '../../../utils/paths';
-
-interface Props {
-  collection: WorkCollection;
-  collectionWorks: WorkMeta[];
-}
+import Ultramarine from '../../../components/Ultramarine.astro';
+import { library } from '../../../data/library';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('works', ({ data }) => !data.draft);
-  const existingSlugs = new Set<string>(entries.map((entry) => entry.slug));
-
-  return workCollections
-    .map((collection) => {
-      const collectionWorks = works
-        .filter((work) => work.collection === collection.slug && existingSlugs.has(work.slug))
-        .sort((a, b) => b.year - a.year);
-
-      return {
-        params: { slug: collection.slug },
-        props: { collection, collectionWorks }
-      };
-    })
-    .filter((path) => path.props.collectionWorks.length > 0);
+  return (await library()).map(group => ({params:{slug:group.slug}, props:{group}}));
 }
-
-const { collection, collectionWorks } = Astro.props;
+interface Props { group: Awaited<ReturnType<typeof library>>[number] }
+const { group } = Astro.props;
+const { book, pieces } = group;
 ---
-
-<Layout title={collection.title} description={collection.description} bodyClass="literary-page">
-  <section class="page-hero compact literary-hero">
-    <div class="container">
-      <a class="back-link" href={withBase('/works/archive/')} data-lang-zh="返回作品档案" data-lang-en="Back to archive">返回作品档案</a>
-      <p
-        class="eyebrow"
-        data-lang-zh={`作品集 · ${collection.coverLabel}`}
-        data-lang-en={`Collection · ${collection.coverLabel}`}
-      >
-        作品集 · {collection.coverLabel}
-      </p>
-      <h1 data-lang-zh={collection.title} data-lang-en={collection.titleEn}>{collection.title}</h1>
-      <p data-lang-zh={collection.description} data-lang-en={collection.descriptionEn}>{collection.description}</p>
-    </div>
-  </section>
-
-  <section class="section literary-band">
-    <div class="container collection-article-list">
-      {collectionWorks.map((work) => <WorkItem work={work} />)}
-    </div>
-  </section>
-</Layout>
+<Ultramarine title={book.title} description={book.quote} image={book.cover}>
+  <div class="wrap volume">
+    <header>
+      <a class="eyebrow" href={'/works/archive/#book-'+book.slug}>← 作品档案</a>
+      <h1>{book.title}</h1>
+      <p class="english" lang="en">{group.titleEn}</p>
+      <img src={book.cover} alt="" />
+      <p class="intro">{book.quote}</p>
+    </header>
+    <nav aria-label="作品集目录" id="contents">
+      <div class="heading"><h2>目录</h2><i lang="en">Contents</i><small>{book.count}</small></div>
+      <ol>
+        {pieces.map(({slug, data}, i) => (
+          <li><a href={'/works/'+slug+'/'} id={'entry-'+slug}>
+            <i>{String(i+1).padStart(2,'0')}</i>
+            <span>{data.title}</span>
+            <b aria-hidden="true"></b>
+            <small>{data.year}</small>
+          </a></li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+</Ultramarine>
+<style>
+  .volume { max-width:1180px; display:grid; grid-template-columns:46% 54%; margin-block:clamp(42px,5.2vw,96px) }
+  header { padding-right:12% }
+  h1 { font-size:clamp(31px,3.35vw,48px); font-weight:500; line-height:1.4; letter-spacing:.08em; margin:.45em 0 .12em }
+  .english { font:italic clamp(20px,1.8vw,26px) var(--latin); color:var(--muted) }
+  img { width:100%; aspect-ratio:2; object-fit:cover; margin-top:2em }
+  .intro { font-size:clamp(16px,1.25vw,19px); margin-top:1.3em; letter-spacing:.05em; line-height:2 }
+  nav { border-left:1px solid var(--line); padding-left:10%; scroll-margin-top:2rem }
+  .heading { display:flex; align-items:baseline; gap:1.35em; border-bottom:1px solid var(--ink); padding-bottom:1.2rem }
+  h2 { font-size:clamp(24px,2vw,32px); letter-spacing:.22em; font-weight:500 }
+  i { font:italic 24px var(--latin); color:var(--rust) }
+  .heading i { color:var(--muted) }
+  .heading small { margin-left:auto }
+  ol { padding:0; margin:.9em 0; list-style:none }
+  li a { display:flex; align-items:baseline; gap:.75em; padding:.82em 0; line-height:1.65; letter-spacing:.045em; font-size:clamp(16px,1.36vw,20px); scroll-margin-top:25vh }
+  li a:hover,li a:focus-visible,li a:target { color:var(--rust) }
+  header a:hover { text-decoration:underline; text-underline-offset:.25em }
+  li i { flex-shrink:0; width:2.3rem }
+  b { flex:1; border-bottom:1px dotted #8b9297; transform:translateY(-.18em) }
+  small { flex-shrink:0; color:var(--muted); font-size:15px; letter-spacing:.025em }
+  @media(max-width:850px) {
+    .volume { display:block; max-width:540px; margin-block:34px 50px }
+    header,nav { padding:0; border:0 }
+    nav { margin-top:2rem }
+    img { margin-top:1.3em }
+    li a { gap:.45em }
+    li i { font-size:21px; width:1.75rem }
+    small { font-size:13px }
+  }
+</style>

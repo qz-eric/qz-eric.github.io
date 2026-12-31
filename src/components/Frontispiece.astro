@@ -1,0 +1,183 @@
+---
+import plates from '../data/suyou.json';
+const cloud = plates.find(p => p.id === 'shiyun')!;
+const moon = plates.find(p => p.id === 'yue')!;
+const slides = [
+  {title:'Ultramarine', label:'Project', image:'/ultramarine/hero.webp', focus:'50% 50%', mobile:'center',
+    alt:'星河落入群山间的江水，启明在岸边望着提灯的小舟。', quote:'关于智能、存在，以及人与机器之间的距离。', href:'/works/qunqing-shenchu/'},
+  {title:cloud.title, label:'溯游　／　诗画', image:cloud.image, focus:'50% 1%', mobile:'76% 50%',
+    alt:cloud.alt, quote:'有一年，贪嘴，\n吃掉了整个八月。', href:'/works/suyou/#shiyun'},
+  {title:'冰岛夜光云', label:'作品集　／　散文', image:'/ultramarine/covers/clouds.webp', focus:'50% 47%', mobile:'92% center',
+    alt:'银蓝色的夜光云掠过海湾，远处的灯塔亮着灯。', quote:'故城四月的雨，不算淅沥，不算磅礴，\n却总是融着许多言而未尽的故事。', href:'/works/collections/essay-classics/'},
+  {title:moon.title, label:'龙衣　／　诗画', image:moon.image, focus:'50% 42%', mobile:'18% 50%',
+    alt:moon.alt,quote:'月亮在水底翻了个身，\n满江的鳞。',href:'/works/suyou/#yue'},
+  {title:'宇宙声学家',label:'专栏　／　声音',image:'/ultramarine/covers/acoustics.webp',focus:'50% 55%', mobile:'93% center',
+    alt:'金色声波穿越星空，群山间的射电望远镜朝向银河。',quote:'有时，一段低频像一颗行星缓慢转动。',href:'/works/cosmic-acoustician-00/'}
+];
+---
+<section class="hero" aria-label="群青计划画卷" aria-roledescription="轮播">
+  {slides.map((slide,i) => (
+    <a href={slide.href} class:list={['scene',{current:i===0, moon:i===3}]} inert={i!==0}
+      style={{'--focus':slide.focus,'--mobile':slide.mobile}}>
+      <picture>
+        {i===0 && <source media="(max-width:780px)" srcset="/ultramarine/mobile.webp" />}
+        <img src={slide.image} fetchpriority={i===0?'high':'low'} alt={slide.alt} />
+      </picture>
+      <div class="copy wrap">
+        <p class="kicker">{slide.label}</p>
+        {i===0 ? <h1>{slide.title}</h1> :
+          <h2>{slide.title} <span aria-hidden="true">↗</span></h2>}
+        <p class="quote">{slide.quote}</p>
+      </div>
+    </a>
+  ))}
+  <div class="tools wrap">
+    <a href="#entries"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke-opacity=".68"/><path d="M18 10v16m-6-6 6 6 6-6"/></svg>向下阅读</a>
+    <div class="controls" hidden>
+      <button class="prev" aria-label="上一幅">‹</button>
+      {slides.map((item,i) => <button class="jump" aria-label={'第'+(i+1)+'幅，'+item.title} aria-current={i===0?'true':undefined}></button>)}
+      <button class="next" aria-label="下一幅">›</button>
+      <button class="play" aria-label="暂停轮播">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause-icon" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+          <path class="play-icon" d="M4 1l10 7-10 7z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const scenes = [...hero.querySelectorAll<HTMLElement>('.scene')];
+  const jumps = [...hero.querySelectorAll<HTMLButtonElement>('.jump')];
+  const controls = hero.querySelector<HTMLElement>('.controls')!;
+  const play = controls.querySelector('button.play')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reduced.matches;
+  let current = 0;
+  let timer: number;
+  let visible = true;
+  let touching = false;
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && visible && !touching && !document.hidden && !hero.querySelector('.scene:focus-visible, .copy :is(h1,h2):hover')) {
+      timer = window.setTimeout(() => show(current+1), 7000);
+    }
+  }
+  function setPlay(value:boolean) {
+    playing = value;
+    play.setAttribute('aria-label', playing ? '暂停轮播' : '播放轮播');
+    play.classList.toggle('paused', !playing);
+    schedule();
+  }
+  function show(index:number) {
+    current = (index + scenes.length) % scenes.length;
+    scenes.forEach((scene,i) => {
+      scene.inert = i !== current;
+      scene.classList.toggle('current', i===current);
+      if (i===current) jumps[i].setAttribute('aria-current','true');
+      else jumps[i].removeAttribute('aria-current');
+    });
+    schedule();
+  }
+  controls.hidden = false;
+  setPlay(playing);
+  play.addEventListener('click', () => setPlay(!playing));
+  controls.querySelector('.prev')!.addEventListener('click', () => show(current-1));
+  controls.querySelector('.next')!.addEventListener('click', () => show(current+1));
+  jumps.forEach((button,i) => button.addEventListener('click', () => show(i)));
+  controls.addEventListener('keydown',event => {
+    if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
+      event.preventDefault();
+      show(current + (event.key==='ArrowLeft' ? -1 : 1));
+      jumps[current].focus();
+    }
+  });
+  hero.querySelectorAll('.copy h1, .copy h2').forEach(link => {
+    link.addEventListener('mouseenter', () => clearTimeout(timer));
+    link.addEventListener('mouseleave', schedule);
+  });
+  hero.addEventListener('focusin',event => {
+    if ((event.target as HTMLElement).matches(':focus-visible')) setPlay(false);
+  });
+  let startX = 0, startY = 0;
+  hero.addEventListener('touchstart', e => {
+    touching = e.touches.length===1;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    schedule();
+  }, {passive:true});
+  hero.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    const button = e.target instanceof Element ? e.target.closest('button') : null;
+    if (touching && Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.4) {
+      if (e.cancelable) e.preventDefault();
+      show(current + (dx<0 ? 1 : -1));
+    } else if (touching && button && Math.hypot(dx,dy)<12 && e.cancelable) {
+      // Mobile browsers may suppress the first click following a quick swipe.
+      e.preventDefault();
+      button.click();
+    }
+    touching = false;
+    schedule();
+  }, {passive:false});
+  hero.addEventListener('touchcancel', () => {touching=false; schedule()});
+  document.addEventListener('visibilitychange',schedule);
+  reduced.addEventListener('change', () => setPlay(!reduced.matches));
+  new IntersectionObserver(([entry]) => {visible=entry.isIntersecting; schedule()}).observe(hero);
+</script>
+<style>
+  .hero { height:max(390px,40vw); position:relative; isolation:isolate; color:var(--paper); background:#081c34; overflow:hidden; touch-action:pan-y pinch-zoom }
+  .scene,.scene::after { position:absolute; inset:0 }
+  .scene { opacity:0; pointer-events:none }
+  .current { opacity:1; pointer-events:auto; z-index:1 }
+  .scene::after { content:''; background:linear-gradient(0deg,#041326a8,transparent 25%,transparent 74%,#0413266b),linear-gradient(90deg,#031327b8,transparent 75%); pointer-events:none }
+  .scene:first-child::after { background:linear-gradient(0deg,#0313276b,transparent 20%) }
+  .moon::after { background:linear-gradient(270deg,#031327bd,transparent 63%),linear-gradient(0deg,#031327b0,transparent 23%) }
+  picture img { width:100%; height:100%; object-fit:cover; object-position:var(--focus) }
+  .copy,.tools { position:absolute; inset-inline:0; z-index:2; text-shadow:0 2px 16px #0008 }
+  .copy { top:32% }
+  h1,h2 { width:fit-content }
+  .scene:focus-visible { outline-offset:-4px }
+  .tools { pointer-events:none }
+  .tools > * { pointer-events:auto }
+  .moon .copy { padding-left:51% }
+  .kicker,.tools,.tools a,.controls { display:flex; align-items:center }
+  .kicker { gap:1vw; color:#ffdfae; font-size:clamp(13px,1vw,21px); letter-spacing:.22em }
+  .scene:first-child .kicker { text-transform:uppercase; font:500 clamp(11px,.9vw,18px)/1.5 Arial,sans-serif; letter-spacing:.39em }
+  .kicker::before { content:''; height:1px; width:2.7vw; background:currentColor }
+  h1 { font:400 7.1vw/1.1 var(--latin); letter-spacing:-.03em; margin:.12vw 0 .95vw -.3vw }
+  h2 { font-size:clamp(40px,4.7vw,92px); margin:.6vw 0 1vw; letter-spacing:.1em; font-weight:500 }
+  h2 span { font:normal .44em serif; vertical-align:middle }
+  .quote { font-size:clamp(15px,1.22vw,28px); letter-spacing:.1em; line-height:1.85; white-space:pre-line }
+  .scene:first-child .quote { white-space:normal }
+  .tools { bottom:clamp(16px,2.9vw,68px); justify-content:space-between }
+  .tools a { gap:.85vw; font-size:clamp(13px,.93vw,20px); letter-spacing:.18em }
+  .tools a svg { width:clamp(24px,2.35vw,48px) }
+  .controls button { width:40px; height:44px; display:grid; place-items:center; color:#fff; font:28px/1 Georgia,serif; text-shadow:0 1px 4px #061629 }
+  .jump::after { content:''; width:80%; height:2px; background:currentColor; opacity:.56; box-shadow:0 1px 6px #071e36 }
+  .jump[aria-current]::after { opacity:1; background:#ffe0a7; height:4px }
+  .controls button:hover,.tools a:hover { color:#ffdb9d }
+  .play:not(.paused) .play-icon,.paused .pause-icon { display:none }
+  @media(prefers-reduced-motion:no-preference) { .scene { transition:opacity .95s ease } }
+  @media(max-width:780px) {
+    .hero { height:clamp(420px,125vw,760px) }
+    picture img { object-position:var(--mobile) }
+    .scene::after,.moon::after { background:linear-gradient(180deg,#031327c4, #0313278c 33%, transparent 58%,#0313271c 70%,#031327cd) }
+    .copy,.moon .copy { top:18%; padding-left:0 }
+    .moon .copy { top:53%; text-align:right }
+    .moon h2 { margin-left:auto }
+    .moon .kicker { justify-content:flex-end }
+    .moon::after { background:linear-gradient(#0313275c,transparent 30%,#03132745 43%,#031327ba 80%,#031327cb) }
+    .kicker,.scene:first-child .kicker { gap:2.5vw; font-size:clamp(11px,2.45vw,18px) }
+    .kicker::before { width:7.3vw }
+    h1 { font-size:15.8vw; margin:.4vw 0 1vw -.6vw }
+    h2 { font-size:clamp(35px,9vw,62px); margin:1vw 0 }
+    .quote,.scene:first-child .quote { font-size:clamp(14px,3.4vw,22px); letter-spacing:.06em; white-space:pre-line; line-height:1.6 }
+    .scene:first-child .quote { max-width:14em }
+    .tools { bottom:2vw; justify-content:center }
+    .tools a { display:none }
+    .controls button { width:clamp(32px,10vw,46px) }
+  }
+</style>

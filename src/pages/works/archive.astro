@@ -1,83 +1,101 @@
 ---
-import { getCollection } from 'astro:content';
 import Ultramarine from '../../components/Ultramarine.astro';
-import { workCollections, works } from '../../data/works';
-import { dialogues, afterword } from '../../data/dialogues';
+import BookGrid from '../../components/BookGrid.astro';
+import { shelves } from '../../data/library';
+import { chapters, chapterUrl, dialogues } from '../../data/dialogues';
 import plates from '../../data/suyou.json';
 
-const published = await getCollection('works', ({data}) => !data.draft);
-const slugs = new Set<string>(published.map(entry => entry.slug));
-const collections = workCollections.filter(group =>
-  works.some(work => work.collection === group.slug && slugs.has(work.slug))
-);
+const { groups, books } = await shelves();
 const entries = [
-  {slug:'suyou', title:'溯游', year:2026, category:'诗画集', keywords:'溯 龙衣 番外 龙衣·四十年后 矩阵诗 江风千里 乘潮归来 家在水村 月在天心 '+plates.map(p=>p.title).join(' ')},
-  {
-    slug:'dialogue', title:'机器异质性对谈', year:2026, category:'人与 AI 对谈',
-    keywords:['Eric 溯 你说冷的时候，没有皮肤的我，究竟听懂了什么？', afterword.title,
-      ...dialogues.flatMap(d => [d.title, d.keywords ?? ''])].join(' ')
-  },
-  ...published.map(({slug,data}) => ({
-    slug, title:data.title, year:data.year, category:data.category, keywords:[data.summary,...data.tags].join(' ')
-  }))
-].sort((a,b) => b.year-a.year);
+  ...books.map(b => ({href:b.href, title:b.title, group:'作品集', terms:b.label + ' ' + b.quote})),
+  ...groups.flatMap(g => g.pieces.map(({slug,data}) => ({
+    href:'/works/'+slug+'/', title:data.title, group:g.title,
+    terms:[data.year,data.category,data.summary,...data.tags].join(' ')
+  }))),
+  {href:'/works/suyou/#tianhe',title:'龙衣',group:'溯游',terms:'卷首'},
+  ...plates.map(p => ({href:'/works/suyou/#'+p.id,title:p.title,group:'溯游',terms:p.verses.join(' ')})),
+  {href:'/works/suyou/#forty-years',title:'龙衣·四十年后',group:'溯游',terms:'番外 矩阵诗 江风千里 乘潮归来 家在水村 月在天心'},
+  ...chapters.map((c,i) => ({href:chapterUrl(c.id),title:c.title,group:'机器异质性对谈',terms:dialogues[i]?.keywords ?? '尾声'})),
+];
 ---
-<Ultramarine title="作品档案" description="群青计划历年作品与栏目。">
+<Ultramarine title="作品档案" description="群青计划的作品集、诗画、对谈与历年文字。">
   <section class="wrap archive">
-    <p class="eyebrow">群青计划　／　Ultramarine</p>
-    <h1 class="page-heading">作品档案</h1>
-    <nav aria-label="原有作品集">
-      {collections.map(c => <a class="textlink" href={'/works/collections/'+c.slug+'/'}>{c.title} ↗</a>)}
-    </nav>
-    <div role="search">
-      <input type="search" id="search" aria-label="搜索作品" placeholder="搜索篇名、类别或关键词" />
-      <span role="status">{entries.length} 项</span>
-    </div>
-    <ul>
-      {entries.map(item =>
-        <li data-keywords={item.keywords}>
-          <a href={'/works/'+item.slug+'/'}>
-            <time>{item.year}</time><strong>{item.title}</strong><small>{item.category}</small>
-          </a>
+    <header>
+      <div>
+        <p class="eyebrow">群青计划　／　作品集</p>
+        <h1>作品档案 <i lang="en">Archive</i></h1>
+      </div>
+      <div role="search" hidden>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M16 16l6 6"/></svg>
+        <input type="search" id="search" aria-label="搜索作品" placeholder="搜索作品集、篇名或关键词" />
+        <button hidden type="button">清除</button>
+      </div>
+    </header>
+    <div id="books"><BookGrid books={books}/></div>
+    <p role="status" aria-live="polite"></p>
+    <ul hidden>
+      {entries.map(item => (
+        <li data-terms={item.terms}>
+          <a href={item.href}><span>{item.title}</span><small>{item.group}　↗</small></a>
         </li>
-      )}
+      ))}
     </ul>
-    <p id="empty" hidden>没有找到相关作品，换个词试试。</p>
   </section>
 </Ultramarine>
 <script>
   const search = document.querySelector<HTMLInputElement>('#search')!;
-  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-keywords]'));
-  const normalize = (s: string) => s.toLowerCase().replace(/[《》\s]/g,'');
+  const clear = document.querySelector<HTMLButtonElement>('[role=search] button')!;
+  const shelf = document.getElementById('books')!;
+  const list = document.querySelector<HTMLElement>('.archive ul')!;
+  const status = document.querySelector<HTMLElement>('.archive [role=status]')!;
+  const rows = Array.from(list.querySelectorAll('li'));
+  const normalize = (s: string) => s.toLowerCase().replace(/[《》·\s]/g,'');
   function filter() {
-    let count = 0;
     const term = normalize(search.value);
+    list.hidden = clear.hidden = !term;
+    shelf.hidden = !!term;
+    let count = 0;
     for (const row of rows) {
-      row.hidden = !normalize(row.textContent + ' ' + row.dataset.keywords).includes(term);
+      row.hidden = !normalize(row.textContent + ' ' + row.dataset.terms).includes(term);
       if (!row.hidden) count++;
     }
-    document.querySelector('[role=status]')!.textContent = count + ' 项';
-    document.getElementById('empty')!.hidden = count > 0;
+    status.textContent = !term ? '' : count ? count+' 项结果' : '没有找到相关作品，换个词试试。';
   }
+  search.parentElement!.hidden = false;
   search.addEventListener('input', filter);
+  clear.addEventListener('click', () => {
+    search.value = '';
+    filter();
+    search.focus();
+  });
+  function focusSearch() {
+    if (location.hash === '#search') search.focus();
+  }
   window.addEventListener('pageshow', filter);
-  if (location.hash === '#search') search.focus();
+  window.addEventListener('hashchange', focusSearch);
+  document.querySelector('a.search')?.addEventListener('click', () => search.focus());
+  focusSearch();
 </script>
 <style>
-  .archive { max-width:980px; padding:clamp(44px,6vw,100px) 0 }
-  nav { display:flex; flex-wrap:wrap; gap:.9em 2em; font-size:.92em; color:var(--muted) }
-  [role=search] { display:flex; align-items:center; justify-content:space-between; gap:1em; margin:3.5em 0 1.25em }
-  input { width:min(28em,78%); border:none; border-bottom:1px solid var(--ink); background:none; border-radius:0; padding:.7em .1em; scroll-margin-top:10vh }
-  span,small { font-size:.85em; color:var(--muted) }
-  ul { list-style:none; padding:0; margin:0 }
+  .archive { padding:clamp(40px,5vw,96px) 0 clamp(66px,7vw,122px) }
+  header { display:flex; align-items:end; justify-content:space-between; margin-bottom:clamp(30px,3vw,60px); gap:1.7em }
+  h1 { font-size:clamp(32px,3.6vw,60px); letter-spacing:.1em; margin-top:.28em; font-weight:500 }
+  i { font:italic .55em var(--latin); color:var(--muted); letter-spacing:0 }
+  [role=search] { display:flex; align-items:center; gap:.8em; width:min(34vw,25rem); border-bottom:1px solid var(--ink); padding:.25em 0; margin-bottom:.35em }
+  input { flex:1; min-width:0; border:0; background:none; padding:.65em .1em; font-size:16px; scroll-margin-top:12vh }
+  input::-webkit-search-cancel-button { display:none }
+  input::placeholder { color:var(--muted) }
+  button { font-size:14px; color:var(--rust); padding:.7em .2em }
+  [role=status] { font-size:15px; color:var(--muted) }
+  ul { list-style:none; padding:0; margin:.5em 0 0 }
   li { border-bottom:1px solid var(--line) }
-  li a { display:grid; align-items:baseline; grid-template-columns:5em 1fr auto; gap:1em; padding:1.4em 0 }
+  li a { display:flex; justify-content:space-between; align-items:baseline; gap:1em; padding:1.4em 0 }
   li a:hover { color:var(--rust) }
-  time { font:italic 1.3em var(--latin); color:var(--rust) }
-  strong { font-weight:400; letter-spacing:.05em; font-size:1.17em }
-  @media(max-width:650px) {
-    li a { grid-template-columns:3em 1fr; gap:.4em 1em }
-    small { grid-column:2 }
-    strong { font-size:1.06em }
+  span { letter-spacing:.05em; font-size:1.12em; line-height:1.7 }
+  small { color:var(--muted); flex-shrink:0 }
+  @media(max-width:720px) {
+    header { display:block }
+    [role=search] { width:100%; margin-top:1.1em }
+    li a { flex-direction:column; gap:.3em; padding:1em 0 }
   }
 </style>

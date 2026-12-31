@@ -1,12 +1,14 @@
 @font-face{font-family:Cormorant;src:url('/ultramarine/cormorant.woff2') format('woff2');font-display:swap}
 @font-face{font-family:Cormorant;src:url('/ultramarine/cormorant_Italic.woff2') format('woff2');font-style:italic;font-display:swap}
 @font-face{font-family:Song;src:url('/ultramarine/song.woff2') format('woff2');font-display:swap}
+@font-face{font-family:DialogueExtra;src:url('/ultramarine/dialogue.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Contents;src:url('/ultramarine/contents.woff2') format('woff2');font-display:swap}
 * { box-sizing:border-box }
 :root {
   --paper:#faf8f2; --ink:#132c44; --rust:#99462e; --muted:#425567; --line:#132c4433;
   --latin:Cormorant,Georgia,serif;
 }
-body { margin:0; color:var(--ink); background:var(--paper); font-family:Song,"Songti SC","Noto Serif CJK SC",SimSun,serif; -webkit-font-smoothing:antialiased }
+body { margin:0; color:var(--ink); background:var(--paper); font-family:Song,DialogueExtra,Contents,"Songti SC","Noto Serif CJK SC",SimSun,serif; -webkit-font-smoothing:antialiased }
 h1,h2,h3,p,figure { margin:0 }
 a { color:inherit; text-decoration:none }
 button,input { color:inherit; font:inherit }
@@ -23,7 +25,11 @@ img,svg { display:block }
 .bar,footer { justify-content:space-between }
 .bar { height:clamp(68px,6.1vw,110px) }
 .brand { gap:.65em; font-size:clamp(16px,1.4vw,25px); letter-spacing:.16em; font-weight:bold }
-.brand img { width:2.2em; height:auto }
+.brand img { width:2.3em; height:auto }
+.brand span { display:grid; white-space:nowrap; line-height:1.24 }
+.brand small { margin-top:.18em; text-transform:uppercase; font:500 .5em/1.1 var(--latin); letter-spacing:.14em; color:#ffe0ad }
+#navigation a { white-space:nowrap }
+@media(max-width:980px) { .bar #navigation { gap:2.4vw } }
 #navigation { font-size:clamp(14px,1.08vw,20px); letter-spacing:.11em; gap:3.3vw; text-shadow:0 1px 6px #00172e }
 #navigation a { padding-block:.6em; position:relative }
 #navigation a[aria-current]::after { position:absolute; content:""; bottom:0; height:1px; background:#ffdb9d; inset-inline:0 .1em }

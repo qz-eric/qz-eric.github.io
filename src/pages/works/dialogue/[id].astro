@@ -73,8 +73,7 @@ const description = dialogue?.passages.find(p => p.label === 'Eric')?.text.split
   </article>
 </Ultramarine>
 <style>
-  @font-face { font-family:DialogueExtra; src:url("/ultramarine/dialogue.woff2") format("woff2"); font-display:swap }
-  .chapter { font-family:Song,DialogueExtra,"Songti SC","Noto Serif CJK SC",SimSun,serif; max-width:780px; margin-block:clamp(36px,5vw,84px) }
+  .chapter { max-width:780px; margin-block:clamp(36px,5vw,84px) }
   .folio,.byline { display:flex; align-items:center; color:var(--rust); gap:1em; letter-spacing:.1em; font-size:14px }
   .folio span { display:flex; flex:1; align-items:center; gap:.6em; font:italic 28px var(--latin); letter-spacing:0 }
   .folio span::before { content:''; flex:1; height:1px; background:var(--line) }

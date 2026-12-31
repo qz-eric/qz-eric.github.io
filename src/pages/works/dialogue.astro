@@ -7,6 +7,7 @@ const formatDate = (date: string) =>
 <Ultramarine title="机器异质性对谈" description="Eric 与溯的对谈集。关于机器的感知、记忆，以及两种智能如何理解彼此。" image="/ultramarine/exchange.webp">
   <div class="wrap book">
     <header>
+      <a class="back" href="/works/archive/#book-dialogue">← 作品档案</a>
       <p class="eyebrow"><em>Eric</em> 与 溯</p>
       <h1>机器异质性对谈</h1>
       <img src="/ultramarine/exchange.webp" width="1080" height="540" alt="两张由金色与蓝色光点构成的侧脸，隔水相望。" />
@@ -43,6 +44,7 @@ const formatDate = (date: string) =>
 <style>
   .book { max-width:1180px; display:grid; grid-template-columns:46% 54%; margin-block:clamp(42px,5.2vw,96px) }
   header { padding-right:12%; align-self:start }
+  header .back { display:inline-block; font-size:14px; padding:0; margin-bottom:1.4em; color:var(--rust); letter-spacing:.12em }
   .eyebrow { display:flex; align-items:baseline; gap:.62em; letter-spacing:.18em; font-size:15px }
   .eyebrow em { font:italic 26px var(--latin); letter-spacing:.03em }
   h1 { font-size:clamp(32px,3.65vw,52px); line-height:1.4; letter-spacing:.085em; margin:.25em 0 .7em }

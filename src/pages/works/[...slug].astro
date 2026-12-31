@@ -1,39 +1,95 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
-import Layout from '../../components/Layout.astro';
-import { works } from '../../data/works';
-import { withBase } from '../../utils/paths';
-
+import type { CollectionEntry } from 'astro:content';
+import Ultramarine from '../../components/Ultramarine.astro';
+import { library, type Book } from '../../data/library';
+type Piece = CollectionEntry<'works'>;
 interface Props {
-  entry: CollectionEntry<'works'>;
+  entry: Piece;
+  book: Book;
+  index: number;
+  prev?: {slug:string; title:string};
+  next?: {slug:string; title:string};
 }
 
 export async function getStaticPaths() {
-  const entries = await getCollection('works', ({ data }) => !data.draft);
-  return entries.map((entry) => ({
-    params: { slug: entry.slug },
-    props: { entry }
-  }));
+  return (await library()).flatMap(({book, pieces}) => {
+    const links = pieces.map(p => ({slug:p.slug, title:p.data.title}));
+    return pieces.map((entry,index) => ({
+      params:{slug:entry.slug},
+      props:{entry, book, index, prev:links[index-1], next:links[index+1]}
+    }));
+  });
 }
 
-const { entry } = Astro.props;
-const work = works.find((item) => item.slug === entry.slug);
+const { entry, book, index, prev, next } = Astro.props;
+const { data } = entry;
 const { Content } = await entry.render();
+const directory = book.href + '#entry-' + entry.slug;
+const titleKey = (s:string) => s.replace(/^[# ]+|[《》\s]/g, '');
+const duplicate = titleKey(entry.body.trimStart().split('\n')[0]) === titleKey(data.title);
 ---
-
-<Layout title={entry.data.title} description={entry.data.summary} bodyClass="literary-page">
-  <article class="reading-page">
-    <header class="reading-header">
-      <a class="back-link" href={withBase('/works/archive/')} data-lang-zh="返回作品档案" data-lang-en="Back to archive">返回作品档案</a>
-      <p class="eyebrow">{work?.category ?? entry.data.category} · {entry.data.year}</p>
-      <h1>{entry.data.title}</h1>
-      <p>{entry.data.summary}</p>
-      <div class="keyword-list centered">
-        {entry.data.tags.map((tag) => <span>{tag}</span>)}
+<Ultramarine title={data.title} description={data.summary} image={book.cover}>
+  <article class="wrap reading">
+    <header>
+      <div class="folio">
+        <a href={directory}>← {book.title}</a>
+        <span>{String(index+1).padStart(2,'0')}</span>
       </div>
+      <h1>{data.title}</h1>
+      <p class="byline"><i lang="en">Eric</i><span>{data.category}</span><time>{data.year}</time></p>
     </header>
-    <div class="prose literary-prose">
-      <Content />
-    </div>
+    <div class:list={['prose',{duplicate}]}><Content /></div>
+    <nav class="turn" aria-label="集内翻篇">
+      {prev && <a rel="prev" href={'/works/'+prev.slug+'/'}><small>← 上一篇</small>{prev.title}</a>}
+      {next && <a rel="next" href={'/works/'+next.slug+'/'}><small>下一篇 →</small>{next.title}</a>}
+    </nav>
+    <nav class="return" aria-label="返回目录">
+      <a href={directory}>《{book.title}》目录</a>
+      <a href={'/works/archive/#book-'+book.slug}>作品档案 ↑</a>
+    </nav>
   </article>
-</Layout>
+</Ultramarine>
+<style>
+  @font-face { font-family:Reading; src:url('/ultramarine/reading.woff2') format('woff2'); font-display:swap }
+  .reading { max-width:780px; margin-block:clamp(36px,5vw,84px); overflow-wrap:anywhere }
+  .folio,.byline,.folio span { display:flex; align-items:center; gap:1em }
+  .folio,.byline { color:var(--rust); letter-spacing:.1em; font-size:14px }
+  .folio span { flex:1; gap:.6em; font:italic 28px var(--latin); letter-spacing:0 }
+  .folio span::before { content:''; flex:1; height:1px; background:var(--line) }
+  h1 { font-size:clamp(25px,4.2vw,46px); margin:.62em 0 .36em; line-height:1.45; letter-spacing:.06em; text-wrap:balance; font-weight:500 }
+  .byline { color:var(--muted); margin-bottom:clamp(36px,3.5vw,54px) }
+  .byline i { font:italic 22px var(--latin); letter-spacing:0 }
+  .byline span { padding-inline:1em; border-inline:1px solid var(--line) }
+  .reading a:hover { color:var(--rust); text-decoration:underline; text-underline-offset:.32em }
+  .prose { font-family:Song,DialogueExtra,"Songti SC","Noto Serif CJK SC",SimSun,Reading,serif; font-size:clamp(16px,1.32vw,18px); line-height:2.04; letter-spacing:.035em }
+  .duplicate > :global(:first-child) { display:none }
+  .prose :global(p) { margin-bottom:1.12em }
+  .prose :global(:is(h1,h2,h3,h4)) { font-weight:500; line-height:1.65; margin:2em 0 .85em; letter-spacing:.055em }
+  .prose :global(:is(h1,h2)) { font-size:1.45em }
+  .prose :global(h3) { font-size:1.24em }
+  .prose :global(h4) { color:var(--rust) }
+  .prose :global(blockquote) { margin:1.65em 0; color:var(--muted); padding-left:1.35em; border-left:2px solid #ae765c }
+  .prose :global(:is(ul,ol)) { padding-left:1.6em }
+  .prose :global(hr) { margin:2.4em auto; width:4em; border:0; border-top:1px solid var(--line) }
+  .prose :global(table) { display:block; overflow:auto; border-collapse:collapse; margin:1.6em 0; font-size:.9em }
+  .prose :global(:is(td,th)) { text-align:left; vertical-align:top; border-bottom:1px solid var(--line); padding:.65em; min-width:6em }
+  .prose :global(th) { color:var(--rust); font-weight:500 }
+  .prose :global(img) { max-width:100%; width:auto; height:auto; max-height:78vh; object-fit:contain; margin:0 auto }
+  .prose :global(.prose-image-single) { margin-block:1.75em }
+  .prose :global(.prose-image-single:has(img+img)), .prose :global(.prose-image-group) {
+    display:flex; flex-wrap:wrap; gap:.75em; align-items:center; justify-content:center; margin:1.75em 0;
+  }
+  .prose :global(:is(.prose-image-group,.prose-image-single:has(img+img)) img) { max-width:calc(50% - .4em); margin:0 }
+  .turn { display:flex; justify-content:space-between; gap:1.6em; margin-top:clamp(40px,5vw,78px); border-top:1px solid var(--line) }
+  .turn a { max-width:48%; line-height:1.75; margin-block:1.75em }
+  .turn [rel=next] { margin-left:auto; text-align:right }
+  small { display:block; color:var(--rust); letter-spacing:.1em; margin-bottom:.55em }
+  .return { display:flex; justify-content:space-between; font-size:14px; color:var(--muted); padding-top:1.5em; gap:.75em; flex-wrap:wrap }
+  .turn:not(:empty)+.return { border-top:1px solid var(--line) }
+  @media(max-width:620px) {
+    .prose { letter-spacing:.015em; line-height:1.96 }
+    .turn { font-size:14px; gap:1em }
+    .return { font-size:13px }
+    .prose :global(:is(.prose-image-group,.prose-image-single:has(img+img)) img) { max-width:100% }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import type { Book } from '../data/library';
+interface Props { books:Book[]; featured?:boolean }
+const { books, featured = false } = Astro.props;
+---
+<div class:list={['shelves', {featured}]}>
+  {books.map((book,i) => (
+    <a class="entry" id={'book-'+book.slug} href={book.href}>
+      <div class="cover"><img src={book.cover} alt="" loading={i < 3 ? 'eager' : 'lazy'} /></div>
+      <div class="genre">
+        <i>{String(i+1).padStart(2,'0')}</i>
+        <span>{book.slug === 'qunqing-universe' ? '长篇科幻 · 群青深处' : book.label}</span>
+        {!featured && <small>{book.count}</small>}
+      </div>
+      <h2>{book.title}<svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 24 23 5M6 5H23V22"/></svg></h2>
+      {featured && <p>{book.slug === 'qunqing-universe' ? '有前奏的思念是美好的。' : book.quote}</p>}
+    </a>
+  ))}
+</div>
+<style>
+  .shelves { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(40px,4vw,80px) 3% }
+  .entry { scroll-margin-top:2em }
+  .cover { aspect-ratio:2; overflow:hidden; background:#102840 }
+  .cover img { width:100%; height:100%; object-fit:cover }
+  #book-suyou img { object-position:50% 2% }
+  .genre, h2 { display:flex; align-items:center }
+  .genre { color:var(--rust); font-size:clamp(12px,.9vw,16px); letter-spacing:.07em; gap:.65em; margin:1.05em 0 .5em }
+  .genre i { font:italic clamp(19px,1.53vw,28px) var(--latin); letter-spacing:.01em }
+  .genre::before { content:''; height:1px; width:1.6vw; order:1; background:#bd805f }
+  .genre span { order:2 }
+  .genre small { order:3; color:var(--muted); margin-left:auto; white-space:nowrap; font-size:.94em }
+  h2 { justify-content:space-between; font-size:clamp(21px,1.86vw,34px); letter-spacing:.075em; font-weight:500 }
+  .featured h2 { font-size:clamp(21px,2.08vw,38px) }
+  h2 svg { width:.92em; flex-shrink:0 }
+  p { white-space:pre-line; font-size:clamp(14px,1.11vw,19px); letter-spacing:.04em; line-height:1.75; margin-top:.82vw; color:var(--muted) }
+  .entry:is(:hover,:focus-visible) h2 { color:var(--rust) }
+  @media(prefers-reduced-motion:no-preference) {
+    .cover img { transition:transform .6s }
+    .entry:hover img { transform:scale(1.035) }
+  }
+  @media(max-width:1000px) {
+    .shelves:not(.featured) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px 5% }
+  }
+  @media(max-width:780px) {
+    .featured { grid-template-columns:1fr; gap:6vw }
+    .featured .entry+.entry { padding-top:7vw; border-top:1px solid var(--line) }
+    .genre { margin:.85em 0 .3em; gap:.6em }
+    .genre::before { width:1.5em }
+    .featured h2 { font-size:clamp(24px,6.4vw,38px) }
+    p { font-size:clamp(14px,3.6vw,19px); margin-top:2vw; line-height:1.85 }
+  }
+  @media(max-width:650px) {
+    .shelves:not(.featured) { grid-template-columns:1fr }
+    h2 { font-size:clamp(23px,6vw,30px) }
+  }
+</style>

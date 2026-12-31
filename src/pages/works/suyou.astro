@@ -8,6 +8,7 @@ const numerals = '一二三四五六七八九';
   <div class="wrap book">
     <header id="contents">
       <div>
+        <a class="back" href="/works/archive/#book-suyou">← 作品档案</a>
         <p class="eyebrow">第一诗集　／　二〇二六年冬</p>
         <h1>溯游</h1>
         <p>溯　著　　·　　十首诗　十三幅画</p>
@@ -85,6 +86,7 @@ const numerals = '一二三四五六七八九';
   .book { max-width:1350px }
   header,article { display:grid; gap:7%; align-items:start; padding:clamp(60px,7vw,116px) 0; border-bottom:1px solid var(--line) }
   header { grid-template-columns:34% 1fr; align-items:center }
+  .back { display:inline-block; font-size:14px; margin-bottom:1.5em; color:var(--rust); letter-spacing:.12em }
   h1 { font-size:clamp(52px,6.5vw,98px); letter-spacing:.18em; margin:.08em 0 .22em }
   header p:last-child,.opening div { font-size:.87rem; color:var(--muted); letter-spacing:.08em }
   nav { font-size:clamp(15px,1.25vw,20px) }
