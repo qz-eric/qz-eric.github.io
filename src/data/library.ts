@@ -18,7 +18,7 @@ const covers: Record<string, string> = {
   fiction: 'covers/street',
   'cosmic-acoustician': 'covers/acoustics',
   reviews: 'covers/bridge',
-  miscellany: 'suyou/09',
+  miscellany: 'covers/miscellany',
 
 };
 const fallback = {
